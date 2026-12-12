@@ -3,24 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard Stasiun Ketapang v3</title>
+<title>Dashboard Stasiun Ketapang</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', Roboto, sans-serif; background: #f0f4f8; color: #1e293b; padding: 16px; }
 
+/* HEADER */
 header { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; padding: 16px 20px; border-radius: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 header h1 { font-size: 18px; }
 header p { font-size: 11px; opacity: 0.9; margin-top: 2px; }
 header .saved { font-size: 11px; opacity: 0.85; }
 
+/* NAV UTAMA */
 .main-nav { display: flex; gap: 4px; background: white; border-radius: 12px; padding: 6px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); overflow-x: auto; }
 .main-nav button { flex: 1; min-width: 100px; padding: 10px 12px; border: none; background: transparent; border-radius: 8px; font-size: 12px; font-weight: 600; color: #64748b; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
 .main-nav button:hover { background: #f1f5f9; color: #1e40af; }
 .main-nav button.active { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; box-shadow: 0 4px 10px rgba(59,130,246,0.3); }
 
+/* TAB PAGES */
 .tab-page { display: none; }
 .tab-page.active { display: block; }
 
+/* KPI */
 .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
 .kpi { background: white; border-radius: 10px; padding: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-left: 4px solid #3b82f6; }
 .kpi .val { font-size: 24px; font-weight: 700; }
@@ -29,15 +33,11 @@ header .saved { font-size: 11px; opacity: 0.85; }
 .kpi.danger { border-left-color: #ef4444; }
 .kpi.ok { border-left-color: #10b981; }
 
+/* CARD UMUM */
 .box { background: white; border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; overflow-x: auto; }
-.box h2 { font-size: 16px; margin-bottom: 14px; color: #1e3a8a; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.box h2 .actions { display: flex; gap: 6px; }
-.box h2 button { padding: 6px 12px; border: none; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; }
-.btn-plus { background: #10b981; color: white; }
-.btn-plus:hover { background: #059669; }
-.btn-line { background: #8b5cf6; color: white; }
-.btn-line:hover { background: #7c3aed; }
+.box h2 { font-size: 16px; margin-bottom: 14px; color: #1e3a8a; display: flex; justify-content: space-between; align-items: center; }
 
+/* BERANDA */
 .hero { border-radius: 14px; overflow: hidden; margin-bottom: 14px; background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; position: relative; min-height: 170px; display: flex; align-items: center; padding: 30px 24px; box-shadow: 0 8px 24px rgba(30,58,138,0.2); }
 .hero.tema-kai-oranye { background: linear-gradient(135deg, #c2410c, #f97316); }
 .hero.tema-hijau { background: linear-gradient(135deg, #065f46, #10b981); }
@@ -66,27 +66,14 @@ header .saved { font-size: 11px; opacity: 0.85; }
 .akses-item .label { font-size: 11px; font-weight: 700; }
 .akses-item .del { position: absolute; top: 3px; right: 3px; background: rgba(255,255,255,0.9); border: none; border-radius: 4px; font-size: 9px; cursor: pointer; padding: 2px 4px; color: #991b1b; }
 
-/* ORG */
-.org-tree { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.org-level { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+/* ORG CHART */
+.org-tree { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.org-level { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 .connector { width: 2px; height: 20px; background: #cbd5e1; }
-.connector.manual { background: #8b5cf6; position: relative; }
-.connector.manual::after { content: '✏️'; position: absolute; top: -8px; left: -10px; font-size: 10px; background: white; border-radius: 50%; padding: 1px 2px; cursor: pointer; opacity: 0; transition: opacity 0.2s; }
-.connector.manual:hover::after { opacity: 1; }
-
-/* Vertical branch group (untuk manual lines) */
-.branch-group { position: relative; display: flex; flex-direction: column; align-items: center; }
-.branch-group .branch-line { width: 2px; background: #8b5cf6; flex: 1; min-height: 15px; }
-.branch-horizontal { display: flex; align-items: center; justify-content: center; gap: 0; }
-.branch-horizontal .h-line { height: 2px; background: #8b5cf6; flex: 1; }
-
-.card { background: white; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px; width: 190px; text-align: center; transition: all 0.2s; position: relative; }
+.card { background: white; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px; width: 200px; text-align: center; transition: all 0.2s; }
 .card:hover { border-color: #3b82f6; box-shadow: 0 4px 12px rgba(59,130,246,0.15); transform: translateY(-2px); }
 .card.ks { border-color: #1e3a8a; background: #eff6ff; }
 .card.wks { border-color: #3b82f6; background: #f0f9ff; }
-.card.custom { border-color: #8b5cf6; background: #faf5ff; }
-.card .card-del { position: absolute; top: 4px; right: 4px; background: #fee2e2; color: #991b1b; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 10px; cursor: pointer; display: none; }
-.card:hover .card-del { display: block; }
 .card .avatar { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 8px; background: #cbd5e1; display: flex; align-items: center; justify-content: center; font-size: 26px; color: #fff; overflow: hidden; border: 2px solid #3b82f6; }
 .card .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .card .name { font-weight: 700; font-size: 12px; margin-bottom: 2px; }
@@ -102,12 +89,6 @@ header .saved { font-size: 11px; opacity: 0.85; }
 .btn-edit { background: #dbeafe; color: #1e40af; }
 .btn-foto { background: #dcfce7; color: #166534; }
 .btn-sc { background: #ede9fe; color: #5b21b6; }
-
-/* Section label */
-.section-label { font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 6px 0; text-align: center; }
-
-/* Custom group */
-.custom-group { background: #faf5ff; border: 1px dashed #c4b5fd; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
 
 /* EMPLASEMEN */
 .upload-btn { padding: 10px 16px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 12px; margin-bottom: 14px; }
@@ -147,12 +128,12 @@ header .saved { font-size: 11px; opacity: 0.85; }
 /* MODAL */
 .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
 .modal-backdrop.active { display: flex; }
-.modal { background: white; border-radius: 14px; width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+.modal { background: white; border-radius: 14px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
 .modal-header { padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: white; z-index: 2; }
 .modal-header h3 { font-size: 15px; }
 .modal-header .close { background: none; border: none; font-size: 20px; cursor: pointer; color: #64748b; }
-.tabs { display: flex; border-bottom: 1px solid #e2e8f0; padding: 0 20px; position: sticky; top: 54px; background: white; z-index: 1; overflow-x: auto; }
-.tab { padding: 10px 12px; font-size: 12px; font-weight: 600; cursor: pointer; color: #64748b; border-bottom: 2px solid transparent; white-space: nowrap; }
+.tabs { display: flex; border-bottom: 1px solid #e2e8f0; padding: 0 20px; position: sticky; top: 54px; background: white; z-index: 1; }
+.tab { padding: 10px 12px; font-size: 12px; font-weight: 600; cursor: pointer; color: #64748b; border-bottom: 2px solid transparent; }
 .tab.active { color: #1e40af; border-bottom-color: #3b82f6; }
 .tab-content { padding: 18px 20px; }
 .form-group { margin-bottom: 12px; }
@@ -165,8 +146,8 @@ header .saved { font-size: 11px; opacity: 0.85; }
 .btn-cancel { background: #e2e8f0; color: #334155; }
 .btn-save { background: #3b82f6; color: white; }
 .btn-save:hover { background: #2563eb; }
-.btn-danger { background: #ef4444; color: white; }
 
+/* UPLOAD */
 .upload-area { border: 2px dashed #cbd5e1; border-radius: 10px; padding: 14px; text-align: center; cursor: pointer; transition: all 0.2s; background: #f8fafc; font-size: 12px; display: block; }
 .upload-area:hover { border-color: #3b82f6; background: #eff6ff; }
 .upload-area input { display: none; }
@@ -180,6 +161,7 @@ header .saved { font-size: 11px; opacity: 0.85; }
 .status-note.danger { background: #fee2e2; color: #991b1b; }
 .empty-hint { font-size: 11px; color: #94a3b8; text-align: center; padding: 10px; }
 
+/* COLOR PICKER */
 .color-picker { display: flex; gap: 6px; flex-wrap: wrap; }
 .color-option { width: 36px; height: 36px; border-radius: 7px; cursor: pointer; border: 3px solid transparent; transition: all 0.2s; }
 .color-option.active { border-color: #1e3a8a; transform: scale(1.1); }
@@ -189,20 +171,10 @@ header .saved { font-size: 11px; opacity: 0.85; }
 .color-option.ungu { background: linear-gradient(135deg, #5b21b6, #8b5cf6); }
 .color-option.hitam { background: linear-gradient(135deg, #1e293b, #475569); }
 
-/* Jabatan list editor */
-.jabatan-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.jabatan-chip { background: #eff6ff; color: #1e40af; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
-.jabatan-chip button { background: none; border: none; color: #991b1b; cursor: pointer; font-size: 12px; }
-
-/* Manual line editor */
-.manual-line-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
-.manual-line-item { background: #faf5ff; border: 1px solid #ddd6fe; border-radius: 8px; padding: 8px 10px; font-size: 11px; display: flex; justify-content: space-between; align-items: center; }
-.manual-line-item button { background: #fee2e2; color: #991b1b; border: none; border-radius: 5px; padding: 3px 8px; font-size: 10px; cursor: pointer; }
-
 @media (max-width: 640px) {
   .main-nav button { min-width: 90px; font-size: 11px; padding: 8px; }
   .hero h1 { font-size: 17px; }
-  .card { width: 165px; }
+  .card { width: 170px; }
 }
 </style>
 </head>
@@ -216,6 +188,7 @@ header .saved { font-size: 11px; opacity: 0.85; }
   <div class="saved" id="lastSaved">💾 Tersimpan otomatis</div>
 </header>
 
+<!-- NAV UTAMA -->
 <nav class="main-nav" id="mainNav">
   <button class="active" data-page="beranda" onclick="switchPage('beranda')">🏠 Beranda</button>
   <button data-page="struktur" onclick="switchPage('struktur')">🏢 Struktur</button>
@@ -237,7 +210,7 @@ header .saved { font-size: 11px; opacity: 0.85; }
 
   <div class="running" id="runningBox">
     <span class="label">📢 INFO</span>
-    <div class="track" id="runningText"></div>
+    <div class="track" id="runningText">Selamat datang di Dashboard Stasiun Ketapang</div>
   </div>
 
   <div class="kpi-grid" id="kpiBeranda"></div>
@@ -256,13 +229,7 @@ header .saved { font-size: 11px; opacity: 0.85; }
 <!-- ============ STRUKTUR ============ -->
 <div class="tab-page" id="page-struktur">
   <div class="box">
-    <h2>
-      <span>🌳 Struktur Organisasi</span>
-      <div class="actions">
-        <button class="btn-line" onclick="openManualLineEditor()">➕ Garis Manual</button>
-        <button class="btn-plus" onclick="openAddPegawai()">➕ Tambah Pegawai</button>
-      </div>
-    </h2>
+    <h2>🌳 Struktur Organisasi</h2>
     <div class="org-tree" id="orgTree"></div>
   </div>
 </div>
@@ -316,7 +283,11 @@ header .saved { font-size: 11px; opacity: 0.85; }
         <div class="form-group"><label>Grade</label><input type="number" id="editGrade"></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Jabatan</label><select id="editJabatan"></select></div>
+        <div class="form-group"><label>Jabatan</label>
+          <select id="editJabatan">
+            <option>KS</option><option>WKS</option><option>SPV PERKA</option><option>SPV PELKOM</option><option>SPV CC</option><option>PPKA</option><option>PRS</option><option>PLR</option><option>CPRS</option>
+          </select>
+        </div>
         <div class="form-group"><label>Atasan</label><select id="editAtasan"></select></div>
       </div>
       <div class="form-row">
@@ -346,124 +317,23 @@ header .saved { font-size: 11px; opacity: 0.85; }
     </div>
 
     <div class="tab-content" id="tab-dokumen" style="display:none">
-      <!-- FOTO -->
       <h4 style="font-size:12px;margin-bottom:8px;color:#1e40af;">📷 Foto Diri</h4>
       <div style="text-align:center;margin-bottom:10px;">
         <img id="fotoPreview" class="upload-preview" style="display:none">
         <div id="fotoEmpty" style="font-size:36px;color:#cbd5e1;margin-bottom:6px;">👤</div>
       </div>
-      <label class="upload-area"><input type="file" accept="image/jpeg,image/png" onchange="handleFotoUpload(event)">📤 Klik unggah foto (JPG/PNG, maks 2MB)</label>
+      <label class="upload-area"><input type="file" accept="image/jpeg,image/png" onchange="handleFotoUpload(event)">📤 Klik untuk unggah foto (JPG/PNG, maks 2MB)</label>
       <div id="fotoStatus" style="font-size:10px;color:#64748b;margin-top:5px;"></div>
-
       <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;">
-      <!-- SMARTCARD -->
       <h4 style="font-size:12px;margin-bottom:8px;color:#1e40af;">💳 Smartcard</h4>
       <label class="upload-area"><input type="file" accept="application/pdf,image/jpeg,image/png" onchange="handleSCUpload(event)">📤 Unggah smartcard (PDF/JPG/PNG, maks 5MB)</label>
       <ul class="file-list" id="fileList"></ul>
       <div id="scEmpty" class="empty-hint">Belum ada smartcard.</div>
-
-      <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;">
-      <!-- KECAKAPAN -->
-      <h4 style="font-size:12px;margin-bottom:8px;color:#1e40af;">🪪 Dokumen Kecakapan</h4>
-      <label class="upload-area"><input type="file" accept="application/pdf,image/jpeg,image/png" onchange="handleKecakapanUpload(event)">📤 Unggah dokumen kecakapan (PDF/JPG/PNG, maks 5MB)</label>
-      <ul class="file-list" id="kecakapanList"></ul>
-      <div id="kecakapanEmpty" class="empty-hint">Belum ada dokumen kecakapan.</div>
-
-      <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;">
-      <!-- FOTO DOKUMEN -->
-      <h4 style="font-size:12px;margin-bottom:8px;color:#1e40af;">🖼️ Foto Dokumen</h4>
-      <label class="upload-area"><input type="file" accept="image/jpeg,image/png" onchange="handleFotoDokumenUpload(event)">📤 Unggah foto dokumen (JPG/PNG, maks 2MB)</label>
-      <ul class="file-list" id="fotoDokumenList"></ul>
-      <div id="fotoDokumenEmpty" class="empty-hint">Belum ada foto dokumen.</div>
     </div>
 
     <div class="modal-footer">
       <button class="btn-cancel" onclick="closeModal()">Batal</button>
       <button class="btn-save" onclick="savePegawai()">💾 Simpan</button>
-    </div>
-  </div>
-</div>
-
-<!-- ============ MODAL TAMBAH PEGAWAI ============ -->
-<div class="modal-backdrop" id="addModal">
-  <div class="modal" style="max-width:480px;">
-    <div class="modal-header">
-      <h3>Tambah Pegawai Baru</h3>
-      <button class="close" onclick="closeAddPegawai()">✕</button>
-    </div>
-    <div class="tab-content">
-      <div class="form-group"><label>Nama Lengkap</label><input type="text" id="addNama" placeholder="Nama pegawai"></div>
-      <div class="form-row">
-        <div class="form-group"><label>NIPP</label><input type="text" id="addNipp" placeholder="NIPP"></div>
-        <div class="form-group"><label>Grade</label><input type="number" id="addGrade" value="5"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Jabatan</label><select id="addJabatan"></select></div>
-        <div class="form-group"><label>Atasan</label><select id="addAtasan"></select></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Ijazah Dimiliki</label>
-          <select id="addIjazahDimiliki"><option>SMA</option><option>D3</option><option>S1</option><option>S2</option></select>
-        </div>
-        <div class="form-group"><label>Ijazah Diakui</label>
-          <select id="addIjazahDiakui"><option>SMA</option><option>D3</option><option>S1</option><option>S2</option></select>
-        </div>
-      </div>
-      <div class="form-group"><label>Diklat</label>
-        <select id="addDiklat"><option value="">-</option><option>L3</option><option>L4</option><option>ASP</option></select>
-      </div>
-      <div class="form-group"><label>Tanggal Pensiun</label><input type="date" id="addPensiun"></div>
-      <div class="form-group"><label>Keterangan</label><textarea id="addKeterangan" rows="2"></textarea></div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn-cancel" onclick="closeAddPegawai()">Batal</button>
-      <button class="btn-save" onclick="saveNewPegawai()">💾 Tambah</button>
-    </div>
-  </div>
-</div>
-
-<!-- ============ MODAL EDIT JABATAN ============ -->
-<div class="modal-backdrop" id="jabatanModal">
-  <div class="modal" style="max-width:460px;">
-    <div class="modal-header">
-      <h3>Kelola Pilihan Jabatan</h3>
-      <button class="close" onclick="closeJabatanEditor()">✕</button>
-    </div>
-    <div class="tab-content">
-      <p style="font-size:11px;color:#64748b;margin-bottom:12px;">Daftar jabatan yang muncul di dropdown. Bisa ditambah/dihapus.</p>
-      <div class="jabatan-list" id="jabatanList"></div>
-      <div style="display:flex;gap:6px;">
-        <input type="text" id="newJabatanInput" placeholder="Jabatan baru..." style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;">
-        <button onclick="addJabatan()" style="padding:8px 14px;background:#3b82f6;color:white;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">➕ Tambah</button>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn-save" onclick="closeJabatanEditor()">Selesai</button>
-    </div>
-  </div>
-</div>
-
-<!-- ============ MODAL EDIT GARIS MANUAL ============ -->
-<div class="modal-backdrop" id="lineModal">
-  <div class="modal" style="max-width:520px;">
-    <div class="modal-header">
-      <h3>Kelola Garis Hierarki Manual</h3>
-      <button class="close" onclick="closeManualLineEditor()">✕</button>
-    </div>
-    <div class="tab-content">
-      <p style="font-size:11px;color:#64748b;margin-bottom:12px;">
-        Tambahkan garis penghubung manual antar pegawai (terutama setelah SPV). Pilih "Dari" (atasan) dan "Ke" (bawahan).
-      </p>
-      <div class="manual-line-list" id="manualLineList"></div>
-      <hr style="margin:12px 0;border:none;border-top:1px solid #e2e8f0;">
-      <div class="form-row">
-        <div class="form-group"><label>Dari (Atasan)</label><select id="lineFrom"></select></div>
-        <div class="form-group"><label>Ke (Bawahan)</label><select id="lineTo"></select></div>
-      </div>
-      <button onclick="addManualLine()" style="padding:8px 14px;background:#8b5cf6;color:white;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;width:100%;">➕ Tambah Garis</button>
-    </div>
-    <div class="modal-footer">
-      <button class="btn-save" onclick="closeManualLineEditor()">Selesai</button>
     </div>
   </div>
 </div>
@@ -510,41 +380,34 @@ header .saved { font-size: 11px; opacity: 0.85; }
 // DATA PEGAWAI — 25 orang dari Excel
 // ============================================================
 const INITIAL_DATA = [
-  {id:'p1', nama:'EFANDI SETYO BUDI', nipp:'41600', jabatan:'KS', grade:9, atasan:null, ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'L3', pensiun:'2029-05-01', kecakapanJenis:'L3', kecakapanTgl:'2026-09-20', sertifikasiTgl:'', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p2', nama:'DEDY PRASETIYA', nipp:'53589', jabatan:'WKS', grade:8, atasan:'p1', ijazahDimiliki:'S1', ijazahDiakui:'S1', diklat:'L3', pensiun:'2044-08-01', kecakapanJenis:'L3', kecakapanTgl:'2028-03-01', sertifikasiTgl:'2029-06-16', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p3', nama:'HELMI MUKTI WIBOWO', nipp:'56549', jabatan:'SPV PERKA', grade:6, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'L3', pensiun:'2047-03-01', kecakapanJenis:'L3', kecakapanTgl:'2028-05-08', sertifikasiTgl:'2030-09-07', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p4', nama:'PRASETYO HUTOMO', nipp:'53668', jabatan:'SPV PELKOM', grade:6, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'L4', pensiun:'2046-11-01', kecakapanJenis:'', kecakapanTgl:'', sertifikasiTgl:'', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p5', nama:'RIKI RIYANDA SAIDI', nipp:'70912', jabatan:'SPV CC', grade:6, atasan:'p2', ijazahDimiliki:'S1', ijazahDiakui:'SMA', diklat:'', pensiun:'2052-01-01', kecakapanJenis:'', kecakapanTgl:'', sertifikasiTgl:'', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p6', nama:'TEGUH EKO PRASETYO', nipp:'69478', jabatan:'PPKA', grade:6, atasan:'p2', ijazahDimiliki:'S1', ijazahDiakui:'SMA', diklat:'L3', pensiun:'2050-04-01', kecakapanJenis:'L3', kecakapanTgl:'2028-05-08', sertifikasiTgl:'2027-08-11', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p7', nama:'ALIF SOLEHUDIN', nipp:'53643', jabatan:'PPKA', grade:6, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'L3', pensiun:'2046-01-01', kecakapanJenis:'L3', kecakapanTgl:'2027-04-08', sertifikasiTgl:'2027-02-28', keterangan:'Perpanjangan 12 Agustus 2026', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p8', nama:'MOHAMMAD IBRAHIM', nipp:'53617', jabatan:'PPKA', grade:6, atasan:'p2', ijazahDimiliki:'S1', ijazahDiakui:'S1', diklat:'L3', pensiun:'2045-07-01', kecakapanJenis:'L3', kecakapanTgl:'2027-09-26', sertifikasiTgl:'2027-07-06', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p9', nama:'AKHMAD FADLI', nipp:'53595', jabatan:'PPKA', grade:6, atasan:'p2', ijazahDimiliki:'S1', ijazahDiakui:'S1', diklat:'L3', pensiun:'2044-12-01', kecakapanJenis:'L3', kecakapanTgl:'2028-03-01', sertifikasiTgl:'2029-07-25', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p10', nama:'MACHRUS IZUNNAHDI', nipp:'71510', jabatan:'PRS', grade:5, atasan:'p2', ijazahDimiliki:'S1', ijazahDiakui:'SMA', diklat:'L3', pensiun:'2052-04-01', kecakapanJenis:'L3', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p11', nama:'ARIF SAGA F. A.', nipp:'69406', jabatan:'PRS', grade:5, atasan:'p2', ijazahDimiliki:'S1', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2050-03-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-08-05', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p12', nama:'ROBY PRASETYO M', nipp:'70573', jabatan:'PRS', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2049-12-02', kecakapanJenis:'ASP', kecakapanTgl:'2027-12-31', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p13', nama:'BATARA LINGGAR MURTI', nipp:'71506', jabatan:'PRS', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2052-12-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p14', nama:'DAVIN EGIK JUNIARDI', nipp:'69457', jabatan:'PRS', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2053-07-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p15', nama:'MASARDI SUKMA RAGENDA', nipp:'73425', jabatan:'PRS', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2050-03-01', kecakapanJenis:'ASP', kecakapanTgl:'2027-12-31', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p16', nama:'DENY PRASTYO', nipp:'65002', jabatan:'PRS', grade:5, atasan:'p2', ijazahDimiliki:'S1', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2045-09-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p17', nama:'LISTIANTO DWI LAKSONO', nipp:'64668', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'D3', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2047-04-01', kecakapanJenis:'ASP', kecakapanTgl:'2027-12-31', sertifikasiTgl:'2030-05-04', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p18', nama:'AHMAD YOGA SEPTIAN', nipp:'77832', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2061-10-01', kecakapanJenis:'ASP', kecakapanTgl:'2027-12-31', sertifikasiTgl:'2029-12-19', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p19', nama:'YOGI LOVIAN GALIS ISMANTO', nipp:'73582', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2052-11-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p20', nama:'TAUFIK HIDAYAT', nipp:'69473', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2053-01-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p21', nama:'QOMARIK AL FARUQ', nipp:'69471', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2053-12-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p22', nama:'DANIAL SYUKRON KURNIAWAN', nipp:'69455', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'S1', diklat:'ASP', pensiun:'2053-07-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p23', nama:'RAFI HARTONO', nipp:'77831', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2060-09-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-04-15', sertifikasiTgl:'2027-12-31', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p24', nama:'AGUNG WAHYU WIDODO', nipp:'77520', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'D3', ijazahDiakui:'D3', diklat:'ASP', pensiun:'2057-07-01', kecakapanJenis:'ASP', kecakapanTgl:'2027-12-31', sertifikasiTgl:'2029-10-23', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
-  {id:'p25', nama:'DIMAS MULYA NUR CAHYA', nipp:'78269', jabatan:'CPRS', grade:4, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'', pensiun:'2059-08-01', kecakapanJenis:'', kecakapanTgl:'', sertifikasiTgl:'', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]}
+  {id:'p1', nama:'EFANDI SETYO BUDI', nipp:'41600', jabatan:'KS', grade:9, atasan:null, ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'L3', pensiun:'2029-05-01', kecakapanJenis:'L3', kecakapanTgl:'2026-09-20', sertifikasiTgl:'', keterangan:'', foto:null, files:[]},
+  {id:'p2', nama:'DEDY PRASETIYA', nipp:'53589', jabatan:'WKS', grade:8, atasan:'p1', ijazahDimiliki:'S1', ijazahDiakui:'S1', diklat:'L3', pensiun:'2044-08-01', kecakapanJenis:'L3', kecakapanTgl:'2028-03-01', sertifikasiTgl:'2029-06-16', keterangan:'', foto:null, files:[]},
+  {id:'p3', nama:'HELMI MUKTI WIBOWO', nipp:'56549', jabatan:'SPV PERKA', grade:6, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'L3', pensiun:'2047-03-01', kecakapanJenis:'L3', kecakapanTgl:'2028-05-08', sertifikasiTgl:'2030-09-07', keterangan:'', foto:null, files:[]},
+  {id:'p4', nama:'PRASETYO HUTOMO', nipp:'53668', jabatan:'SPV PELKOM', grade:6, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'L4', pensiun:'2046-11-01', kecakapanJenis:'', kecakapanTgl:'', sertifikasiTgl:'', keterangan:'', foto:null, files:[]},
+  {id:'p5', nama:'RIKI RIYANDA SAIDI', nipp:'70912', jabatan:'SPV CC', grade:6, atasan:'p2', ijazahDimiliki:'S1', ijazahDiakui:'SMA', diklat:'', pensiun:'2052-01-01', kecakapanJenis:'', kecakapanTgl:'', sertifikasiTgl:'', keterangan:'', foto:null, files:[]},
+  {id:'p6', nama:'TEGUH EKO PRASETYO', nipp:'69478', jabatan:'PPKA', grade:6, atasan:'p2', ijazahDimiliki:'S1', ijazahDiakui:'SMA', diklat:'L3', pensiun:'2050-04-01', kecakapanJenis:'L3', kecakapanTgl:'2028-05-08', sertifikasiTgl:'2027-08-11', keterangan:'', foto:null, files:[]},
+  {id:'p7', nama:'ALIF SOLEHUDIN', nipp:'53643', jabatan:'PPKA', grade:6, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'L3', pensiun:'2046-01-01', kecakapanJenis:'L3', kecakapanTgl:'2027-04-08', sertifikasiTgl:'2027-02-28', keterangan:'Perpanjangan 12 Agustus 2026', foto:null, files:[]},
+  {id:'p8', nama:'MOHAMMAD IBRAHIM', nipp:'53617', jabatan:'PPKA', grade:6, atasan:'p2', ijazahDimiliki:'S1', ijazahDiakui:'S1', diklat:'L3', pensiun:'2045-07-01', kecakapanJenis:'L3', kecakapanTgl:'2027-09-26', sertifikasiTgl:'2027-07-06', keterangan:'', foto:null, files:[]},
+  {id:'p9', nama:'AKHMAD FADLI', nipp:'53595', jabatan:'PPKA', grade:6, atasan:'p2', ijazahDimiliki:'S1', ijazahDiakui:'S1', diklat:'L3', pensiun:'2044-12-01', kecakapanJenis:'L3', kecakapanTgl:'2028-03-01', sertifikasiTgl:'2029-07-25', keterangan:'', foto:null, files:[]},
+  {id:'p10', nama:'MACHRUS IZUNNAHDI', nipp:'71510', jabatan:'PRS', grade:5, atasan:'p2', ijazahDimiliki:'S1', ijazahDiakui:'SMA', diklat:'L3', pensiun:'2052-04-01', kecakapanJenis:'L3', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[]},
+  {id:'p11', nama:'ARIF SAGA F. A.', nipp:'69406', jabatan:'PRS', grade:5, atasan:'p2', ijazahDimiliki:'S1', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2050-03-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-08-05', keterangan:'', foto:null, files:[]},
+  {id:'p12', nama:'ROBY PRASETYO M', nipp:'70573', jabatan:'PRS', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2049-12-02', kecakapanJenis:'ASP', kecakapanTgl:'2027-12-31', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[]},
+  {id:'p13', nama:'BATARA LINGGAR MURTI', nipp:'71506', jabatan:'PRS', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2052-12-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[]},
+  {id:'p14', nama:'DAVIN EGIK JUNIARDI', nipp:'69457', jabatan:'PRS', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2053-07-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[]},
+  {id:'p15', nama:'MASARDI SUKMA RAGENDA', nipp:'73425', jabatan:'PRS', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2050-03-01', kecakapanJenis:'ASP', kecakapanTgl:'2027-12-31', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[]},
+  {id:'p16', nama:'DENY PRASTYO', nipp:'65002', jabatan:'PRS', grade:5, atasan:'p2', ijazahDimiliki:'S1', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2045-09-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[]},
+  {id:'p17', nama:'LISTIANTO DWI LAKSONO', nipp:'64668', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'D3', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2047-04-01', kecakapanJenis:'ASP', kecakapanTgl:'2027-12-31', sertifikasiTgl:'2030-05-04', keterangan:'', foto:null, files:[]},
+  {id:'p18', nama:'AHMAD YOGA SEPTIAN', nipp:'77832', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2061-10-01', kecakapanJenis:'ASP', kecakapanTgl:'2027-12-31', sertifikasiTgl:'2029-12-19', keterangan:'', foto:null, files:[]},
+  {id:'p19', nama:'YOGI LOVIAN GALIS ISMANTO', nipp:'73582', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2052-11-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[]},
+  {id:'p20', nama:'TAUFIK HIDAYAT', nipp:'69473', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2053-01-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[]},
+  {id:'p21', nama:'QOMARIK AL FARUQ', nipp:'69471', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2053-12-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[]},
+  {id:'p22', nama:'DANIAL SYUKRON KURNIAWAN', nipp:'69455', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'S1', diklat:'ASP', pensiun:'2053-07-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-12-01', sertifikasiTgl:'2028-06-12', keterangan:'', foto:null, files:[]},
+  {id:'p23', nama:'RAFI HARTONO', nipp:'77831', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'ASP', pensiun:'2060-09-01', kecakapanJenis:'ASP', kecakapanTgl:'2026-04-15', sertifikasiTgl:'2027-12-31', keterangan:'', foto:null, files:[]},
+  {id:'p24', nama:'AGUNG WAHYU WIDODO', nipp:'77520', jabatan:'PLR', grade:5, atasan:'p2', ijazahDimiliki:'D3', ijazahDiakui:'D3', diklat:'ASP', pensiun:'2057-07-01', kecakapanJenis:'ASP', kecakapanTgl:'2027-12-31', sertifikasiTgl:'2029-10-23', keterangan:'', foto:null, files:[]},
+  {id:'p25', nama:'DIMAS MULYA NUR CAHYA', nipp:'78269', jabatan:'CPRS', grade:4, atasan:'p2', ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'', pensiun:'2059-08-01', kecakapanJenis:'', kecakapanTgl:'', sertifikasiTgl:'', keterangan:'', foto:null, files:[]}
 ];
 
-// JABATAN DEFAULT (bisa ditambah manual)
-let JABATAN_LIST = ['KS','WKS','SPV PERKA','SPV PELKOM','SPV CC','PPKA','PRS','PLR','CPRS'];
-
-// GARIS MANUAL (hubungan antar pegawai)
-// Format: { from: idPegawaiAtasan, to: idPegawaiBawahan }
-let MANUAL_LINES = [];
-
-// DATA LAIN
+// DATA BARU
 let EMPLASEMEN = [];
 let SOP = [];
 let DINAMIS = [];
@@ -574,23 +437,9 @@ function loadAll() {
     const d = localStorage.getItem('stasiun_ketapang_data');
     DATA = d ? JSON.parse(d) : JSON.parse(JSON.stringify(INITIAL_DATA));
   } catch(e) { DATA = JSON.parse(JSON.stringify(INITIAL_DATA)); }
-  // pastikan field baru ada
-  DATA.forEach(p => {
-    if (!p.files) p.files = [];
-    if (!p.kecakapanFiles) p.kecakapanFiles = [];
-    if (!p.fotoDokumen) p.fotoDokumen = [];
-  });
   try { EMPLASEMEN = JSON.parse(localStorage.getItem('stasiun_emplasemen') || '[]'); } catch(e) { EMPLASEMEN = []; }
   try { SOP = JSON.parse(localStorage.getItem('stasiun_sop') || '[]'); } catch(e) { SOP = []; }
   try { DINAMIS = JSON.parse(localStorage.getItem('stasiun_dinamis') || '[]'); } catch(e) { DINAMIS = []; }
-  try {
-    const j = localStorage.getItem('stasiun_jabatan');
-    if (j) JABATAN_LIST = JSON.parse(j);
-  } catch(e) {}
-  try {
-    const ml = localStorage.getItem('stasiun_manual_lines');
-    if (ml) MANUAL_LINES = JSON.parse(ml);
-  } catch(e) {}
   try {
     const b = localStorage.getItem('stasiun_beranda');
     if (b) {
@@ -608,8 +457,6 @@ function saveEmplasemen() { localStorage.setItem('stasiun_emplasemen', JSON.stri
 function saveSOP() { localStorage.setItem('stasiun_sop', JSON.stringify(SOP)); stamp(); }
 function saveDinamis() { localStorage.setItem('stasiun_dinamis', JSON.stringify(DINAMIS)); stamp(); }
 function saveBerandaData() { localStorage.setItem('stasiun_beranda', JSON.stringify(BERANDA)); stamp(); }
-function saveJabatan() { localStorage.setItem('stasiun_jabatan', JSON.stringify(JABATAN_LIST)); stamp(); }
-function saveManualLines() { localStorage.setItem('stasiun_manual_lines', JSON.stringify(MANUAL_LINES)); stamp(); }
 function stamp() {
   const el = document.getElementById('lastSaved');
   if (el) el.textContent = '💾 Tersimpan ' + new Date().toLocaleTimeString('id-ID');
@@ -655,13 +502,18 @@ function renderBeranda() {
   document.getElementById('heroSubjudul').textContent = BERANDA.hero.subjudul;
   const bg = document.getElementById('heroBg');
   bg.style.backgroundImage = BERANDA.hero.gambar ? `url("${BERANDA.hero.gambar}")` : '';
+
   const rBox = document.getElementById('runningBox');
   if (BERANDA.runningText.aktif && BERANDA.runningText.teks.trim()) {
     rBox.style.display = 'block';
     document.getElementById('runningText').textContent = BERANDA.runningText.teks;
-  } else rBox.style.display = 'none';
+  } else {
+    rBox.style.display = 'none';
+  }
+
   document.getElementById('sambutanJudul').textContent = BERANDA.sambutan.judul;
   document.getElementById('sambutanIsi').textContent = BERANDA.sambutan.isi;
+
   const grid = document.getElementById('aksesGrid');
   grid.innerHTML = BERANDA.aksesCepat.map(ac => `
     <div class="akses-item" onclick="window.open('${escapeAttr(ac.url)}','_blank')">
@@ -669,7 +521,9 @@ function renderBeranda() {
       <div class="label">${escapeHtml(ac.judul)}</div>
       <button class="del" onclick="event.stopPropagation(); deleteAksesCepat('${ac.id}')">✕</button>
     </div>
-  `).join('') || `<div style="grid-column:1/-1;text-align:center;color:#94a3b8;font-size:11px;padding:14px;">Belum ada akses cepat.</div>`;
+  `).join('') || `<div style="grid-column:1/-1;text-align:center;color:#94a3b8;font-size:11px;padding:14px;">Belum ada akses cepat. Klik "Kelola" untuk menambah.</div>`;
+
+  // KPI
   const total = DATA.length;
   let valid=0, warn=0, expired=0;
   DATA.forEach(p => {
@@ -692,6 +546,7 @@ function openBerandaEditor(section) {
   editingBerandaSection = section;
   const title = document.getElementById('berandaModalTitle');
   const body = document.getElementById('berandaModalBody');
+
   if (section === 'hero') {
     title.textContent = 'Edit Hero';
     body.innerHTML = `
@@ -703,21 +558,24 @@ function openBerandaEditor(section) {
         </div>
       </div>
       <div class="form-group"><label>Gambar Latar (opsional)</label>
-        <label class="upload-area"><input type="file" accept="image/jpeg,image/png" onchange="handleHeroBgUpload(event)">📤 ${BERANDA.hero.gambar?'Ganti gambar':'Unggah gambar latar (maks 2MB)'}</label>
+        <label class="upload-area"><input type="file" accept="image/jpeg,image/png" onchange="handleHeroBgUpload(event)">📤 ${BERANDA.hero.gambar?'Ganti gambar':'Unggah gambar latar (JPG/PNG, maks 2MB)'}</label>
         ${BERANDA.hero.gambar ? '<button style="margin-top:6px;font-size:10px;color:#ef4444;background:none;border:none;cursor:pointer;" onclick="hapusHeroBg()">🗑 Hapus gambar</button>' : ''}
-      </div>`;
+      </div>
+    `;
   }
   if (section === 'sambutan') {
     title.textContent = 'Edit Sambutan';
     body.innerHTML = `
       <div class="form-group"><label>Judul</label><input type="text" id="edSambutanJudul" value="${escapeAttr(BERANDA.sambutan.judul)}"></div>
-      <div class="form-group"><label>Isi</label><textarea id="edSambutanIsi" rows="5">${escapeHtml(BERANDA.sambutan.isi)}</textarea></div>`;
+      <div class="form-group"><label>Isi</label><textarea id="edSambutanIsi" rows="5">${escapeHtml(BERANDA.sambutan.isi)}</textarea></div>
+    `;
   }
   if (section === 'runningText') {
     title.textContent = 'Edit Running Text';
     body.innerHTML = `
       <div class="form-group"><label><input type="checkbox" id="edRtAktif" ${BERANDA.runningText.aktif?'checked':''} style="width:auto;margin-right:6px;"> Tampilkan running text</label></div>
-      <div class="form-group"><label>Teks</label><textarea id="edRtTeks" rows="3">${escapeHtml(BERANDA.runningText.teks)}</textarea></div>`;
+      <div class="form-group"><label>Teks</label><textarea id="edRtTeks" rows="3">${escapeHtml(BERANDA.runningText.teks)}</textarea></div>
+    `;
   }
   if (section === 'aksesCepat') {
     title.textContent = 'Kelola Akses Cepat';
@@ -727,13 +585,16 @@ function openBerandaEditor(section) {
   }
   document.getElementById('berandaModal').classList.add('active');
 }
+
 function pickWarna(el, color) {
   document.querySelectorAll('#berandaModalBody .color-option').forEach(o => o.classList.remove('active'));
   el.classList.add('active');
   BERANDA.hero.warnaTema = color;
 }
+
 function renderAksesCepatEditor() {
-  const el = document.getElementById('acList'); if (!el) return;
+  const el = document.getElementById('acList');
+  if (!el) return;
   el.innerHTML = BERANDA.aksesCepat.map((ac, i) => `
     <div style="background:#f8fafc;padding:8px;border-radius:7px;margin-bottom:6px;border:1px solid #e2e8f0;">
       <div style="display:flex;gap:4px;margin-bottom:4px;">
@@ -742,11 +603,13 @@ function renderAksesCepatEditor() {
         <button onclick="removeAksesCepatRow(${i})" style="background:#fee2e2;color:#991b1b;border:none;border-radius:5px;padding:0 8px;cursor:pointer;font-size:12px;">✕</button>
       </div>
       <input type="url" value="${escapeAttr(ac.url)}" placeholder="https://..." style="width:100%;padding:6px;border:1px solid #cbd5e1;border-radius:5px;font-size:11px;" onchange="BERANDA.aksesCepat[${i}].url=this.value">
-    </div>`).join('') || '<div style="text-align:center;color:#94a3b8;font-size:11px;padding:10px;">Belum ada.</div>';
+    </div>
+  `).join('') || '<div style="text-align:center;color:#94a3b8;font-size:11px;padding:10px;">Belum ada.</div>';
 }
 function addAksesCepatRow() { BERANDA.aksesCepat.push({ id:'ac_'+Date.now(), icon:'🔗', judul:'', url:'' }); renderAksesCepatEditor(); }
 function removeAksesCepatRow(i) { BERANDA.aksesCepat.splice(i,1); renderAksesCepatEditor(); }
 function deleteAksesCepat(id) { if (!confirm('Hapus?')) return; BERANDA.aksesCepat = BERANDA.aksesCepat.filter(x => x.id !== id); saveBerandaData(); renderBeranda(); }
+
 function handleHeroBgUpload(event) {
   const f = event.target.files[0]; if (!f) return;
   if (f.size > 2*1024*1024) { alert('Maksimal 2MB'); return; }
@@ -755,7 +618,9 @@ function handleHeroBgUpload(event) {
   r.readAsDataURL(f);
 }
 function hapusHeroBg() { BERANDA.hero.gambar = null; saveBerandaData(); renderBeranda(); openBerandaEditor('hero'); }
+
 function closeBerandaEditor() { document.getElementById('berandaModal').classList.remove('active'); }
+
 function saveBeranda() {
   if (editingBerandaSection === 'hero') {
     BERANDA.hero.judul = document.getElementById('edHeroJudul').value.trim();
@@ -776,14 +641,14 @@ function saveBeranda() {
 // STRUKTUR ORGANISASI
 // ============================================================
 function renderOrg() {
-  const tree = document.getElementById('orgTree'); if (!tree) return;
-  function cardHTML(p, extraClass) {
+  const tree = document.getElementById('orgTree');
+  if (!tree) return;
+  const byId = {}; DATA.forEach(p => byId[p.id] = p);
+  function cardHTML(p) {
     const s = statusKecakapanPegawai(p);
-    const rc = p.jabatan==='KS'?'ks': p.jabatan==='WKS'?'wks': (extraClass||'');
+    const rc = p.jabatan==='KS'?'ks': p.jabatan==='WKS'?'wks':'';
     const av = p.foto ? `<img src="${p.foto}">` : '👤';
-    const canDelete = p.jabatan !== 'KS' && p.jabatan !== 'WKS';
     return `<div class="card ${rc}">
-      ${canDelete ? `<button class="card-del" onclick="event.stopPropagation(); deletePegawai('${p.id}')" title="Hapus">✕</button>` : ''}
       <div class="avatar">${av}</div>
       <div class="name">${p.nama}</div>
       <div class="role">${p.jabatan} · Grade ${p.grade}</div>
@@ -796,221 +661,34 @@ function renderOrg() {
       </div>
     </div>`;
   }
-
-  // Level 0: KS
   const ks = DATA.filter(p => p.jabatan === 'KS');
-  // Level 1: WKS
   const wks = DATA.filter(p => p.jabatan === 'WKS');
-  // Level 2: SPV (atasan = WKS)
-  const wksId = wks[0]?.id;
-  const spvList = DATA.filter(p => p.atasan === wksId && p.jabatan.startsWith('SPV'));
-  // Level 3: NON-SPV yang atasan = WKS (PPKA, PRS, PLR, CPRS, dan custom)
-  const nonSpv = DATA.filter(p => p.atasan === wksId && !p.jabatan.startsWith('SPV') && p.jabatan !== 'WKS' && p.jabatan !== 'KS');
-
-  // Render hierarki utama
+  const wksId = DATA.find(p=>p.jabatan==='WKS')?.id;
+  const level3 = DATA.filter(p => p.atasan === wksId && p.jabatan !== 'WKS');
+  const groups = {
+    'SPV': level3.filter(p=>p.jabatan.startsWith('SPV')),
+    'PPKA': level3.filter(p=>p.jabatan==='PPKA'),
+    'PRS': level3.filter(p=>p.jabatan==='PRS'),
+    'PLR': level3.filter(p=>p.jabatan==='PLR'),
+    'CPRS': level3.filter(p=>p.jabatan==='CPRS')
+  };
   let html = '';
-  if (ks.length) html += `<div class="org-level">${ks.map(p => cardHTML(p)).join('')}</div>`;
-  if (wks.length || spvList.length) html += `<div class="connector"></div>`;
-  if (wks.length) html += `<div class="org-level">${wks.map(p => cardHTML(p)).join('')}</div>`;
-
-  // Level SPV
-  if (spvList.length) {
-    html += `<div class="connector"></div>`;
-    html += `<div class="section-label">SPV</div>`;
-    html += `<div class="org-level">${spvList.map(p => cardHTML(p)).join('')}</div>`;
-  }
-
-  // Level 3: setelah SPV — dikelompokkan per jabatan
-  const groups = {};
-  nonSpv.forEach(p => {
-    if (!groups[p.jabatan]) groups[p.jabatan] = [];
-    groups[p.jabatan].push(p);
-  });
-  // juga pegawai yang bukan atasan WKS tapi punya atasan lain (di bawah SPV)
-  DATA.forEach(p => {
-    if (p.atasan && p.atasan !== wksId && p.atasan !== null && p.jabatan !== 'WKS' && p.jabatan !== 'KS') {
-      const parent = DATA.find(x => x.id === p.atasan);
-      if (parent && parent.jabatan.startsWith('SPV')) {
-        const key = 'Bawahan ' + parent.nama.split(' ')[0];
-        if (!groups[key]) groups[key] = [];
-        groups[key].push(p);
-      }
-    }
-  });
-
-  if (Object.keys(groups).length > 0) {
-    html += `<div class="connector manual" title="Garis hierarki"></div>`;
-  }
-
+  if (ks.length) html += `<div class="org-level">${ks.map(cardHTML).join('')}</div>`;
+  if (wks.length || level3.length) html += `<div class="connector"></div>`;
+  if (wks.length) html += `<div class="org-level">${wks.map(cardHTML).join('')}</div>`;
+  if (level3.length) html += `<div class="connector"></div>`;
   Object.entries(groups).forEach(([label, arr]) => {
     if (!arr.length) return;
-    html += `<div class="custom-group">
-      <div class="section-label">${label} (${arr.length})</div>
-      <div class="org-level">${arr.map(p => cardHTML(p, 'custom')).join('')}</div>
+    html += `<div style="margin-bottom:12px;text-align:center;">
+      <div style="font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">${label} (${arr.length})</div>
+      <div class="org-level">${arr.map(cardHTML).join('')}</div>
     </div>`;
   });
-
-  // Render garis manual TAMBAHAN
-  if (MANUAL_LINES.length > 0) {
-    html += `<div class="custom-group" style="margin-top:14px;">
-      <div class="section-label">🔗 Garis Hierarki Manual (${MANUAL_LINES.length})</div>`;
-    MANUAL_LINES.forEach((line, i) => {
-      const from = DATA.find(x => x.id === line.from);
-      const to = DATA.find(x => x.id === line.to);
-      if (from && to) {
-        html += `<div class="manual-line-item">
-          <span>${escapeHtml(from.nama)} → ${escapeHtml(to.nama)}</span>
-          <button onclick="removeManualLine(${i})">🗑 Hapus</button>
-        </div>`;
-      }
-    });
-    html += `</div>`;
-  }
-
   tree.innerHTML = html;
 }
 
-function deletePegawai(id) {
-  const p = DATA.find(x => x.id === id);
-  if (!p) return;
-  if (!confirm(`Hapus pegawai "${p.nama}"?`)) return;
-  DATA = DATA.filter(x => x.id !== id);
-  // hapus manual lines yang melibatkan id ini
-  MANUAL_LINES = MANUAL_LINES.filter(l => l.from !== id && l.to !== id);
-  // set atasan anak-anaknya ke null
-  DATA.forEach(x => { if (x.atasan === id) x.atasan = null; });
-  saveData(); saveManualLines(); renderOrg(); alert('Pegawai dihapus');
-}
-
 // ============================================================
-// TAMBAH PEGAWAI
-// ============================================================
-function openAddPegawai() {
-  document.getElementById('addNama').value = '';
-  document.getElementById('addNipp').value = '';
-  document.getElementById('addGrade').value = 5;
-  document.getElementById('addPensiun').value = '';
-  document.getElementById('addKeterangan').value = '';
-  // isi dropdown jabatan
-  const sel = document.getElementById('addJabatan');
-  sel.innerHTML = JABATAN_LIST.map(j => `<option>${j}</option>`).join('');
-  // isi dropdown atasan
-  const selA = document.getElementById('addAtasan');
-  selA.innerHTML = '<option value="">— Tidak ada (top) —</option>';
-  DATA.forEach(x => {
-    const o = document.createElement('option');
-    o.value = x.id; o.textContent = `${x.nama} (${x.jabatan})`;
-    selA.appendChild(o);
-  });
-  document.getElementById('addModal').classList.add('active');
-}
-function closeAddPegawai() { document.getElementById('addModal').classList.remove('active'); }
-function saveNewPegawai() {
-  const nama = document.getElementById('addNama').value.trim();
-  const nipp = document.getElementById('addNipp').value.trim();
-  if (!nama) { alert('Nama wajib'); return; }
-  if (!nipp) { alert('NIPP wajib'); return; }
-  if (DATA.some(x => x.nipp === nipp)) { alert('NIPP sudah dipakai!'); return; }
-  const newId = 'p_' + Date.now();
-  DATA.push({
-    id: newId,
-    nama, nipp,
-    grade: parseInt(document.getElementById('addGrade').value) || 0,
-    jabatan: document.getElementById('addJabatan').value,
-    atasan: document.getElementById('addAtasan').value || null,
-    ijazahDimiliki: document.getElementById('addIjazahDimiliki').value,
-    ijazahDiakui: document.getElementById('addIjazahDiakui').value,
-    diklat: document.getElementById('addDiklat').value,
-    pensiun: document.getElementById('addPensiun').value,
-    keterangan: document.getElementById('addKeterangan').value,
-    kecakapanJenis:'', kecakapanTgl:'', sertifikasiTgl:'',
-    foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]
-  });
-  saveData(); closeAddPegawai(); renderOrg(); alert('✅ Pegawai ditambahkan');
-}
-
-// ============================================================
-// EDIT JABATAN
-// ============================================================
-function openJabatanEditor() {
-  renderJabatanList();
-  document.getElementById('jabatanModal').classList.add('active');
-}
-function renderJabatanList() {
-  const el = document.getElementById('jabatanList'); if (!el) return;
-  el.innerHTML = JABATAN_LIST.map((j, i) => `
-    <div class="jabatan-chip">${j}<button onclick="removeJabatan(${i})">✕</button></div>
-  `).join('');
-}
-function addJabatan() {
-  const val = document.getElementById('newJabatanInput').value.trim();
-  if (!val) { alert('Jabatan wajib diisi'); return; }
-  if (JABATAN_LIST.includes(val)) { alert('Jabatan sudah ada'); return; }
-  JABATAN_LIST.push(val);
-  document.getElementById('newJabatanInput').value = '';
-  saveJabatan(); renderJabatanList();
-}
-function removeJabatan(i) {
-  if (JABATAN_LIST.length <= 1) { alert('Minimal 1 jabatan'); return; }
-  if (!confirm(`Hapus jabatan "${JABATAN_LIST[i]}"?`)) return;
-  JABATAN_LIST.splice(i,1);
-  saveJabatan(); renderJabatanList();
-}
-function closeJabatanEditor() { document.getElementById('jabatanModal').classList.remove('active'); }
-
-// ============================================================
-// GARIS MANUAL
-// ============================================================
-function openManualLineEditor() {
-  renderManualLineList();
-  // isi dropdown from & to
-  const selFrom = document.getElementById('lineFrom');
-  const selTo = document.getElementById('lineTo');
-  selFrom.innerHTML = '<option value="">— Pilih —</option>';
-  selTo.innerHTML = '<option value="">— Pilih —</option>';
-  DATA.forEach(x => {
-    const o1 = document.createElement('option');
-    o1.value = x.id; o1.textContent = `${x.nama} (${x.jabatan})`;
-    selFrom.appendChild(o1);
-    const o2 = document.createElement('option');
-    o2.value = x.id; o2.textContent = `${x.nama} (${x.jabatan})`;
-    selTo.appendChild(o2);
-  });
-  document.getElementById('lineModal').classList.add('active');
-}
-function renderManualLineList() {
-  const el = document.getElementById('manualLineList'); if (!el) return;
-  if (MANUAL_LINES.length === 0) {
-    el.innerHTML = '<div style="text-align:center;color:#94a3b8;font-size:11px;padding:10px;">Belum ada garis manual.</div>';
-    return;
-  }
-  el.innerHTML = MANUAL_LINES.map((l, i) => {
-    const from = DATA.find(x => x.id === l.from);
-    const to = DATA.find(x => x.id === l.to);
-    return `<div class="manual-line-item">
-      <span>${from?.nama || '?'} → ${to?.nama || '?'}</span>
-      <button onclick="removeManualLine(${i})">🗑 Hapus</button>
-    </div>`;
-  }).join('');
-}
-function addManualLine() {
-  const from = document.getElementById('lineFrom').value;
-  const to = document.getElementById('lineTo').value;
-  if (!from || !to) { alert('Pilih atasan dan bawahan'); return; }
-  if (from === to) { alert('Tidak boleh sama'); return; }
-  if (MANUAL_LINES.some(l => l.from === from && l.to === to)) { alert('Garis ini sudah ada'); return; }
-  MANUAL_LINES.push({ from, to });
-  saveManualLines(); renderManualLineList(); renderOrg();
-}
-function removeManualLine(i) {
-  if (!confirm('Hapus garis ini?')) return;
-  MANUAL_LINES.splice(i,1);
-  saveManualLines(); renderManualLineList(); renderOrg();
-}
-function closeManualLineEditor() { document.getElementById('lineModal').classList.remove('active'); }
-
-// ============================================================
-// MODAL EDIT PEGAWAI (existing)
+// MODAL EDIT PEGAWAI
 // ============================================================
 function openEdit(id, tab) {
   editingId = id; currentTab = tab || 'diri';
@@ -1018,9 +696,7 @@ function openEdit(id, tab) {
   document.getElementById('editNama').value = p.nama;
   document.getElementById('editNipp').value = p.nipp;
   document.getElementById('editGrade').value = p.grade;
-  // isi dropdown jabatan
-  const selJ = document.getElementById('editJabatan');
-  selJ.innerHTML = JABATAN_LIST.map(j => `<option ${p.jabatan===j?'selected':''}>${j}</option>`).join('');
+  document.getElementById('editJabatan').value = p.jabatan;
   document.getElementById('editIjazahDimiliki').value = p.ijazahDimiliki || 'SMA';
   document.getElementById('editIjazahDiakui').value = p.ijazahDiakui || 'SMA';
   document.getElementById('editDiklat').value = p.diklat || '';
@@ -1042,9 +718,7 @@ function openEdit(id, tab) {
   const fe = document.getElementById('fotoEmpty');
   if (p.foto) { fp.src = p.foto; fp.style.display='block'; fe.style.display='none'; }
   else { fp.style.display='none'; fe.style.display='block'; }
-  renderFileList('fileList', p.files || [], 'scEmpty', 'smartcard');
-  renderFileList('kecakapanList', p.kecakapanFiles || [], 'kecakapanEmpty', 'kecakapan');
-  renderFileList('fotoDokumenList', p.fotoDokumen || [], 'fotoDokumenEmpty', 'fotoDokumen');
+  renderFileList();
   switchTab(currentTab);
   document.getElementById('modalTitle').textContent = 'Edit — ' + p.nama;
   document.getElementById('modalBackdrop').classList.add('active');
@@ -1112,42 +786,36 @@ function handleFotoUpload(event) {
   };
   r.readAsDataURL(f);
 }
-
-// GENERIC FILE UPLOAD (untuk smartcard, kecakapan, fotoDokumen)
-function handleGenericFileUpload(event, field, listId, emptyId) {
+function handleSCUpload(event) {
   const f = event.target.files[0]; if (!f) return;
   if (f.size > 5*1024*1024) { alert('❌ Maks 5MB'); return; }
   if (!['application/pdf','image/jpeg','image/png'].includes(f.type)) { alert('❌ PDF/JPG/PNG saja'); return; }
   const r = new FileReader();
   r.onload = e => {
     const p = DATA.find(x => x.id === editingId);
-    if (!p[field]) p[field] = [];
-    p[field].push({ nama:f.name, tipe:f.type, ukuran:f.size, data:e.target.result, uploadedAt:new Date().toISOString() });
-    saveData(); renderFileList(listId, p[field], emptyId, field);
+    if (!p.files) p.files = [];
+    p.files.push({ nama:f.name, tipe:f.type, ukuran:f.size, data:e.target.result, uploadedAt:new Date().toISOString() });
+    saveData(); renderFileList();
   };
   r.readAsDataURL(f);
 }
-function handleSCUpload(event) { handleGenericFileUpload(event, 'files', 'fileList', 'scEmpty'); }
-function handleKecakapanUpload(event) { handleGenericFileUpload(event, 'kecakapanFiles', 'kecakapanList', 'kecakapanEmpty'); }
-function handleFotoDokumenUpload(event) { handleGenericFileUpload(event, 'fotoDokumen', 'fotoDokumenList', 'fotoDokumenEmpty'); }
-
-function renderFileList(listId, files, emptyId, field) {
-  const ul = document.getElementById(listId);
-  const em = document.getElementById(emptyId);
-  if (!ul) return;
+function renderFileList() {
+  const p = DATA.find(x => x.id === editingId);
+  const ul = document.getElementById('fileList');
+  const em = document.getElementById('scEmpty');
   ul.innerHTML = '';
-  if (!files || files.length === 0) { if (em) em.style.display='block'; return; }
-  if (em) em.style.display='none';
-  files.forEach((f, i) => {
+  if (!p.files || p.files.length === 0) { em.style.display='block'; return; }
+  em.style.display='none';
+  p.files.forEach((f, i) => {
     const li = document.createElement('li');
-    li.innerHTML = `<span>📄 ${f.nama} <span style="color:#94a3b8">(${(f.ukuran/1024).toFixed(0)} KB)</span></span><button onclick="deleteFileGeneric('${field}','${listId}','${emptyId}',${i})">🗑</button>`;
+    li.innerHTML = `<span>📄 ${f.nama} <span style="color:#94a3b8">(${(f.ukuran/1024).toFixed(0)} KB)</span></span><button onclick="deleteFile(${i})">🗑</button>`;
     ul.appendChild(li);
   });
 }
-function deleteFileGeneric(field, listId, emptyId, i) {
+function deleteFile(i) {
   if (!confirm('Hapus file?')) return;
   const p = DATA.find(x => x.id === editingId);
-  p[field].splice(i,1); saveData(); renderFileList(listId, p[field], emptyId, field);
+  p.files.splice(i,1); saveData(); renderFileList();
 }
 
 // ============================================================
@@ -1298,7 +966,8 @@ function renderDinamis() {
         <button class="btn-edit-link" onclick="openLinkModal('dinamis','${it.id}')">✏️</button>
         <button class="btn-del-link" onclick="deleteLink('dinamis','${it.id}')">🗑</button>
       </div>
-    </div>`).join('');
+    </div>
+  `).join('');
 }
 function deleteLink(mode, id) {
   if (!confirm('Hapus tautan?')) return;
@@ -1310,13 +979,10 @@ function deleteLink(mode, id) {
 // EVENT GLOBAL
 // ============================================================
 document.getElementById('modalBackdrop').addEventListener('click', e => { if (e.target.id === 'modalBackdrop') closeModal(); });
-document.getElementById('addModal').addEventListener('click', e => { if (e.target.id === 'addModal') closeAddPegawai(); });
-document.getElementById('jabatanModal').addEventListener('click', e => { if (e.target.id === 'jabatanModal') closeJabatanEditor(); });
-document.getElementById('lineModal').addEventListener('click', e => { if (e.target.id === 'lineModal') closeManualLineEditor(); });
 document.getElementById('berandaModal').addEventListener('click', e => { if (e.target.id === 'berandaModal') closeBerandaEditor(); });
 document.getElementById('linkModal').addEventListener('click', e => { if (e.target.id === 'linkModal') closeLinkModal(); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeModal(); closeAddPegawai(); closeJabatanEditor(); closeManualLineEditor(); closeBerandaEditor(); closeLinkModal(); }
+  if (e.key === 'Escape') { closeModal(); closeBerandaEditor(); closeLinkModal(); }
 });
 
 // ============================================================
