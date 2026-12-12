@@ -6,7 +6,7 @@
 <title>Dashboard Stasiun Ketapang</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-/* CSS SAMA SEPERTI SEBELUMNYA (Tidak ada perubahan) */
+/* CSS SAMA SEPERTI SEBELUMNYA */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', Roboto, sans-serif; background: #f0f4f8; color: #1e293b; padding: 16px; }
 header { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; padding: 16px 20px; border-radius: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
@@ -194,7 +194,6 @@ header .saved { font-size: 11px; opacity: 0.85; }
 <body>
 
 <header>
-  <!-- SISI KIRI: Logo Danantara + Teks -->
   <div style="display: flex; align-items: center; gap: 12px;">
     <div style="background: white; padding: 4px; border-radius: 8px; display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; overflow: hidden;">
       <img src="logo-danantara.png" alt="Danantara" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'">
@@ -204,14 +203,11 @@ header .saved { font-size: 11px; opacity: 0.85; }
       <p style="font-size: 11px; opacity: 0.9; margin-top: 2px;">Data Nominatif Pegawai & Informasi Stasiun 2026</p>
     </div>
   </div>
-
-  <!-- SISI KANAN: Status, Tombol Login, Logo KAI -->
   <div style="display: flex; align-items: center; gap: 12px;">
     <span class="saved" id="lastSaved">☁️ Menghubungkan...</span>
     <span id="userEmail" style="display:none; font-weight:600; font-size:11px;"></span>
     <button id="loginBtnHeader" onclick="openLogin()" style="display:none; background:rgba(255,255,255,0.2); color:white; border:1px solid rgba(255,255,255,0.4); padding:5px 10px; border-radius:6px; font-size:11px; cursor:pointer;">🔐 Login</button>
     <button id="logoutBtnHeader" onclick="doLogout()" style="display:none; background:rgba(255,255,255,0.2); color:white; border:1px solid rgba(255,255,255,0.4); padding:5px 10px; border-radius:6px; font-size:11px; cursor:pointer;">🚪 Logout</button>
-    
     <div style="background: white; padding: 4px; border-radius: 8px; display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; overflow: hidden;">
       <img src="logo-kai.png" alt="KAI" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'">
     </div>
@@ -220,7 +216,6 @@ header .saved { font-size: 11px; opacity: 0.85; }
 
 <div class="readonly-banner" id="readonlyBanner" style="display:none; background:#fef3c7; color:#92400e; padding:8px 14px; border-radius:8px; font-size:11px; font-weight:600; margin-bottom:14px;">👁️ Mode Lihat Saja — Login untuk mengedit data</div>
 
-<!-- NAV UTAMA -->
 <nav class="main-nav" id="mainNav">
   <button class="active" data-page="beranda" onclick="switchPage('beranda')">🏠 Beranda</button>
   <button data-page="struktur" onclick="switchPage('struktur')">🏢 Struktur</button>
@@ -229,7 +224,6 @@ header .saved { font-size: 11px; opacity: 0.85; }
   <button data-page="dinamis" onclick="switchPage('dinamis')">➕ Dinamis</button>
 </nav>
 
-<!-- ============ BERANDA ============ -->
 <div class="tab-page active" id="page-beranda">
   <div class="hero" id="heroBox">
     <div class="hero-bg" id="heroBg"></div>
@@ -254,7 +248,6 @@ header .saved { font-size: 11px; opacity: 0.85; }
   </div>
 </div>
 
-<!-- ============ STRUKTUR ============ -->
 <div class="tab-page" id="page-struktur">
   <div class="box">
     <h2>🌳 Struktur Organisasi</h2>
@@ -285,7 +278,6 @@ header .saved { font-size: 11px; opacity: 0.85; }
   </div>
 </div>
 
-<!-- ============ EMPLASEMEN ============ -->
 <div class="tab-page" id="page-emplasemen">
   <div class="box">
     <h2>🗺️ Gambar Emplasemen</h2>
@@ -295,7 +287,6 @@ header .saved { font-size: 11px; opacity: 0.85; }
   </div>
 </div>
 
-<!-- ============ SOP ============ -->
 <div class="tab-page" id="page-sop">
   <div class="box">
     <h2>📋 SOP & Instruksi Penting</h2>
@@ -304,7 +295,6 @@ header .saved { font-size: 11px; opacity: 0.85; }
   </div>
 </div>
 
-<!-- ============ DINAMIS ============ -->
 <div class="tab-page" id="page-dinamis">
   <div class="box">
     <h2>➕ Menu Dinamis</h2>
@@ -314,7 +304,6 @@ header .saved { font-size: 11px; opacity: 0.85; }
   </div>
 </div>
 
-<!-- ============ MODAL EDIT PEGAWAI ============ -->
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal">
     <div class="modal-header">
@@ -326,7 +315,6 @@ header .saved { font-size: 11px; opacity: 0.85; }
       <div class="tab" data-tab="sertifikasi" onclick="switchTab('sertifikasi')">Sertifikasi</div>
       <div class="tab" data-tab="dokumen" onclick="switchTab('dokumen')">Dokumen</div>
     </div>
-
     <div class="tab-content" id="tab-diri">
       <div class="form-group"><label>Nama Lengkap</label><input type="text" id="editNama"></div>
       <div class="form-row">
@@ -334,27 +322,17 @@ header .saved { font-size: 11px; opacity: 0.85; }
         <div class="form-group"><label>Grade</label><input type="number" id="editGrade"></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Jabatan</label>
-          <select id="editJabatan" onchange="onJabatanChange()"></select>
-          <input type="text" id="editJabatanBaru" placeholder="Ketik jabatan baru…" maxlength="40" style="display:none;margin-top:6px;">
-        </div>
+        <div class="form-group"><label>Jabatan</label><select id="editJabatan" onchange="onJabatanChange()"></select><input type="text" id="editJabatanBaru" placeholder="Ketik jabatan baru…" maxlength="40" style="display:none;margin-top:6px;"></div>
         <div class="form-group"><label>Atasan</label><select id="editAtasan"></select></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Ijazah Dimiliki</label>
-          <select id="editIjazahDimiliki"><option>SMA</option><option>D3</option><option>S1</option><option>S2</option></select>
-        </div>
-        <div class="form-group"><label>Ijazah Diakui</label>
-          <select id="editIjazahDiakui"><option>SMA</option><option>D3</option><option>S1</option><option>S2</option></select>
-        </div>
+        <div class="form-group"><label>Ijazah Dimiliki</label><select id="editIjazahDimiliki"><option>SMA</option><option>D3</option><option>S1</option><option>S2</option></select></div>
+        <div class="form-group"><label>Ijazah Diakui</label><select id="editIjazahDiakui"><option>SMA</option><option>D3</option><option>S1</option><option>S2</option></select></div>
       </div>
-      <div class="form-group"><label>Diklat</label>
-        <select id="editDiklat"><option value="">-</option><option>L3</option><option>L4</option><option>ASP</option></select>
-      </div>
+      <div class="form-group"><label>Diklat</label><select id="editDiklat"><option value="">-</option><option>L3</option><option>L4</option><option>ASP</option></select></div>
       <div class="form-group"><label>Tanggal Pensiun</label><input type="date" id="editPensiun"></div>
       <div class="form-group"><label>Keterangan</label><textarea id="editKeterangan" rows="2"></textarea></div>
     </div>
-
     <div class="tab-content" id="tab-sertifikasi" style="display:none">
       <h4 style="font-size:12px;margin-bottom:8px;color:#1e40af;">🪪 Tanda Kecakapan</h4>
       <div class="form-group"><label>Jenis</label><input type="text" id="editKecakapanJenis" placeholder="L3 / ASP / dll"></div>
@@ -365,13 +343,9 @@ header .saved { font-size: 11px; opacity: 0.85; }
       <div class="form-group"><label>Berlaku Sampai</label><input type="date" id="editSertifikasiTanggal"></div>
       <div class="status-note" id="statusSertifikasi"></div>
     </div>
-
     <div class="tab-content" id="tab-dokumen" style="display:none">
       <h4 style="font-size:12px;margin-bottom:8px;color:#1e40af;">📷 Foto Diri</h4>
-      <div style="text-align:center;margin-bottom:10px;">
-        <img id="fotoPreview" class="upload-preview" style="display:none">
-        <div id="fotoEmpty" style="font-size:36px;color:#cbd5e1;margin-bottom:6px;">👤</div>
-      </div>
+      <div style="text-align:center;margin-bottom:10px;"><img id="fotoPreview" class="upload-preview" style="display:none"><div id="fotoEmpty" style="font-size:36px;color:#cbd5e1;margin-bottom:6px;">👤</div></div>
       <label class="upload-area"><input type="file" accept="image/jpeg,image/png" onchange="handleFotoUpload(event)">📤 Klik untuk unggah foto (JPG/PNG, maks 5MB)</label>
       <div id="fotoStatus" style="font-size:10px;color:#64748b;margin-top:5px;"></div>
       <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;">
@@ -385,7 +359,6 @@ header .saved { font-size: 11px; opacity: 0.85; }
       <ul class="file-list" id="fileList"></ul>
       <div id="scEmpty" class="empty-hint">Belum ada smartcard.</div>
     </div>
-
     <div class="modal-footer">
       <button id="btnHapusPegawai" class="btn-del" style="margin-right:auto;" onclick="deleteFromModal()">🗑 Hapus</button>
       <button class="btn-cancel" onclick="closeModal()">Batal</button>
@@ -394,64 +367,40 @@ header .saved { font-size: 11px; opacity: 0.85; }
   </div>
 </div>
 
-<!-- ============ MODAL HAPUS ANGGOTA ============ -->
 <div class="modal-backdrop" id="deleteModal">
   <div class="modal" style="max-width:460px;">
     <div class="modal-header"><h3>Hapus Anggota</h3><button class="close" onclick="closeDeleteModal()">✕</button></div>
-    <div class="tab-content">
-      <div class="form-group"><input type="text" id="delSearch" placeholder="Cari nama, NIPP, atau jabatan…" oninput="filterDeleteList()"></div>
-      <div class="del-list" id="delList"></div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn-cancel" onclick="closeDeleteModal()">Batal</button>
-      <button class="btn-del" onclick="deleteChecked()">🗑 Hapus yang dipilih</button>
-    </div>
+    <div class="tab-content"><div class="form-group"><input type="text" id="delSearch" placeholder="Cari nama, NIPP, atau jabatan…" oninput="filterDeleteList()"></div><div class="del-list" id="delList"></div></div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeDeleteModal()">Batal</button><button class="btn-del" onclick="deleteChecked()">🗑 Hapus yang dipilih</button></div>
   </div>
 </div>
 
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('active')"><img id="lightboxImg" alt="Pratinjau"></div>
 <div class="toast" id="toast"></div>
 
-<!-- ============ MODAL EDIT BERANDA ============ -->
 <div class="modal-backdrop" id="berandaModal">
   <div class="modal" style="max-width:500px;">
-    <div class="modal-header">
-      <h3 id="berandaModalTitle">Edit</h3>
-      <button class="close" onclick="closeBerandaEditor()">✕</button>
-    </div>
+    <div class="modal-header"><h3 id="berandaModalTitle">Edit</h3><button class="close" onclick="closeBerandaEditor()">✕</button></div>
     <div class="tab-content" id="berandaModalBody"></div>
-    <div class="modal-footer">
-      <button class="btn-cancel" onclick="closeBerandaEditor()">Batal</button>
-      <button class="btn-save" onclick="saveBeranda()">💾 Simpan</button>
-    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeBerandaEditor()">Batal</button><button class="btn-save" onclick="saveBeranda()">💾 Simpan</button></div>
   </div>
 </div>
 
-<!-- ============ MODAL LINK ============ -->
 <div class="modal-backdrop" id="linkModal">
   <div class="modal" style="max-width:460px;">
-    <div class="modal-header">
-      <h3 id="linkModalTitle">Tambah Link</h3>
-      <button class="close" onclick="closeLinkModal()">✕</button>
-    </div>
+    <div class="modal-header"><h3 id="linkModalTitle">Tambah Link</h3><button class="close" onclick="closeLinkModal()">✕</button></div>
     <div class="tab-content">
       <div class="form-group"><label>Judul</label><input type="text" id="linkJudul" placeholder="Judul tautan"></div>
       <div class="form-group"><label>URL / Link</label><input type="url" id="linkUrl" placeholder="https://..."></div>
-      <div class="form-group" id="linkKategoriGroup">
-        <label>Kategori</label>
-        <select id="linkKategori"><option value="sop">SOP</option><option value="instruksi">Instruksi Penting</option><option value="lainnya">Lainnya</option></select>
-      </div>
+      <div class="form-group" id="linkKategoriGroup"><label>Kategori</label><select id="linkKategori"><option value="sop">SOP</option><option value="instruksi">Instruksi Penting</option><option value="lainnya">Lainnya</option></select></div>
     </div>
-    <div class="modal-footer">
-      <button class="btn-cancel" onclick="closeLinkModal()">Batal</button>
-      <button class="btn-save" onclick="saveLink()">💾 Simpan</button>
-    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeLinkModal()">Batal</button><button class="btn-save" onclick="saveLink()">💾 Simpan</button></div>
   </div>
 </div>
 
 <script>
 // ============================================================
-// KONFIGURASI SUPABASE
+// KONFIGURASI SUPABASE (HANYA SATU DEKLARASI)
 // ============================================================
 const SUPABASE_URL = 'https://gtyuhwysqqrwnqpfhgac.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_tQywhg4PPfK9WCx9NcIVpw_RT0x-SEo';
@@ -459,7 +408,7 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const BUCKET = 'dashboard-files';
 
 // ============================================================
-// DATA AWAL
+// DATA AWAL (SEEDING)
 // ============================================================
 const INITIAL_DATA = [
   {id:'p1', nama:'EFANDI SETYO BUDI', nipp:'41600', jabatan:'KS', grade:9, atasan:null, ijazahDimiliki:'SMA', ijazahDiakui:'SMA', diklat:'L3', pensiun:'2029-05-01', kecakapanJenis:'L3', kecakapanTgl:'2026-09-20', sertifikasiTgl:'', keterangan:'', foto:null, files:[], kecakapanFiles:[], fotoDokumen:[]},
@@ -509,7 +458,7 @@ let linkModalMode = 'sop';
 let editingLinkId = null;
 let CURRENT_USER = null;
 let isReadOnly = true;
-let canEditStructure = false; // Flag untuk akses admin
+let canEditStructure = false; // Flag: true = admin, false = user biasa
 
 // State Kanvas
 const CARD_W = 200, CARD_H = 132, GAP_X = 30, GAP_Y = 64, GAP_STACK = 24, PAD = 30;
@@ -543,7 +492,7 @@ async function checkSession() {
   if (session) {
     CURRENT_USER = session.user;
     isReadOnly = false;
-    canEditStructure = true; // SEMENTARA: Semua user login adalah admin. (Bisa diubah nanti)
+    canEditStructure = true; // SEMENTARA: Semua user login = admin
     updateAuthUI();
   } else {
     CURRENT_USER = null;
@@ -573,7 +522,7 @@ async function doLogin(event) {
 async function doLogout() { if (!confirm('Logout?')) return; await supabaseClient.auth.signOut(); CURRENT_USER = null; isReadOnly = true; canEditStructure = false; updateAuthUI(); location.reload(); }
 
 // ============================================================
-// CRUD
+// CRUD SUPABASE
 // ============================================================
 async function loadAll() {
   try {
@@ -586,10 +535,20 @@ async function loadAll() {
       supabaseClient.from('jabatan').select('*').order('urutan'),
       supabaseClient.from('manual_lines').select('*').order('created_at')
     ]);
+
     if (pRes.error) throw pRes.error;
-    if (pRes.data && pRes.data.length > 0) DATA = pRes.data.map(mapPegawaiFromDB);
-    else if (!isReadOnly) { stamp('⏳ Menyiapkan data awal...'); for (const p of INITIAL_DATA) await upsertPegawai(p); DATA = JSON.parse(JSON.stringify(INITIAL_DATA)); }
-    else DATA = JSON.parse(JSON.stringify(INITIAL_DATA));
+
+    if (pRes.data && pRes.data.length > 0) {
+      DATA = pRes.data.map(mapPegawaiFromDB);
+    } else if (!isReadOnly) {
+      // Seeding pertama kali
+      stamp('⏳ Menyiapkan data awal...');
+      for (const p of INITIAL_DATA) await upsertPegawai(p);
+      DATA = JSON.parse(JSON.stringify(INITIAL_DATA));
+    } else {
+      DATA = JSON.parse(JSON.stringify(INITIAL_DATA));
+    }
+
     EMPLASEMEN = (eRes.data || []).map(e => ({ id: e.id, judul: e.judul, namaFile: e.nama_file, tipe: e.tipe, url: e.url }));
     SOP = (sRes.data || []).map(s => ({ id:s.id, judul:s.judul, url:s.url, kategori:s.kategori }));
     DINAMIS = (dRes.data || []).map(d => ({ id:d.id, judul:d.judul, url:d.url }));
