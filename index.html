@@ -9,32 +9,10 @@
 body { font-family: 'Segoe UI', Roboto, sans-serif; background: #f0f4f8; color: #1e293b; padding: 16px; }
 
 /* HEADER */
-<header>
-  <!-- SISI KIRI: Logo Danantara + Teks -->
-  <div style="display: flex; align-items: center; gap: 12px;">
-    <!-- LOGO DANANTARA (Pojok Kiri) -->
-    <div style="background: white; padding: 4px; border-radius: 8px; display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; overflow: hidden;">
-      <!-- Pastikan file logo-danantara.png ada di folder yang sama -->
-      <img src="logo-danantara.png" alt="Danantara" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'">
-    </div>
-    
-    <div>
-      <h1 style="font-size: 18px; margin: 0;">Dashboard Stasiun Ketapang</h1>
-      <p style="font-size: 11px; opacity: 0.9; margin-top: 2px;">Data Nominatif Pegawai & Informasi Stasiun 2026</p>
-    </div>
-  </div>
-
-  <!-- SISI KANAN: Status, Tombol Login, Logo KAI -->
-  <div style="display: flex; align-items: center; gap: 12px;">
-    <span class="saved" id="lastSaved">💾 Tersimpan otomatis</span>
-    
-    <!-- LOGO KAI (Pojok Kanan) -->
-    <div style="background: white; padding: 4px; border-radius: 8px; display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; overflow: hidden;">
-      <!-- Pastikan file logo-kai.png ada di folder yang sama -->
-      <img src="logo-kai.png" alt="KAI" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'">
-    </div>
-  </div>
-</header>
+header { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; padding: 16px 20px; border-radius: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+header h1 { font-size: 18px; }
+header p { font-size: 11px; opacity: 0.9; margin-top: 2px; }
+header .saved { font-size: 11px; opacity: 0.85; }
 
 /* NAV UTAMA */
 .main-nav { display: flex; gap: 4px; background: white; border-radius: 12px; padding: 6px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); overflow-x: auto; }
