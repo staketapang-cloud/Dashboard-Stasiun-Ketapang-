@@ -1699,10 +1699,40 @@ function jadwalkanKirim(tunda = 600) {
 }
 
 // ---------- ambil ----------
+const BATAS_MUAT = 90000;
+async function ambil(buat, batas = BATAS_MUAT) {
+  for (let coba = 1; ; coba++) {
+    const henti = new AbortController();
+    const waktu = setTimeout(() => henti.abort(), batas);
+    let res;
+    try { res = await buat().abortSignal(henti.signal); }
+    catch (e) { res = { error: e }; }
+    finally { clearTimeout(waktu); }
+    if (!res.error) return res.data;
+    if (coba === 2) throw henti.signal.aborted ? new Error('koneksi terlalu lambat atau database tidak menjawab') : res.error;
+  }
+}
+// beberapa rekaman sekaligus agar muat lebih cepat; urutan hasil tetap
+async function unduhRekaman(daftar, progres) {
+  const hasil = new Array(daftar.length);
+  let berikut = 0, selesai = 0, gagal = false;
+  const pekerja = async () => {
+    while (!gagal && berikut < daftar.length) {
+      const i = berikut++, r = daftar[i];
+      try {
+        hasil[i] = await ambil(() => sb.from('catatan').select('koleksi,id,data,updated_at')
+          .eq('koleksi', r.koleksi).eq('id', r.id).maybeSingle(), 180000);
+      } catch (e) { gagal = true; throw new Error(`data ${r.koleksi}/${r.id}: ${e.message || e}`); }
+      if (progres) progres(++selesai, daftar.length);
+    }
+  };
+  await Promise.all(Array.from({ length: 5 }, pekerja));
+  return hasil;
+}
 async function daftarServer() {
   const semua = [];
   for (let dari = 0; ; dari += 1000) {
-    const rows = cek(await sb.from('catatan').select('koleksi,id,updated_at')
+    const rows = await ambil(() => sb.from('catatan').select('koleksi,id,updated_at')
       .order('koleksi').order('id').range(dari, dari + 999));
     semua.push(...rows);
     if (rows.length < 1000) return semua;
@@ -1716,11 +1746,7 @@ async function tarik() {
   const baru = daftar.filter(r => versi.get(kunciRec(r.koleksi, r.id)) !== r.updated_at);
   const ada = new Set(daftar.map(r => kunciRec(r.koleksi, r.id)));
   const hilang = [...base.keys()].filter(k => !ada.has(k));
-  const rows = [];
-  for (const r of baru) {
-    rows.push(cek(await sb.from('catatan').select('koleksi,id,data,updated_at')
-      .eq('koleksi', r.koleksi).eq('id', r.id).maybeSingle()));
-  }
+  const rows = await unduhRekaman(baru, siapSinkron ? null : (n, total) => pesanLogin(`Memuat data ${n} dari ${total}…`));
   if (siapSinkron && sedangDiedit()) return false;
   const m = collect();
   const belumTerkirim = k => base.has(k) && (!m.has(k) || stabil(m.get(k).data) !== base.get(k));
@@ -1806,14 +1832,15 @@ async function keluar() {
 }
 async function buka() {
   try {
-    pesanLogin('Memuat data…');
+    pesanLogin('Memeriksa akun…');
     await muatAkses();
     if (!akses.peran) {
       await sb.auth.signOut();
       pesanLogin(`Akun ${akses.email} sedang diblokir admin.`, true);
       return;
     }
-    const siap = cek(await sb.from('catatan').select('id').eq('koleksi', 'meta').eq('id', 'siap'));
+    pesanLogin('Membaca daftar data…');
+    const siap = await ambil(() => sb.from('catatan').select('id').eq('koleksi', 'meta').eq('id', 'siap'), 30000);
     if (siap.length) { await tarik(); }
     else if (!(await unggahPertama())) return;
     siapSinkron = true;
@@ -1824,7 +1851,7 @@ async function buka() {
     switchPage('beranda');
   } catch (e) {
     console.warn(e);
-    pesanLogin('Gagal memuat: ' + (e.message || e) + '. Periksa koneksi, setup.sql, akses.sql dan publik.sql, lalu muat ulang halaman.', true);
+    pesanLogin('Gagal memuat: ' + (e.message || e) + '. Periksa koneksi internet, lalu muat ulang halaman.', true);
   }
 }
 async function unggahPertama() {
@@ -2104,7 +2131,7 @@ let akses = { pegawai_id: null, dikunci: false, klaim_mandiri: true, terklaim: [
 const bolehLihatDok = id => !ONLINE || isAdmin() || akses.dokumen_terbuka || akses.pegawai_id === id;
 
 async function muatAkses() {
-  const a = cek(await sb.rpc('akses_saya'));
+  const a = await ambil(() => sb.rpc('akses_saya'), 30000);
   const berubah = stabil(a) !== stabil(akses);
   akses = a;
   peran = a.peran === 'admin' ? 'admin' : 'anggota';
