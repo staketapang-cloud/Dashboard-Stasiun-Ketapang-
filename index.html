@@ -255,6 +255,19 @@ button.kpi:hover { box-shadow: 0 4px 14px rgba(30,64,175,0.18); }
 #loginMsg { font-size: 12px; color: #92400e; margin-bottom: 10px; line-height: 1.5; }
 #btnKeluar { display: none; margin-left: 8px; background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.4); border-radius: 6px; padding: 3px 9px; font-size: 11px; cursor: pointer; }
 .hanya-anggota { display: none; }
+#btnAkses { display: none; margin-left: 8px; background: #fbbf24; color: #1e293b; border: none; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+.info-klaim { display: none; background: #fef3c7; color: #92400e; padding: 9px 20px; font-size: 11.5px; line-height: 1.5; }
+.ocard.milikku { border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139,92,246,0.3); }
+.ocard .card-actions button:disabled { opacity: 0.55; cursor: not-allowed; }
+.akses-saklar { display: flex; gap: 10px; background: #eff6ff; padding: 10px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+.akses-saklar small, .akses-baris small { display: block; color: #64748b; font-size: 10.5px; }
+#aksesIsi h4 { font-size: 12px; color: #1e40af; margin: 16px 0 8px; }
+.akses-tambah { display: flex; gap: 6px; margin-bottom: 8px; }
+.akses-tambah input { flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; }
+.akses-baris { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; background: #f1f5f9; border-radius: 8px; padding: 8px 10px; margin-bottom: 5px; font-size: 12px; }
+.akses-baris .siapa { flex: 1; min-width: 160px; overflow-wrap: anywhere; }
+#aksesIsi button { border: none; border-radius: 6px; padding: 6px 9px; font-size: 11px; font-weight: 600; cursor: pointer; background: #dbeafe; color: #1e40af; }
+#aksesIsi button.merah { background: #fee2e2; color: #991b1b; }
 body.anggota .hanya-anggota { display: inline; }
 body.anggota .org-toolbar button[onclick="openAdd()"], body.anggota .org-toolbar .danger,
 body.anggota .org-toolbar label, body.anggota #btnUndo, body.anggota button[onclick="tidyUp()"],
@@ -274,7 +287,7 @@ body.anggota .org-lines .hit { pointer-events: none; }
     <h1>🏢 Dashboard Stasiun Ketapang</h1>
     <p>Data Nominatif Pegawai & Informasi Stasiun 2026</p>
   </div>
-  <div><span class="saved" id="lastSaved">💾 Tersimpan otomatis</span><button id="btnKeluar" onclick="keluar()">Keluar</button></div>
+  <div><span class="saved" id="lastSaved">💾 Tersimpan otomatis</span><button id="btnAkses" onclick="bukaAkses()">🔐 Kelola Akses</button><button id="btnKeluar" onclick="keluar()">Keluar</button></div>
 </header>
 
 <!-- NAV UTAMA -->
@@ -389,6 +402,7 @@ body.anggota .org-lines .hit { pointer-events: none; }
       <div class="tab" data-tab="dokumen" onclick="switchTab('dokumen')">Dokumen</div>
     </div>
 
+    <div class="info-klaim" id="infoKlaim">Data ini belum punya pemilik. Setelah selesai mengisi, tekan <b>Simpan &amp; kunci</b>. Lakukan hanya pada data Anda sendiri.</div>
     <div class="tab-content" id="tab-diri">
       <div class="form-group"><label>Nama Lengkap</label><input type="text" id="editNama"></div>
       <div class="form-row">
@@ -451,7 +465,7 @@ body.anggota .org-lines .hit { pointer-events: none; }
     <div class="modal-footer">
       <button id="btnHapusPegawai" class="btn-del" style="margin-right:auto;" onclick="deleteFromModal()">🗑 Hapus</button>
       <button class="btn-cancel" onclick="closeModal()">Batal</button>
-      <button class="btn-save" onclick="savePegawai()">💾 Simpan</button>
+      <button class="btn-save" onclick="simpanPegawai()">💾 Simpan</button>
     </div>
   </div>
 </div>
@@ -468,6 +482,14 @@ body.anggota .org-lines .hit { pointer-events: none; }
       <button class="btn-cancel" onclick="closeDeleteModal()">Batal</button>
       <button class="btn-del" onclick="deleteChecked()">🗑 Hapus yang dipilih</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="aksesModal">
+  <div class="modal" style="max-width:600px;">
+    <div class="modal-header"><h3>🔐 Kelola Akses</h3><button class="close" onclick="tutupAkses()">✕</button></div>
+    <div class="tab-content" id="aksesIsi"></div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="tutupAkses()">Tutup</button></div>
   </div>
 </div>
 
@@ -898,7 +920,8 @@ function renderOrg() {
     const s = statusKecakapanPegawai(p);
     const rc = p.jabatan === 'KS' ? 'ks' : p.jabatan === 'WKS' ? 'wks' : '';
     const boss = p.atasan && person(p.atasan);
-    return `<div class="ocard ${rc}" data-id="${escapeHtml(p.id)}" style="left:${p.x}px;top:${p.y}px">
+    const milik = !isAdmin() && akses.pegawai_id === p.id ? 'milikku' : '';
+    return `<div class="ocard ${rc} ${milik}" data-id="${escapeHtml(p.id)}" style="left:${p.x}px;top:${p.y}px">
       <div class="top">
         <div class="avatar">${p.foto ? `<img src="${p.foto}" alt="">` : '👤'}</div>
         <div class="info">
@@ -910,7 +933,7 @@ function renderOrg() {
       <div class="boss">⬆ ${boss ? 'Atasan: ' + escapeHtml(boss.nama) : 'Tanpa atasan'}</div>
       <div><span class="badge ${s.cls}">🪪 ${s.label}</span></div>
       <div class="card-actions">
-        <button class="btn-edit" data-act="edit">✏️ Edit</button>
+        <button class="btn-edit" data-act="edit" ${bolehEdit(p.id) ? '' : 'disabled'}>${!bolehEdit(p.id) ? '🔒 Terkunci' : akses.pegawai_id === p.id && !isAdmin() ? '✏️ Data Saya' : '✏️ Edit'}</button>
         <button data-act="dokumen" title="Lihat foto, smartcard, tanda kecakapan">📁</button>
         <button data-act="add" title="Tambah bawahan">➕</button>
         <button class="btn-x" data-act="del" title="Hapus anggota">🗑</button>
@@ -1129,7 +1152,7 @@ function deletePeople(ids) {
   if (!victims.length) return false;
   const who = victims.length === 1 ? victims[0].nama : `${victims.length} anggota`;
   const orphan = DATA.some(p => !gone.has(p.id) && gone.has(p.atasan));
-  if (!confirm(`Hapus ${who}?` + (orphan ? '\nBawahannya akan dipindahkan ke atasan di atasnya.' : ''))) return false;
+  if (!confirm(`Hapus ${who}?` + (orphan ? '\nBawahannya akan dipindahkan ke atasan di atasnya.' : '') + (ONLINE ? '\nEmail tersimpannya dihapus dan loginnya diblokir.' : ''))) return false;
   pushUndo();
   const newBoss = new Map();
   DATA.filter(p => !gone.has(p.id)).forEach(p => {
@@ -1188,6 +1211,7 @@ function openAdd(bossId) {
 }
 function openEdit(id, tab) {
   const p = person(id); if (!p) return;
+  if (!bolehEdit(id)) { toast('🔒 Anda tidak punya akses untuk mengubah data ini'); return; }
   draft = null;
   openForm(p, tab || 'diri');
 }
@@ -1224,6 +1248,7 @@ function openForm(p, tab) {
   document.getElementById('btnHapusPegawai').style.display = draft ? 'none' : '';
   document.getElementById('modalTitle').textContent = draft ? 'Tambah Anggota' : 'Edit — ' + p.nama;
   document.getElementById('modalBackdrop').classList.add('active');
+  tandaiSimpan();
 }
 function switchTab(tab) {
   currentTab = tab;
@@ -1321,6 +1346,7 @@ function showFoto(src) {
 async function handleFotoUpload(event) {
   const f = event.target.files[0]; event.target.value = '';
   const p = currentPerson(); if (!f || !p) return;
+  if (p && !draft && !(await pastikanPemilik(p.id))) return;
   const st = document.getElementById('fotoStatus');
   const err = checkImage(f);
   if (err) { st.textContent = '❌ ' + err; st.style.color = '#ef4444'; return; }
@@ -1335,6 +1361,7 @@ async function handleFotoUpload(event) {
 async function handleTKUpload(event) {
   const files = [...event.target.files]; event.target.value = '';
   const p = currentPerson(); if (!p) return;
+  if (p && !draft && !(await pastikanPemilik(p.id))) return;
   for (const f of files) {
     const err = checkImage(f);
     if (err) { alert(`❌ ${f.name}: ${err}`); continue; }
@@ -1360,14 +1387,16 @@ function viewImage(src) {
   const list = currentPerson()?.tandaKecakapan || [];
   bukaPenampil(list, Math.max(0, list.findIndex(f => f.data === src)));
 }
-function deleteTK(i) {
+async function deleteTK(i) {
+  if (!draft && !(await pastikanPemilik(editingId))) return;
   if (!confirm('Hapus foto tanda kecakapan?')) return;
   const p = currentPerson();
   p.tandaKecakapan.splice(i, 1); commitDoc(() => {}); renderTK();
 }
-function handleSCUpload(event) {
+async function handleSCUpload(event) {
   const f = event.target.files[0]; event.target.value = '';
   const p = currentPerson(); if (!f || !p) return;
+  if (!draft && !(await pastikanPemilik(p.id))) return;
   if (f.size > 5*1024*1024) { alert('❌ Maks 5MB'); return; }
   if (!['application/pdf','image/jpeg','image/png'].includes(f.type)) { alert('❌ PDF/JPG/PNG saja'); return; }
   const r = new FileReader();
@@ -1391,7 +1420,8 @@ function renderFileList() {
     ul.appendChild(li);
   });
 }
-function deleteFile(i) {
+async function deleteFile(i) {
+  if (!draft && !(await pastikanPemilik(editingId))) return;
   if (!confirm('Hapus file?')) return;
   const p = currentPerson();
   p.files.splice(i,1); commitDoc(() => {}); renderFileList();
@@ -1604,7 +1634,10 @@ async function kirim(progres) {
   let hapus = [...base.keys()].filter(k => !sekarang.has(k));
   if (!isAdmin()) {
     // anggota hanya boleh memperbarui data & dokumen pegawai yang sudah ada
-    ubah = ubah.filter(([k, r]) => base.has(k) && (r.koleksi === 'pegawai' || r.koleksi === 'dokumen'));
+    const boleh = ([k, r]) => base.has(k) && r.id === akses.pegawai_id && (r.koleksi === 'pegawai' || r.koleksi === 'dokumen');
+    // perubahan di luar hak akses dibatalkan: nilai server diambil lagi
+    ubah.filter(x => !boleh(x)).forEach(([k, r]) => { base.set(k, stabil(r.data)); versi.delete(k); });
+    ubah = ubah.filter(boleh);
     hapus = [];
   }
   let n = 0;
@@ -1616,8 +1649,9 @@ async function kirim(progres) {
         .select('updated_at').single());
       versi.set(k, row.updated_at);
     } else {
-      cek(await sb.from('catatan').update({ data: JSON.parse(isi) })
+      const hasil = cek(await sb.from('catatan').update({ data: JSON.parse(isi) })
         .eq('koleksi', r.koleksi).eq('id', r.id).select('id'));
+      if (!hasil.length) alert('🔒 Perubahan ditolak: akses Anda untuk data ini sudah dikunci atau dicabut.');
       versi.delete(k); // ambil ulang: database menjaga posisi & atasan versi admin
     }
     base.set(k, isi);
@@ -1660,6 +1694,8 @@ async function daftarServer() {
 }
 const sedangDiedit = () => !!document.querySelector('.modal-backdrop.active') || sedangGeser() || !!linkingFrom;
 async function tarik() {
+  const aksesBerubah = siapSinkron ? await muatAkses() : false;
+  if (siapSinkron && !akses.peran) { adaPerubahan = false; await sb.auth.signOut(); location.reload(); return false; }
   const daftar = await daftarServer();
   const baru = daftar.filter(r => versi.get(kunciRec(r.koleksi, r.id)) !== r.updated_at);
   const ada = new Set(daftar.map(r => kunciRec(r.koleksi, r.id)));
@@ -1685,7 +1721,7 @@ async function tarik() {
     m.delete(k); base.delete(k); versi.delete(k); berubah = true;
   });
   if (berubah) { terapkan(m); undoStack = []; }
-  return berubah;
+  return berubah || aksesBerubah;
 }
 function segarkan() {
   if (!siapSinkron || document.hidden || sedangDiedit()) return;
@@ -1734,25 +1770,24 @@ async function keluar() {
 async function buka() {
   try {
     pesanLogin('Memuat data…');
-    const akun = cek(await sb.from('pengguna_diizinkan').select('email,peran'));
-    if (!akun.length) {
+    await muatAkses();
+    if (!akses.peran) {
       await sb.auth.signOut();
-      pesanLogin('Akun ini belum diizinkan. Minta pengelola menambahkan email Anda.', true);
+      pesanLogin(`Akun ${akses.email} belum diizinkan atau sedang diblokir. Hubungi admin.`, true);
       return;
     }
-    peran = akun[0].peran === 'admin' ? 'admin' : 'anggota';
-    document.body.classList.toggle('anggota', !isAdmin());
     const siap = cek(await sb.from('catatan').select('id').eq('koleksi', 'meta').eq('id', 'siap'));
     if (siap.length) { await tarik(); }
     else if (!(await unggahPertama())) return;
     siapSinkron = true;
     document.getElementById('loginBox').classList.remove('active');
     document.getElementById('btnKeluar').style.display = 'inline-block';
+    document.getElementById('btnAkses').style.display = isAdmin() ? 'inline-block' : 'none';
     status('☁️ Tersinkron ' + jam());
     switchPage('beranda');
   } catch (e) {
     console.warn(e);
-    pesanLogin('Gagal memuat: ' + (e.message || e) + '. Periksa koneksi dan setup.sql, lalu muat ulang halaman.', true);
+    pesanLogin('Gagal memuat: ' + (e.message || e) + '. Periksa koneksi, setup.sql dan akses.sql, lalu muat ulang halaman.', true);
   }
 }
 async function unggahPertama() {
@@ -1871,6 +1906,7 @@ function bukaGaleri(id) {
       else halamanPdf(f, 500, 1).then(h => gambar.src = h[0]).catch(() => { gambar.remove(); nama.textContent = '📄 ' + f.nama; });
     });
   });
+  document.querySelector('#galeriModal .btn-save').style.display = bolehEdit(id) ? '' : 'none';
   document.getElementById('galeriModal').classList.add('active');
 }
 function tutupGaleri() { document.getElementById('galeriModal').classList.remove('active'); }
@@ -2024,6 +2060,120 @@ function bukaRingkasan(jenis) {
 function tutupRingkasan() { document.getElementById('ringkasanModal').classList.remove('active'); }
 
 // ============================================================
+// KEPEMILIKAN DATA & KONTROL AKSES
+// ============================================================
+let akses = { pegawai_id: null, dikunci: false, klaim_mandiri: true, terklaim: [], email: '' };
+
+async function muatAkses() {
+  const a = cek(await sb.rpc('akses_saya'));
+  const berubah = stabil(a) !== stabil(akses);
+  akses = a;
+  peran = a.peran === 'admin' ? 'admin' : 'anggota';
+  document.body.classList.toggle('anggota', !isAdmin());
+  return berubah;
+}
+function bolehEdit(id) {
+  if (isAdmin()) return true;
+  if (akses.pegawai_id) return akses.pegawai_id === id && !akses.dikunci;
+  return !!akses.klaim_mandiri && !akses.terklaim.includes(id);
+}
+const belumPunyaData = () => !isAdmin() && !akses.pegawai_id;
+
+// sebelum menyimpan/mengunggah: anggota harus menjadi pemilik data tersebut
+async function pastikanPemilik(id) {
+  if (!bolehEdit(id)) { alert('🔒 Anda tidak punya akses untuk mengubah data ini.'); return false; }
+  if (!belumPunyaData()) return true;
+  const p = person(id);
+  if (!confirm(`Simpan email dan kunci data?\n\n${p.nama} (NIPP ${p.nipp})\nEmail: ${akses.email}\n\nPastikan ini data ANDA SENDIRI. Setelah dikunci, Anda hanya bisa mengubah data ini, dan hanya admin yang bisa melepasnya.`)) return false;
+  const { error } = await sb.rpc('klaim_data', { pid: id });
+  if (error) { alert('❌ ' + error.message); await muatAkses(); renderOrg(); return false; }
+  await muatAkses();
+  renderOrg(); tandaiSimpan(); toast('🔐 Data dikunci dengan email Anda');
+  return true;
+}
+async function simpanPegawai() {
+  if (!draft && !(await pastikanPemilik(editingId))) return;
+  savePegawai();
+}
+function tandaiSimpan() {
+  const klaim = belumPunyaData();
+  document.querySelector('#modalBackdrop .btn-save').textContent = klaim ? '🔐 Simpan & kunci dengan email saya' : '💾 Simpan';
+  document.getElementById('infoKlaim').style.display = klaim ? 'block' : 'none';
+}
+
+// ---------- panel admin ----------
+async function bukaAkses() {
+  if (!isAdmin() || !sb) return;
+  document.getElementById('aksesModal').classList.add('active');
+  document.getElementById('aksesIsi').textContent = 'Memuat…';
+  await gambarAkses();
+}
+function tutupAkses() { document.getElementById('aksesModal').classList.remove('active'); }
+async function gambarAkses() {
+  try {
+    const [pemilik, akun, atur] = await Promise.all([
+      sb.from('pemilik').select('pegawai_id,email,dikunci'),
+      sb.from('pengguna_diizinkan').select('email,aktif').order('email'),
+      sb.from('pengaturan').select('klaim_mandiri').eq('id', 1).single()
+    ]).then(r => r.map(cek));
+    const milik = new Map(pemilik.map(x => [x.pegawai_id, x]));
+    const tombol = (aksi, nilai, teks, cls = '') => `<button type="button" class="${cls}" data-aksi="${aksi}" data-nilai="${escapeHtml(nilai)}">${teks}</button>`;
+    document.getElementById('aksesIsi').innerHTML = `
+      <label class="akses-saklar"><input type="checkbox" id="klaimMandiri" ${atur.klaim_mandiri ? 'checked' : ''}>
+        <span><b>Pegawai boleh mengunci datanya sendiri</b><br><small>Matikan jika hanya admin yang menetapkan email.</small></span></label>
+      <h4>Email yang boleh login</h4>
+      <div class="akses-tambah"><input type="email" id="akunBaru" placeholder="email@gmail.com">${tombol('tambah', '', '➕ Izinkan')}</div>
+      ${akun.filter(a => a.email.toLowerCase() !== akses.email).map(a => `
+        <div class="akses-baris"><span class="siapa"><b>${escapeHtml(a.email)}</b><small>${a.aktif ? 'Aktif' : '⛔ Login diblokir'}</small></span>
+          ${tombol(a.aktif ? 'blokir' : 'aktifkan', a.email, a.aktif ? '⛔ Blokir' : '✅ Aktifkan', a.aktif ? 'merah' : '')}</div>`).join('') || '<div class="empty-hint">Belum ada akun selain admin.</div>'}
+      <h4>Email tersimpan per pegawai</h4>
+      <div class="form-group"><input type="text" id="cariAkses" placeholder="Cari nama atau NIPP…"></div>
+      <div id="daftarMilik">${DATA.map(p => { const m = milik.get(p.id); return `
+        <div class="akses-baris pegawai"><span class="siapa"><b>${escapeHtml(p.nama)}</b><small>NIPP ${escapeHtml(p.nipp)} · ${m ? escapeHtml(m.email) + (m.dikunci ? ' · 🔒 dikunci admin' : '') : 'belum ada email'}</small></span>
+          ${tombol('email', p.id, m ? '✏️ Ganti' : '➕ Email')}
+          ${m ? tombol(m.dikunci ? 'buka' : 'kunci', p.id, m.dikunci ? '🔓 Buka' : '🔒 Kunci') + tombol('hapus', p.id, '🗑 Hapus', 'merah') : ''}</div>`; }).join('')}</div>`;
+    document.getElementById('cariAkses').oninput = e => {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll('#daftarMilik .akses-baris').forEach(b => b.style.display = b.querySelector('.siapa').textContent.toLowerCase().includes(q) ? '' : 'none');
+    };
+    document.getElementById('klaimMandiri').onchange = e => jalankan(() => sb.from('pengaturan').update({ klaim_mandiri: e.target.checked }).eq('id', 1));
+    document.querySelectorAll('#aksesIsi [data-aksi]').forEach(b => b.onclick = () => aksiAkses(b.dataset.aksi, b.dataset.nilai, milik));
+  } catch (e) {
+    document.getElementById('aksesIsi').textContent = 'Gagal memuat: ' + (e.message || e) + '. Sudahkah akses.sql dijalankan?';
+  }
+}
+async function jalankan(perintah) {
+  const { error } = await perintah();
+  if (error) alert('❌ ' + (error.code === '23505' ? 'Email itu sudah dipakai pegawai atau akun lain.' : error.message));
+  await gambarAkses();
+  return !error;
+}
+const emailSah = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+async function aksiAkses(aksi, nilai, milik) {
+  if (aksi === 'tambah') {
+    const email = document.getElementById('akunBaru').value.trim().toLowerCase();
+    if (!emailSah(email)) { alert('Email tidak valid.'); return; }
+    await jalankan(() => sb.from('pengguna_diizinkan').upsert({ email, aktif: true }));
+  } else if (aksi === 'blokir' || aksi === 'aktifkan') {
+    if (aksi === 'blokir' && !confirm(`Blokir login ${nilai}?`)) return;
+    await jalankan(() => sb.from('pengguna_diizinkan').update({ aktif: aksi === 'aktifkan' }).eq('email', nilai));
+  } else if (aksi === 'email') {
+    const lama = milik.get(nilai)?.email || '';
+    const email = (prompt(`Email untuk ${person(nilai).nama}:`, lama) || '').trim().toLowerCase();
+    if (!email || email === lama) return;
+    if (!emailSah(email) || email === akses.email) { alert('Email tidak valid (tidak boleh email admin).'); return; }
+    if (await jalankan(() => sb.from('pemilik').upsert({ pegawai_id: nilai, email, dikunci: false })))
+      await jalankan(() => sb.from('pengguna_diizinkan').upsert({ email, aktif: true }));
+  } else if (aksi === 'kunci' || aksi === 'buka') {
+    await jalankan(() => sb.from('pemilik').update({ dikunci: aksi === 'kunci' }).eq('pegawai_id', nilai));
+  } else if (aksi === 'hapus') {
+    if (!confirm(`Hapus email tersimpan untuk ${person(nilai).nama}?\nData ini bisa dikunci ulang dengan email baru.`)) return;
+    await jalankan(() => sb.from('pemilik').delete().eq('pegawai_id', nilai));
+  }
+  await muatAkses(); renderOrg();
+}
+
+// ============================================================
 // EVENT GLOBAL
 // ============================================================
 document.getElementById('modalBackdrop').addEventListener('click', e => { if (e.target.id === 'modalBackdrop') closeModal(); });
@@ -2033,7 +2183,7 @@ document.getElementById('galeriModal').addEventListener('click', e => { if (e.ta
 document.getElementById('deleteModal').addEventListener('click', e => { if (e.target.id === 'deleteModal') closeDeleteModal(); });
 document.getElementById('linkModal').addEventListener('click', e => { if (e.target.id === 'linkModal') closeLinkModal(); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if (document.getElementById('lightbox').classList.contains('active')) { tutupPenampil(); return; } tutupGaleri(); tutupRingkasan(); cancelLinking(); closeDeleteModal(); closeModal(); closeBerandaEditor(); closeLinkModal(); }
+  if (e.key === 'Escape') { if (document.getElementById('lightbox').classList.contains('active')) { tutupPenampil(); return; } tutupGaleri(); tutupRingkasan(); tutupAkses(); cancelLinking(); closeDeleteModal(); closeModal(); closeBerandaEditor(); closeLinkModal(); }
 });
 
 // ============================================================
