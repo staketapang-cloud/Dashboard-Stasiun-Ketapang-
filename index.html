@@ -638,7 +638,7 @@ body.anggota .logo-kotak.kosong { display: none; }
       <div id="rosterBulan"></div>
       <h4 class="judul-kecil">Jam mulai dinas (WIB)</h4>
       <div class="input-baris"><label>Pagi <input type="time" id="jam-pagi"></label><label>Siang <input type="time" id="jam-siang"></label><label>Malam <input type="time" id="jam-malam"></label><button class="btn-save pil" onclick="simpanJamDinas()">Simpan jam</button></div>
-      <small style="display:block;color:#64748b;font-size:10.5px;margin-top:6px;">Jika diisi: sebelum jam pagi yang tampil masih jadwal kemarin, dan shift yang sedang berjalan ditandai.</small>
+      <small style="display:block;color:#64748b;font-size:10.5px;margin-top:6px;">Jika diisi: shift yang sedang berjalan ditandai, dan sebelum jam pagi petugas malam kemarin ikut ditampilkan.</small>
     </div>
   </div>
 </div>
@@ -2529,18 +2529,19 @@ const SIF = [['pagi', '🌅 Dinas Pagi'], ['siang', '☀️ Dinas Siang'], ['mal
 const hariWIB = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(d || new Date());
 const jamWIB = () => new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false });
 let tanggalTampil = '', sifTampil = '';
-// sebelum jam mulai dinas pagi, yang berdinas masih jadwal hari sebelumnya (dinas malam)
-function hariDinas() {
-  const pagi = BERANDA.jamDinas?.pagi;
-  return pagi && jamWIB() < pagi ? hariWIB(new Date(Date.now() - 86400000)) : hariWIB();
-}
+const hariDinas = () => hariWIB();
+const kemarinWIB = () => hariWIB(new Date(Date.now() - 86400000));
 function sifSekarang() {
   const j = BERANDA.jamDinas, k = jamWIB();
   if (!j || !j.pagi || !j.siang || !j.malam) return '';
-  return k >= j.pagi && k < j.siang ? 'pagi' : k >= j.siang && k < j.malam ? 'siang' : 'malam';
+  return k < j.pagi ? 'malamLalu' : k < j.siang ? 'pagi' : k < j.malam ? 'siang' : 'malam';
 }
 // satu rekaman per bulan; rekaman per tanggal (versi sebelumnya) tetap terbaca
-const bacaHari = tgl => DINASAN.find(d => d.id === tgl.slice(0, 7))?.hari?.[tgl.slice(8)] || DINASAN.find(d => d.id === tgl) || {};
+function bacaHari(tgl) {
+  const h = DINASAN.find(d => d.id === tgl.slice(0, 7))?.hari?.[tgl.slice(8)] || DINASAN.find(d => d.id === tgl) || {};
+  const ppkw = (h.harian || []).filter(x => x.pos === 'PPKW');
+  return ppkw.length ? { ...h, pagi: [...(h.pagi || []), ...ppkw], harian: h.harian.filter(x => x.pos !== 'PPKW') } : h;
+}
 function tulisHari(tgl, isi) {
   const id = tgl.slice(0, 7), lama = DINASAN.find(d => d.id === id);
   const bulan = { id, hari: { ...(lama?.hari || {}), [tgl.slice(8)]: isi } };
@@ -2654,8 +2655,13 @@ function renderDinas() {
   document.getElementById('dinasTanggal').textContent = tampilTanggal(tanggalTampil);
   const kotak = document.getElementById('dinasGrid');
   kotak.innerHTML = '';
-  SIF.forEach(([kunci, judul]) => {
-    const isi = Array.isArray(hari[kunci]) ? hari[kunci] : [];
+  const kolomTampil = SIF.map(([kunci, judul]) => [kunci, judul, hari[kunci]]);
+  if (sifTampil === 'malamLalu') {
+    const lalu = kemarinWIB();
+    kolomTampil.unshift(['malamLalu', `🌙 Malam ${tampilTanggal(lalu)}`, bacaHari(lalu).malam]);
+  }
+  kolomTampil.forEach(([kunci, judul, daftar]) => {
+    const isi = Array.isArray(daftar) ? daftar : [];
     if (kunci === 'harian' && !isi.length) return;
     const kolom = document.createElement('div'); kolom.className = 'sif sif-' + kunci + (kunci === sifTampil ? ' kini' : '');
     const h = document.createElement('h3'); h.textContent = judul + (kunci === sifTampil ? ' · sedang berdinas' : ''); kolom.appendChild(h);
@@ -2778,7 +2784,7 @@ async function kecilkanFotoLama() {
 const POS_DINAS = {};
 ['KS', 'WKS', 'SPV Perka', 'SPV Pelkom', 'SPV CC'].forEach((pos, i) => POS_DINAS[i + 1] = ['harian', pos]);
 ['PPKA', 'PRS A', 'PRS B', 'PLR 1', 'PLR 2', 'ADM'].forEach((pos, i) => ['pagi', 'siang', 'malam'].forEach((sif, j) => POS_DINAS[6 + i * 3 + j] = [sif, pos]));
-POS_DINAS[33] = ['harian', 'PPKW'];
+POS_DINAS[33] = ['pagi', 'PPKW'];
 const BULAN = ['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
 const namaBulan = id => new Date(id + '-01T00:00:00').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
 
