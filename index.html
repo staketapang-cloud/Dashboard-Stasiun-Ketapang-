@@ -1708,7 +1708,7 @@ async function daftarServer() {
     if (rows.length < 1000) return semua;
   }
 }
-const sedangDiedit = () => !!document.querySelector('.modal-backdrop.active') || sedangGeser() || !!linkingFrom;
+const sedangDiedit = () => sedangPulihkan || !!document.querySelector('.modal-backdrop.active') || sedangGeser() || !!linkingFrom;
 async function tarik() {
   const aksesBerubah = siapSinkron ? await muatAkses() : false;
   if (siapSinkron && !akses.peran) { adaPerubahan = false; await sb.auth.signOut(); location.reload(); return false; }
@@ -1725,6 +1725,7 @@ async function tarik() {
   const m = collect();
   const belumTerkirim = k => base.has(k) && (!m.has(k) || stabil(m.get(k).data) !== base.get(k));
   let berubah = false;
+  rows.filter(r => r && r.koleksi === 'meta').forEach(r => versi.set(kunciRec(r.koleksi, r.id), r.updated_at));
   rows.filter(r => r && r.koleksi !== 'meta').forEach(r => {
     const k = kunciRec(r.koleksi, r.id), isi = stabil(r.data);
     versi.set(k, r.updated_at);
@@ -1870,7 +1871,7 @@ function mulaiOnline() {
   document.addEventListener('visibilitychange', segarkan);
   window.addEventListener('focus', segarkan);
   setInterval(segarkan, 10000);
-  window.addEventListener('beforeunload', e => { if (adaPerubahan) { e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('beforeunload', e => { if (adaPerubahan || sedangPulihkan) { e.preventDefault(); e.returnValue = ''; } });
 }
 
 // ============================================================
@@ -2179,6 +2180,10 @@ async function gambarAkses() {
       ${akun.filter(a => a.email.toLowerCase() !== akses.email).map(a => `
         <div class="akses-baris"><span class="siapa"><b>${escapeHtml(a.email)}</b><small>${a.aktif ? 'Aktif' : '⛔ Login diblokir'}</small></span>
           ${tombol(a.aktif ? 'blokir' : 'aktifkan', a.email, a.aktif ? '⛔ Blokir' : '✅ Aktifkan', a.aktif ? 'merah' : '')}</div>`).join('') || '<div class="empty-hint">Belum ada akun selain admin.</div>'}
+      <h4>💾 Cadangan data</h4>
+      <div class="akses-tambah">${tombol('cadangkan', '', '⬇️ Cadangkan sekarang')}${tombol('pilih', '', '⬆️ Pulihkan dari berkas', 'merah')}<input type="file" id="berkasCadangan" accept=".json,application/json" style="display:none"></div>
+      <small id="infoCadangan" style="display:block;color:#64748b;font-size:10.5px;">${infoTerakhir()}</small>
+      <small style="display:block;color:#92400e;font-size:10.5px;margin-top:4px;">Berkas cadangan berisi NIPP dan dokumen pegawai. Simpan di laptop atau Drive pribadi, jangan diunggah ke GitHub.</small>
       <h4>Email tersimpan per pegawai</h4>
       <div class="form-group"><input type="text" id="cariAkses" placeholder="Cari nama atau NIPP…"></div>
       <div id="daftarMilik">${DATA.map(p => { const m = milik.get(p.id); return `
@@ -2191,6 +2196,7 @@ async function gambarAkses() {
     };
     document.getElementById('klaimMandiri').onchange = e => jalankan(() => sb.from('pengaturan').update({ klaim_mandiri: e.target.checked }).eq('id', 1));
     document.getElementById('dokTerbuka').onchange = e => jalankan(() => sb.from('pengaturan').update({ dokumen_terbuka: e.target.checked }).eq('id', 1));
+    document.getElementById('berkasCadangan').onchange = pulihkan;
     document.querySelectorAll('#aksesIsi [data-aksi]').forEach(b => b.onclick = () => aksiAkses(b.dataset.aksi, b.dataset.nilai, milik));
   } catch (e) {
     document.getElementById('aksesIsi').textContent = 'Gagal memuat: ' + (e.message || e) + '. Sudahkah akses.sql dan publik.sql dijalankan?';
@@ -2204,6 +2210,8 @@ async function jalankan(perintah) {
 }
 const emailSah = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 async function aksiAkses(aksi, nilai, milik) {
+  if (aksi === 'cadangkan') { await cadangkan(); return; }
+  if (aksi === 'pilih') { document.getElementById('berkasCadangan').click(); return; }
   if (aksi === 'kode') {
     if (await jalankan(() => sb.from('pengaturan').update({ kode: document.getElementById('kodeStasiun').value.trim() }).eq('id', 1))) toast('✅ Kode disimpan');
   } else if (aksi === 'blokir' || aksi === 'aktifkan') {
@@ -2223,6 +2231,103 @@ async function aksiAkses(aksi, nilai, milik) {
     await jalankan(() => sb.from('pemilik').delete().eq('pegawai_id', nilai));
   }
   await muatAkses(); renderOrg();
+}
+
+// ============================================================
+// CADANGAN & PEMULIHAN (khusus admin)
+// ============================================================
+let sedangPulihkan = false;
+const KOLEKSI_CADANGAN = ['pegawai','dokumen','emplasemen','sop','dinamis','beranda'];
+
+// samakan dulu dengan server, agar tidak ada perubahan yang tertinggal
+async function sinkronPenuh() {
+  clearTimeout(pushTimer); pushTimer = null;
+  await antrean;
+  await kirim();
+  adaPerubahan = false;
+}
+async function ambilCadangan() {
+  await sinkronPenuh();
+  const daftar = await daftarServer();
+  const records = [];
+  let n = 0;
+  for (const d of daftar.filter(d => KOLEKSI_CADANGAN.includes(d.koleksi))) {
+    const row = cek(await sb.from('catatan').select('koleksi,id,data').eq('koleksi', d.koleksi).eq('id', d.id).maybeSingle());
+    if (row) records.push(row);
+    statusCadangan(`Mengunduh data ${++n}…`);
+  }
+  const [pemilik, akun, atur] = await Promise.all([
+    sb.from('pemilik').select('pegawai_id,email,dikunci'),
+    sb.from('pengguna_diizinkan').select('email,aktif'),
+    sb.from('pengaturan').select('klaim_mandiri,dokumen_terbuka,kode').eq('id', 1).single()
+  ]).then(r => r.map(cek));
+  return { aplikasi: 'dashboard-ketapang', versi: 1, dibuat: new Date().toISOString(), records, pemilik, akun, pengaturan: atur };
+}
+function simpanBerkas(isi, awalan) {
+  const d = new Date(), dua = x => String(x).padStart(2, '0');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(isi)], { type: 'application/json' }));
+  a.download = `${awalan}-${isoTanggal(d)}-${dua(d.getHours())}${dua(d.getMinutes())}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  return a.download;
+}
+function statusCadangan(teks) { const el = document.getElementById('infoCadangan'); if (el) el.textContent = teks; }
+function infoTerakhir() {
+  let t = null;
+  try { t = localStorage.getItem('cadangan_terakhir'); } catch (e) {}
+  if (!t) return 'Belum pernah mencadangkan dari perangkat ini.';
+  const hari = Math.floor((Date.now() - new Date(t)) / 86400000);
+  return `Cadangan terakhir dari perangkat ini: ${new Date(t).toLocaleString('id-ID')}${hari >= 7 ? ` — sudah ${hari} hari, saatnya mencadangkan lagi.` : ''}`;
+}
+async function cadangkan() {
+  if (!isAdmin() || sedangPulihkan) return;
+  sedangPulihkan = true;
+  try {
+    const nama = simpanBerkas(await ambilCadangan(), 'cadangan-ketapang');
+    try { localStorage.setItem('cadangan_terakhir', new Date().toISOString()); } catch (e) {}
+    statusCadangan(`✅ ${nama} diunduh. Simpan di tempat pribadi.`);
+  } catch (e) { statusCadangan('❌ Gagal mencadangkan: ' + (e.message || e)); }
+  sedangPulihkan = false;
+}
+function periksaCadangan(c) {
+  const sah = c && c.aplikasi === 'dashboard-ketapang' && c.versi === 1 && Array.isArray(c.records) && Array.isArray(c.pemilik) && Array.isArray(c.akun)
+    && c.records.every(r => r && KOLEKSI_CADANGAN.includes(r.koleksi) && typeof r.id === 'string' && /^[\w-]+$/.test(r.id) && r.data && typeof r.data === 'object')
+    && c.records.some(r => r.koleksi === 'pegawai');
+  if (!sah) throw new Error('Berkas ini bukan cadangan dashboard yang utuh.');
+}
+async function pulihkan(event) {
+  const file = event.target.files[0]; event.target.value = '';
+  if (!file || !isAdmin() || sedangPulihkan) return;
+  sedangPulihkan = true;
+  let mulaiMenimpa = false;
+  try {
+    let c;
+    try { c = JSON.parse(await file.text()); } catch (e) { throw new Error('Berkas tidak bisa dibaca.'); }
+    periksaCadangan(c);
+    const jumlah = c.records.filter(r => r.koleksi === 'pegawai').length;
+    if (!confirm(`PULIHKAN data dari cadangan ${new Date(c.dibuat).toLocaleString('id-ID')} (${jumlah} pegawai)?\n\nSemua isi dashboard saat ini akan DIGANTI. Perubahan setelah tanggal tersebut hilang.\n\nData saat ini akan diunduh dulu sebagai pengaman.`)) { statusCadangan(infoTerakhir()); sedangPulihkan = false; return; }
+    simpanBerkas(await ambilCadangan(), 'sebelum-pulihkan');
+    statusCadangan('Memulihkan… jangan tutup halaman ini.');
+    mulaiMenimpa = true;
+    terapkan(new Map(c.records.map(r => [kunciRec(r.koleksi, r.id), r])));
+    undoStack = []; adaPerubahan = true;
+    await kirim((n, total) => statusCadangan(`Memulihkan ${n} dari ${total}… jangan tutup halaman ini.`));
+    adaPerubahan = false;
+    // email tersimpan, akun, dan pengaturan
+    const ada = new Set(DATA.map(p => p.id));
+    cek(await sb.from('pemilik').delete().neq('pegawai_id', ''));
+    for (const m of c.pemilik.filter(m => ada.has(m.pegawai_id))) cek(await sb.from('pemilik').insert({ pegawai_id: m.pegawai_id, email: m.email, dikunci: !!m.dikunci }));
+    for (const a of c.akun) cek(await sb.from('pengguna_diizinkan').upsert({ email: a.email, aktif: !!a.aktif }));
+    if (c.pengaturan) cek(await sb.from('pengaturan').update(c.pengaturan).eq('id', 1));
+    await muatAkses(); renderOrg(); renderBeranda();
+    await gambarAkses();
+    statusCadangan(`✅ Data dipulihkan (${jumlah} pegawai).`);
+  } catch (e) {
+    const pesan = '❌ ' + (e.message || e) + (mulaiMenimpa ? '\n\nPemulihan belum selesai. Jangan tutup halaman, lalu pilih lagi berkas cadangan yang sama.' : '');
+    statusCadangan(pesan); alert(pesan);
+  }
+  sedangPulihkan = false;
 }
 
 // ============================================================
