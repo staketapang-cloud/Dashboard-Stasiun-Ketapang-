@@ -2525,7 +2525,7 @@ async function pulihkan(event) {
 // ============================================================
 // JAM, MENU, INFO BERJALAN, DINAS HARI INI, LOGO
 // ============================================================
-const SIF = [['pagi', '🌅 Dinas Pagi'], ['siang', '☀️ Dinas Siang'], ['malam', '🌙 Dinas Malam'], ['harian', '🏢 Pejabat & Harian']];
+const SIF = [['pagi', '🌅 Dinas Pagi'], ['siang', '☀️ Dinas Siang'], ['malam', '🌙 Dinas Malam'], ['harian', '🏢 Pejabat']];
 const hariWIB = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(d || new Date());
 const jamWIB = () => new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false });
 let tanggalTampil = '', sifTampil = '';
@@ -2539,8 +2539,11 @@ function sifSekarang() {
 // satu rekaman per bulan; rekaman per tanggal (versi sebelumnya) tetap terbaca
 function bacaHari(tgl) {
   const h = DINASAN.find(d => d.id === tgl.slice(0, 7))?.hari?.[tgl.slice(8)] || DINASAN.find(d => d.id === tgl) || {};
-  const ppkw = (h.harian || []).filter(x => x.pos === 'PPKW');
-  return ppkw.length ? { ...h, pagi: [...(h.pagi || []), ...ppkw], harian: h.harian.filter(x => x.pos !== 'PPKW') } : h;
+  const iniPpkw = x => x.pos === 'PPKW' || /^PPKW$/i.test(cariPetugas(x)?.jabatan || '');
+  const ppkw = [...(h.harian || []), ...(h.siang || []), ...(h.malam || [])].filter(iniPpkw);
+  if (!ppkw.length) return h;
+  const tanpa = a => (a || []).filter(x => !iniPpkw(x));
+  return { ...h, pagi: [...(h.pagi || []), ...ppkw], siang: tanpa(h.siang), malam: tanpa(h.malam), harian: tanpa(h.harian) };
 }
 function tulisHari(tgl, isi) {
   const id = tgl.slice(0, 7), lama = DINASAN.find(d => d.id === id);
@@ -2696,7 +2699,7 @@ function gambarAturDinas() {
     const baris = document.createElement('label'); baris.className = 'akses-baris';
     const nama = document.createElement('span'); nama.className = 'siapa'; nama.textContent = `${p.nama} (${p.jabatan})`;
     const pilih = document.createElement('select'); pilih.dataset.id = p.id;
-    [['', '—'], ['pagi', 'Pagi'], ['siang', 'Siang'], ['malam', 'Malam'], ['harian', 'Harian']].forEach(([v, teks]) => pilih.add(new Option(teks, v)));
+    [['', '—'], ['pagi', 'Pagi'], ['siang', 'Siang'], ['malam', 'Malam'], ['harian', 'Pejabat']].forEach(([v, teks]) => pilih.add(new Option(teks, v)));
     pilih.value = (SIF.find(([k]) => (hari[k] || []).some(x => cariPetugas(x) === p)) || [''])[0];
     baris.append(nama, pilih); isi.appendChild(baris);
   });
@@ -2874,7 +2877,7 @@ function bacaRoster(lembar) {
       tanggal.forEach(([, t], i) => {
         const x = kode[i], m = /^(\d{1,2})(A?)$/.exec(x);
         if (!x || x === 'L' || x === 'CT') return;
-        if (x === 'A') hari.get(t).harian.push({ nipp, nama: nm, pos: 'Melopen', urut: 50 });
+        if (x === 'A') hari.get(t).pagi.push({ nipp, nama: nm, pos: 'Melopen', urut: 50 });
         else if (m && POS_DINAS[m[1]]) {
           const [sif, pos] = POS_DINAS[m[1]];
           hari.get(t)[sif].push({ nipp, nama: nm, pos: m[2] ? pos + ' · Melopen' : pos, urut: +m[1] + (m[2] ? 0.5 : 0) });
