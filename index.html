@@ -577,6 +577,8 @@ body.anggota .org-lines .hit { pointer-events: none; }
       <div class="form-group"><label>Email</label><input type="email" id="loginEmail" autocomplete="username" required></div>
       <div class="form-group"><label>Kata sandi</label><input type="password" id="loginSandi" autocomplete="current-password" required></div>
       <button type="submit">Masuk</button>
+      <button type="button" onclick="daftar()" style="background:white;color:#1e40af;border:1px solid #3b82f6;margin-top:8px;">Daftar akun baru</button>
+      <div style="font-size:11px;color:#64748b;margin-top:8px;line-height:1.5;">Belum punya akun? Isi email, buat kata sandi (minimal 6 karakter), lalu tekan <b>Daftar</b>.</div>
     </form>
   </div>
 </div>
@@ -1152,7 +1154,7 @@ function deletePeople(ids) {
   if (!victims.length) return false;
   const who = victims.length === 1 ? victims[0].nama : `${victims.length} anggota`;
   const orphan = DATA.some(p => !gone.has(p.id) && gone.has(p.atasan));
-  if (!confirm(`Hapus ${who}?` + (orphan ? '\nBawahannya akan dipindahkan ke atasan di atasnya.' : '') + (ONLINE ? '\nEmail tersimpannya dihapus dan loginnya diblokir.' : ''))) return false;
+  if (!confirm(`Hapus ${who}?` + (orphan ? '\nBawahannya akan dipindahkan ke atasan di atasnya.' : '') + (ONLINE ? '\nEmail tersimpannya ikut terhapus.' : ''))) return false;
   pushUndo();
   const newBoss = new Map();
   DATA.filter(p => !gone.has(p.id)).forEach(p => {
@@ -1600,10 +1602,10 @@ function collect() {
   const m = new Map();
   const add = (koleksi, id, data) => m.set(kunciRec(koleksi, id), { koleksi, id, data });
   DATA.forEach(p => {
-    const { foto, files, tandaKecakapan, ...inti } = p;
+    const { files, tandaKecakapan, ...inti } = p;
     add('pegawai', p.id, inti);
     // dokumen dipisah agar menggeser kartu tidak mengunggah ulang foto/berkas
-    add('dokumen', p.id, { foto: foto || null, files: files || [], tandaKecakapan: tandaKecakapan || [] });
+    add('dokumen', p.id, { files: files || [], tandaKecakapan: tandaKecakapan || [] });
   });
   EMPLASEMEN.forEach(x => add('emplasemen', x.id, x));
   SOP.forEach(x => add('sop', x.id, x));
@@ -1611,11 +1613,24 @@ function collect() {
   add('beranda', 'utama', BERANDA);
   return m;
 }
+// siapa pun bisa mendaftar, jadi isi dari database tidak dipercaya begitu saja
+const berkasAman = d => typeof d === 'string' && /^data:(image\/(jpeg|png)|application\/pdf);base64,[A-Za-z0-9+\/=]*$/.test(d);
+function bersihkan(id, d, dok) {
+  const p = { ...d, id };
+  ['nama','nipp','jabatan','ijazahDimiliki','ijazahDiakui','diklat','kecakapanJenis','keterangan'].forEach(k => p[k] = String(p[k] ?? ''));
+  ['pensiun','kecakapanTgl','sertifikasiTgl'].forEach(k => p[k] = /^\d{4}-\d{2}-\d{2}$/.test(p[k]) ? p[k] : '');
+  p.grade = Number(p.grade) || 0;
+  const foto = d.foto !== undefined ? d.foto : dok.foto;
+  p.foto = berkasAman(foto) ? foto : null;
+  const daftar = a => (Array.isArray(a) ? a : []).filter(f => f && berkasAman(f.data))
+    .map(f => ({ ...f, nama: String(f.nama ?? 'berkas'), ukuran: Number(f.ukuran) || 0 }));
+  p.files = daftar(dok.files); p.tandaKecakapan = daftar(dok.tandaKecakapan);
+  return p;
+}
 function terapkan(m) {
   const ambil = koleksi => [...m.values()].filter(r => r.koleksi === koleksi)
     .sort((a, b) => urutId(a.id) - urutId(b.id));
-  DATA = ambil('pegawai').map(r => ({ ...r.data,
-    ...(m.get(kunciRec('dokumen', r.id))?.data || { foto: null, files: [], tandaKecakapan: [] }) }));
+  DATA = ambil('pegawai').map(r => bersihkan(r.id, r.data, m.get(kunciRec('dokumen', r.id))?.data || {}));
   EMPLASEMEN = ambil('emplasemen').map(r => r.data);
   SOP = ambil('sop').map(r => r.data);
   DINAMIS = ambil('dinamis').map(r => r.data);
@@ -1634,7 +1649,8 @@ async function kirim(progres) {
   let hapus = [...base.keys()].filter(k => !sekarang.has(k));
   if (!isAdmin()) {
     // anggota hanya boleh memperbarui data & dokumen pegawai yang sudah ada
-    const boleh = ([k, r]) => base.has(k) && r.id === akses.pegawai_id && (r.koleksi === 'pegawai' || r.koleksi === 'dokumen');
+    ubah = ubah.filter(([k]) => base.has(k));
+    const boleh = ([k, r]) => r.id === akses.pegawai_id && (r.koleksi === 'pegawai' || r.koleksi === 'dokumen');
     // perubahan di luar hak akses dibatalkan: nilai server diambil lagi
     ubah.filter(x => !boleh(x)).forEach(([k, r]) => { base.set(k, stabil(r.data)); versi.delete(k); });
     ubah = ubah.filter(boleh);
@@ -1742,6 +1758,26 @@ function pesanLogin(teks, formulir) {
   document.getElementById('loginForm').style.display = formulir ? 'block' : 'none';
   document.getElementById('loginBox').classList.add('active');
 }
+function pesanGalat(e) {
+  const m = e.message || String(e);
+  if (/invalid login credentials/i.test(m)) return 'Email atau kata sandi salah. Belum punya akun? Tekan "Daftar akun baru".';
+  if (/email not confirmed/i.test(m)) return 'Email belum dikonfirmasi. Hubungi admin.';
+  if (/already registered/i.test(m)) return 'Email ini sudah terdaftar. Tekan "Masuk".';
+  if (/signups not allowed|signup is disabled|signups are disabled/i.test(m)) return 'Pendaftaran masih ditutup di pengaturan Supabase. Hubungi admin.';
+  if (/not authorized|rate limit/i.test(m)) return 'Email konfirmasi tidak bisa dikirim. Admin perlu mematikan "Confirm email" di Supabase.';
+  return 'Gagal: ' + m;
+}
+async function daftar() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const sandi = document.getElementById('loginSandi').value;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || sandi.length < 6) { pesanLogin('Isi email yang benar dan kata sandi minimal 6 karakter, lalu tekan Daftar.', true); return; }
+  pesanLogin('Mendaftarkan…', true);
+  const { data, error } = await sb.auth.signUp({ email, password: sandi });
+  if (error) { pesanLogin(pesanGalat(error), true); return; }
+  if (!data.session) { pesanLogin('Pendaftaran perlu konfirmasi email. Cek kotak masuk, atau hubungi admin.', true); return; }
+  document.getElementById('loginSandi').value = '';
+  buka();
+}
 async function masuk(event) {
   event.preventDefault();
   pesanLogin('Memeriksa…', true);
@@ -1749,7 +1785,7 @@ async function masuk(event) {
     email: document.getElementById('loginEmail').value.trim(),
     password: document.getElementById('loginSandi').value
   });
-  if (error) { pesanLogin('Gagal masuk: ' + error.message, true); return; }
+  if (error) { pesanLogin(pesanGalat(error), true); return; }
   document.getElementById('loginSandi').value = '';
   buka();
 }
@@ -1773,7 +1809,7 @@ async function buka() {
     await muatAkses();
     if (!akses.peran) {
       await sb.auth.signOut();
-      pesanLogin(`Akun ${akses.email} belum diizinkan atau sedang diblokir. Hubungi admin.`, true);
+      pesanLogin(`Akun ${akses.email} sedang diblokir admin.`, true);
       return;
     }
     const siap = cek(await sb.from('catatan').select('id').eq('koleksi', 'meta').eq('id', 'siap'));
@@ -1787,7 +1823,7 @@ async function buka() {
     switchPage('beranda');
   } catch (e) {
     console.warn(e);
-    pesanLogin('Gagal memuat: ' + (e.message || e) + '. Periksa koneksi, setup.sql dan akses.sql, lalu muat ulang halaman.', true);
+    pesanLogin('Gagal memuat: ' + (e.message || e) + '. Periksa koneksi, setup.sql, akses.sql dan publik.sql, lalu muat ulang halaman.', true);
   }
 }
 async function unggahPertama() {
@@ -1889,8 +1925,9 @@ function bukaGaleri(id) {
   isi.innerHTML = '';
   dokumenPegawai(p).forEach(bagian => {
     const h = document.createElement('h4'); h.textContent = bagian.judul; isi.appendChild(h);
-    if (!bagian.isi.length) {
-      const kosong = document.createElement('div'); kosong.className = 'empty-hint'; kosong.textContent = 'Belum diunggah.';
+    const tertutup = !bagian.judul.includes('Foto') && !bolehLihatDok(id);
+    if (tertutup || !bagian.isi.length) {
+      const kosong = document.createElement('div'); kosong.className = 'empty-hint'; kosong.textContent = tertutup ? '🔒 Hanya pemilik data dan admin yang bisa melihat.' : 'Belum diunggah.';
       isi.appendChild(kosong); return;
     }
     const grid = document.createElement('div'); grid.className = 'galeri-grid'; isi.appendChild(grid);
@@ -2062,7 +2099,8 @@ function tutupRingkasan() { document.getElementById('ringkasanModal').classList.
 // ============================================================
 // KEPEMILIKAN DATA & KONTROL AKSES
 // ============================================================
-let akses = { pegawai_id: null, dikunci: false, klaim_mandiri: true, terklaim: [], email: '' };
+let akses = { pegawai_id: null, dikunci: false, klaim_mandiri: true, terklaim: [], email: '', dokumen_terbuka: false, perlu_kode: false };
+const bolehLihatDok = id => !ONLINE || isAdmin() || akses.dokumen_terbuka || akses.pegawai_id === id;
 
 async function muatAkses() {
   const a = cek(await sb.rpc('akses_saya'));
@@ -2085,9 +2123,20 @@ async function pastikanPemilik(id) {
   if (!belumPunyaData()) return true;
   const p = person(id);
   if (!confirm(`Simpan email dan kunci data?\n\n${p.nama} (NIPP ${p.nipp})\nEmail: ${akses.email}\n\nPastikan ini data ANDA SENDIRI. Setelah dikunci, Anda hanya bisa mengubah data ini, dan hanya admin yang bisa melepasnya.`)) return false;
-  const { error } = await sb.rpc('klaim_data', { pid: id });
+  let kode = '';
+  if (akses.perlu_kode) { kode = (prompt('Masukkan kode stasiun (tanyakan ke admin):') || '').trim(); if (!kode) return false; }
+  const { error } = await sb.rpc('klaim_data', { pid: id, kode_masuk: kode });
   if (error) { alert('❌ ' + error.message); await muatAkses(); renderOrg(); return false; }
   await muatAkses();
+  // ambil dokumen yang sudah ada agar tidak tertimpa oleh unggahan baru
+  const { data: row, error: gagal } = await sb.from('catatan').select('data,updated_at').eq('koleksi', 'dokumen').eq('id', id).maybeSingle();
+  if (gagal) { alert('❌ Gagal memuat dokumen, muat ulang halaman.'); return false; }
+  if (row) {
+    const bersih = bersihkan(id, p, row.data);
+    p.files = bersih.files; p.tandaKecakapan = bersih.tandaKecakapan;
+    base.set(kunciRec('dokumen', id), stabil(row.data)); versi.set(kunciRec('dokumen', id), row.updated_at);
+    renderTK(); renderFileList();
+  }
   renderOrg(); tandaiSimpan(); toast('🔐 Data dikunci dengan email Anda');
   return true;
 }
@@ -2114,15 +2163,19 @@ async function gambarAkses() {
     const [pemilik, akun, atur] = await Promise.all([
       sb.from('pemilik').select('pegawai_id,email,dikunci'),
       sb.from('pengguna_diizinkan').select('email,aktif').order('email'),
-      sb.from('pengaturan').select('klaim_mandiri').eq('id', 1).single()
+      sb.from('pengaturan').select('klaim_mandiri,dokumen_terbuka,kode').eq('id', 1).single()
     ]).then(r => r.map(cek));
     const milik = new Map(pemilik.map(x => [x.pegawai_id, x]));
     const tombol = (aksi, nilai, teks, cls = '') => `<button type="button" class="${cls}" data-aksi="${aksi}" data-nilai="${escapeHtml(nilai)}">${teks}</button>`;
     document.getElementById('aksesIsi').innerHTML = `
       <label class="akses-saklar"><input type="checkbox" id="klaimMandiri" ${atur.klaim_mandiri ? 'checked' : ''}>
         <span><b>Pegawai boleh mengunci datanya sendiri</b><br><small>Matikan jika hanya admin yang menetapkan email.</small></span></label>
-      <h4>Email yang boleh login</h4>
-      <div class="akses-tambah"><input type="email" id="akunBaru" placeholder="email@gmail.com">${tombol('tambah', '', '➕ Izinkan')}</div>
+      <label class="akses-saklar" style="margin-top:6px;"><input type="checkbox" id="dokTerbuka" ${atur.dokumen_terbuka ? 'checked' : ''}>
+        <span><b>Smartcard & kecakapan bisa dilihat semua yang login</b><br><small>Mati: hanya pemilik data dan admin. Siapa pun bisa mendaftar, jadi hati-hati.</small></span></label>
+      <h4>Kode stasiun (opsional)</h4>
+      <div class="akses-tambah"><input type="text" id="kodeStasiun" value="${escapeHtml(atur.kode)}" placeholder="Kosong = tanpa kode">${tombol('kode', '', '💾 Simpan')}</div>
+      <small style="color:#64748b;font-size:10.5px;">Jika diisi, kode diminta saat seseorang pertama kali mengunci data.</small>
+      <h4>Akun yang pernah login</h4>
       ${akun.filter(a => a.email.toLowerCase() !== akses.email).map(a => `
         <div class="akses-baris"><span class="siapa"><b>${escapeHtml(a.email)}</b><small>${a.aktif ? 'Aktif' : '⛔ Login diblokir'}</small></span>
           ${tombol(a.aktif ? 'blokir' : 'aktifkan', a.email, a.aktif ? '⛔ Blokir' : '✅ Aktifkan', a.aktif ? 'merah' : '')}</div>`).join('') || '<div class="empty-hint">Belum ada akun selain admin.</div>'}
@@ -2137,9 +2190,10 @@ async function gambarAkses() {
       document.querySelectorAll('#daftarMilik .akses-baris').forEach(b => b.style.display = b.querySelector('.siapa').textContent.toLowerCase().includes(q) ? '' : 'none');
     };
     document.getElementById('klaimMandiri').onchange = e => jalankan(() => sb.from('pengaturan').update({ klaim_mandiri: e.target.checked }).eq('id', 1));
+    document.getElementById('dokTerbuka').onchange = e => jalankan(() => sb.from('pengaturan').update({ dokumen_terbuka: e.target.checked }).eq('id', 1));
     document.querySelectorAll('#aksesIsi [data-aksi]').forEach(b => b.onclick = () => aksiAkses(b.dataset.aksi, b.dataset.nilai, milik));
   } catch (e) {
-    document.getElementById('aksesIsi').textContent = 'Gagal memuat: ' + (e.message || e) + '. Sudahkah akses.sql dijalankan?';
+    document.getElementById('aksesIsi').textContent = 'Gagal memuat: ' + (e.message || e) + '. Sudahkah akses.sql dan publik.sql dijalankan?';
   }
 }
 async function jalankan(perintah) {
@@ -2150,10 +2204,8 @@ async function jalankan(perintah) {
 }
 const emailSah = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 async function aksiAkses(aksi, nilai, milik) {
-  if (aksi === 'tambah') {
-    const email = document.getElementById('akunBaru').value.trim().toLowerCase();
-    if (!emailSah(email)) { alert('Email tidak valid.'); return; }
-    await jalankan(() => sb.from('pengguna_diizinkan').upsert({ email, aktif: true }));
+  if (aksi === 'kode') {
+    if (await jalankan(() => sb.from('pengaturan').update({ kode: document.getElementById('kodeStasiun').value.trim() }).eq('id', 1))) toast('✅ Kode disimpan');
   } else if (aksi === 'blokir' || aksi === 'aktifkan') {
     if (aksi === 'blokir' && !confirm(`Blokir login ${nilai}?`)) return;
     await jalankan(() => sb.from('pengguna_diizinkan').update({ aktif: aksi === 'aktifkan' }).eq('email', nilai));
