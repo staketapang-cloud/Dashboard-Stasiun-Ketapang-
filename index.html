@@ -380,6 +380,7 @@ body.anggota .logo-kotak.kosong { display: none; }
 .status-note.perubahan { white-space: pre-line; max-height: 200px; overflow: auto; line-height: 1.6; }
 .pil.hapus-merah { background: #fee2e2; color: #991b1b; margin-right: auto; }
 @media (max-width: 560px) { .tabel-ka { font-size: 11px; } .tabel-ka th, .tabel-ka td { padding: 6px 4px; } .tabel-ka .cap { padding: 2px 5px; font-size: 9.5px; } }
+.btn-ukuran { background: #fff3ea; color: #c8500f; border: none; padding: 5px 11px; border-radius: 6px; font-size: 11px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -438,12 +439,13 @@ body.anggota .logo-kotak.kosong { display: none; }
   </div>
 
   <div class="beranda-card">
-    <h2><span>🕒 Jadwal Kedatangan &amp; Keberangkatan KA</span><span class="hanya-admin"><button class="edit-btn" onclick="bukaImpor()">📥 Impor Excel</button> <button class="edit-btn" onclick="bukaEditKA()">➕ Tambah KA</button></span></h2>
+    <h2><span>🕒 Jadwal Kedatangan &amp; Keberangkatan KA</span><span><button type="button" class="btn-ukuran" id="btnUkuran" onclick="ubahUkuranJadwal()"></button> <span class="hanya-admin"><button class="edit-btn" onclick="bukaImpor()">📥 Impor Excel</button> <button class="edit-btn" onclick="bukaEditKA()">➕ Tambah KA</button></span></span></h2>
     <div class="tabel-gulir"><table class="tabel-ka">
       <thead><tr><th>KA</th><th>Relasi</th><th>Datang</th><th>Berangkat</th><th>Jalur</th><th>Status</th><th class="hanya-admin"></th></tr></thead>
       <tbody id="jadwalBadan"></tbody>
     </table></div>
     <div class="empty-hint" id="jadwalKosong">Jadwal belum diisi.</div>
+    <div class="empty-hint" id="jadwalInfo"></div>
   </div>
 
   <div class="beranda-card">
@@ -3227,14 +3229,34 @@ function renderStatusKA() {
       : 'Jadwal belum diisi.'));
   }
 }
+// pilihan ringkas/penuh diingat di perangkat masing-masing
+let jadwalRingkas = false;
+try { jadwalRingkas = localStorage.getItem('jadwal_ringkas') === '1'; } catch (e) {}
+function ubahUkuranJadwal() {
+  jadwalRingkas = !jadwalRingkas; sudahGulir = false;
+  try { localStorage.setItem('jadwal_ringkas', jadwalRingkas ? '1' : '0'); } catch (e) {}
+  renderJadwal();
+}
+// kereta terdekat: waktu datang/berangkat berikutnya (termasuk menit ini), yang batal dilewati
+function keretaTerdekat(data, menitKini) {
+  const jalan = data.filter(k => k.status !== 'BATAL' && keMenit(jamAcuan(k)) !== null);
+  const selisih = k => (keMenit(jamAcuan(k)) - menitKini + 1440) % 1440;
+  const min = Math.min(...jalan.map(selisih));
+  return jalan.filter(k => selisih(k) === min);
+}
 function renderJadwal() {
   renderStatusKA();
   const badan = document.getElementById('jadwalBadan'), kini = keMenit(jamWIB());
   const gulir = badan.closest('.tabel-gulir'), posisi = gulir.scrollTop;
   badan.innerHTML = '';
-  const data = jadwalUrut();
+  const semua = jadwalUrut(), data = jadwalRingkas ? keretaTerdekat(semua, kini) : semua;
+  const tombol = document.getElementById('btnUkuran');
+  tombol.textContent = jadwalRingkas ? '🔼 Maximize' : '🔽 Minimize';
+  tombol.setAttribute('aria-expanded', !jadwalRingkas);
+  document.getElementById('jadwalInfo').textContent = jadwalRingkas && data.length
+    ? `Kereta terdekat${keMenit(jamAcuan(data[0])) < kini ? ' (besok)' : ''}. Tekan Maximize untuk melihat semua ${semua.length} KA.` : '';
   data.forEach(k => {
-    const tr = buat('tr', (keMenit(jamAcuan(k)) < kini ? 'lewat ' : '') + (k.status === 'BATAL' ? 'batal' : ''));
+    const tr = buat('tr', (!jadwalRingkas && keMenit(jamAcuan(k)) < kini ? 'lewat ' : '') + (k.status === 'BATAL' ? 'batal' : ''));
     const ka = buat('td'); ka.append(buat('b', '', k.ka), buat('small', '', k.nama));
     const status = buat('td'); status.appendChild(buat('span', 'cap ' + (k.status === 'BATAL' ? 'cap-batal' : 'cap-jalan'), k.status));
     const rel = buat('td', '', k.relasi); if (k.ket) rel.appendChild(buat('small', '', k.ket));
@@ -3246,10 +3268,10 @@ function renderJadwal() {
     }
     badan.appendChild(tr);
   });
-  document.getElementById('jadwalKosong').style.display = data.length ? 'none' : 'block';
+  document.getElementById('jadwalKosong').style.display = semua.length ? 'none' : 'block';
   // saat pertama tampil, langsung ke kereta berikutnya; setelah itu posisi gulir dipertahankan
   const berikut = badan.querySelector('tr:not(.lewat)');
-  if (!sudahGulir && berikut && gulir.offsetHeight) { gulir.scrollTop = Math.max(0, berikut.offsetTop - 70); sudahGulir = true; }
+  if (!jadwalRingkas && !sudahGulir && berikut && gulir.offsetHeight) { gulir.scrollTop = Math.max(0, berikut.offsetTop - 70); sudahGulir = true; }
   else gulir.scrollTop = posisi;
 }
 
