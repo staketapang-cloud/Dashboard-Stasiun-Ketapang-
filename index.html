@@ -339,6 +339,47 @@ body.anggota .logo-kotak.kosong { display: none; }
 .pintasan .teks { flex: 1; font-size: 14px; }
 .pintasan small { display: block; font-size: 11px; opacity: 0.95; }
 .pintasan .panah { font-size: 24px; }
+.ka-status { display: flex; align-items: center; gap: 12px; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; border: 2px solid; flex-wrap: wrap; }
+.ka-status.merah { background: #fef2f2; border-color: #dc2626; color: #7f1d1d; }
+.ka-status.hijau { background: #f0fdf4; border-color: #16a34a; color: #14532d; }
+.ka-status .lampu { width: 22px; height: 22px; border-radius: 50%; flex: none; }
+.ka-status.merah .lampu { background: #dc2626; box-shadow: 0 0 10px #dc2626; }
+.ka-status.hijau .lampu { background: #16a34a; box-shadow: 0 0 10px #16a34a; animation: kedip 1.2s infinite; }
+@keyframes kedip { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .ka-status.hijau .lampu { animation: none; } }
+.ka-status .isi { flex: 1; min-width: 170px; font-size: 13px; }
+.ka-status small { display: block; font-size: 11.5px; }
+.ka-status .kanan { display: flex; flex-direction: column; align-items: flex-end; margin-left: auto; }
+.label-status { font-size: 11px; font-weight: 800; }
+.jalur-besar { font-size: 20px; font-weight: 800; }
+.tabel-gulir { max-height: 430px; overflow: auto; }
+.tabel-ka { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tabel-ka th { position: sticky; top: 0; background: #2d2a70; color: white; text-align: left; padding: 8px; font-size: 11px; }
+.tabel-ka td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.tabel-ka small { display: block; color: #64748b; font-size: 10.5px; }
+.tabel-ka .jam { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabel-ka tr.lewat td { opacity: 0.45; }
+.tabel-ka tr.batal td.jam { text-decoration: line-through; }
+.cap { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 10.5px; font-weight: 700; }
+.cap-jalan, .kondisi-1 { background: #dcfce7; color: #166534; }
+.cap-batal, .kondisi-3 { background: #fee2e2; color: #991b1b; }
+.kondisi-0 { background: #e2e8f0; color: #475569; }
+.kondisi-2 { background: #fef3c7; color: #92400e; }
+.kondisi-4 { background: #334155; color: white; }
+.jalur-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.jalur-kartu { border: 1px solid #e2e8f0; border-top: 4px solid #2d2a70; border-radius: 10px; padding: 12px; font-size: 12px; }
+.jalur-kartu h3 { display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: #2d2a70; margin-bottom: 8px; }
+.jalur-kartu .baris { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed #e2e8f0; }
+.jalur-kartu .sub { margin: 9px 0 4px; font-size: 10.5px; font-weight: 700; color: #64748b; }
+.kapasitas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; text-align: center; }
+.kapasitas div { background: #fff3ea; border-radius: 6px; padding: 4px 0; }
+.kapasitas small { display: block; font-size: 9.5px; color: #64748b; }
+.daftar-ka { font-size: 11px; line-height: 1.6; margin-bottom: 8px; }
+.isian { display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 8px; }
+.isian input, .isian select, .isian textarea { display: block; width: 100%; margin-top: 3px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; font-family: inherit; }
+.status-note.perubahan { white-space: pre-line; max-height: 200px; overflow: auto; line-height: 1.6; }
+.pil.hapus-merah { background: #fee2e2; color: #991b1b; margin-right: auto; }
+@media (max-width: 560px) { .tabel-ka { font-size: 11px; } .tabel-ka th, .tabel-ka td { padding: 6px 4px; } .tabel-ka .cap { padding: 2px 5px; font-size: 9.5px; } }
 </style>
 </head>
 <body>
@@ -364,6 +405,7 @@ body.anggota .logo-kotak.kosong { display: none; }
     <button class="active" data-page="beranda" onclick="switchPage('beranda')">🏠 Halaman Awal</button>
     <button data-page="struktur" onclick="switchPage('struktur')">🏢 Struktur Organisasi</button>
     <button data-page="emplasemen" onclick="switchPage('emplasemen')">🗺️ Emplasemen</button>
+    <button data-page="jalur" onclick="switchPage('jalur')">🛤️ Data Jalur</button>
     <button data-page="sop" onclick="switchPage('sop')">📋 SOP</button>
     <button data-page="dinamis" onclick="switchPage('dinamis')">➕ Dinamis</button>
     <button type="button" onclick="bukaKontak()">📞 Nomor Penting</button>
@@ -389,6 +431,20 @@ body.anggota .logo-kotak.kosong { display: none; }
   <a class="pintasan" href="https://catkaujungtimur.github.io/home/" target="_blank" rel="noopener noreferrer">
     <span class="ikon">🚀</span><span class="teks"><b>Catka Ujung Timur</b><small>Buka halaman pintasan</small></span><span class="panah">›</span>
   </a>
+
+  <div class="beranda-card">
+    <h2><span>🚦 Status Keberangkatan dari Ketapang</span></h2>
+    <div id="statusKA" aria-live="polite"></div>
+  </div>
+
+  <div class="beranda-card">
+    <h2><span>🕒 Jadwal Kedatangan &amp; Keberangkatan KA</span><span class="hanya-admin"><button class="edit-btn" onclick="bukaImpor()">📥 Impor Excel</button> <button class="edit-btn" onclick="bukaEditKA()">➕ Tambah KA</button></span></h2>
+    <div class="tabel-gulir"><table class="tabel-ka">
+      <thead><tr><th>KA</th><th>Relasi</th><th>Datang</th><th>Berangkat</th><th>Jalur</th><th>Status</th><th class="hanya-admin"></th></tr></thead>
+      <tbody id="jadwalBadan"></tbody>
+    </table></div>
+    <div class="empty-hint" id="jadwalKosong">Jadwal belum diisi.</div>
+  </div>
 
   <div class="beranda-card">
     <h2><span>👥 Berdinas Hari Ini — <span id="dinasTanggal"></span></span><span><button class="edit-btn" onclick="bukaRoster()">📤 Roster</button> <button class="edit-btn" onclick="bukaAturDinas()">✏️ Atur dinas</button></span></h2>
@@ -441,6 +497,21 @@ body.anggota .logo-kotak.kosong { display: none; }
 </div>
 
 <!-- ============ EMPLASEMEN ============ -->
+<div class="tab-page" id="page-jalur">
+  <div class="beranda-card">
+    <h2><span>🛤️ Data Jalur Stasiun Ketapang</span><span class="hanya-admin"><button class="edit-btn" onclick="bukaImpor()">📥 Impor Excel</button> <button class="edit-btn" onclick="bukaEditStasiun()">✏️ Info stasiun</button> <button class="edit-btn" onclick="bukaEditJalur()">➕ Tambah jalur</button></span></h2>
+    <div class="kpi-grid" id="stasiunRingkas"></div>
+    <div class="jalur-grid" id="jalurGrid"></div>
+    <div class="empty-hint" id="jalurKosong">Data jalur belum diisi.</div>
+  </div>
+  <div class="beranda-card">
+    <h2><span>📏 Panjang Sarana</span></h2>
+    <div class="tabel-gulir"><table class="tabel-ka"><thead><tr><th>Sarana</th><th>Tipe</th><th>Panjang</th></tr></thead><tbody id="saranaBadan"></tbody></table></div>
+    <h2 style="margin-top:14px;"><span>📝 Keterangan</span></h2>
+    <p id="keteranganJalur" style="white-space:pre-line;font-size:12px;"></p>
+  </div>
+</div>
+
 <div class="tab-page" id="page-emplasemen">
   <div class="box">
     <h2>🗺️ Gambar Emplasemen</h2>
@@ -679,6 +750,27 @@ body.anggota .logo-kotak.kosong { display: none; }
   </div>
 </div>
 
+<div class="modal-backdrop" id="imporModal">
+  <div class="modal">
+    <div class="modal-header"><h3>Impor Jadwal &amp; Data Jalur</h3><button class="close" onclick="tutupImpor()">✕</button></div>
+    <div style="padding:16px 20px;">
+      <label class="upload-area"><input type="file" accept=".xlsx" id="imporBerkas" onchange="handleImporJalur(event)">📥 Pilih file Excel DAFTAR JALUR (.xlsx)</label>
+      <div id="imporPratinjau"></div>
+      <div class="input-baris" style="justify-content:flex-end;"><button class="btn-save pil" id="imporSimpan" onclick="simpanImpor()">💾 Simpan</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="ubahModal">
+  <div class="modal">
+    <div class="modal-header"><h3 id="ubahJudul">Ubah</h3><button class="close" onclick="tutupUbah()">✕</button></div>
+    <form onsubmit="kirimUbah(event)" style="padding:16px 20px;">
+      <div id="ubahIsian"></div>
+      <div class="input-baris" style="justify-content:flex-end;"><button type="button" class="pil hapus-merah" id="ubahHapus" onclick="klikHapusUbah()">🗑 Hapus</button><button type="button" class="btn-cancel pil" onclick="tutupUbah()">Batal</button><button class="btn-save pil">💾 Simpan</button></div>
+    </form>
+  </div>
+</div>
+
 <!-- ============ MODAL LINK ============ -->
 <div class="modal-backdrop" id="linkModal">
   <div class="modal" style="max-width:460px;">
@@ -842,7 +934,7 @@ function renderBeranda() {
   const bg = document.getElementById('heroBg');
   bg.style.backgroundImage = BERANDA.hero.gambar ? `url("${BERANDA.hero.gambar}")` : '';
 
-  renderInfo(); renderLogo(); renderDinas();
+  renderInfo(); renderLogo(); renderDinas(); renderJadwal(); renderJalur();
 
   document.getElementById('sambutanJudul').textContent = BERANDA.sambutan.judul;
   document.getElementById('sambutanIsi').textContent = BERANDA.sambutan.isi;
@@ -2591,6 +2683,7 @@ function detak() {
   document.getElementById('jamDigital').textContent = kini.toLocaleTimeString('id-ID', { ...z, hour12: false }).replace(/\./g, ':') + ' WIB';
   document.getElementById('jamTanggal').textContent = kini.toLocaleDateString('id-ID', { ...z, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   if (tanggalTampil && (tanggalTampil !== hariDinas() || sifTampil !== sifSekarang())) renderDinas();
+  if (tandaJadwal && tandaJadwal !== jamWIB()) renderJadwal();
 }
 const tautanSah = u => /^https?:\/\//i.test(String(u || '').trim());
 
@@ -3088,6 +3181,340 @@ function bukaAkseCepat(id) {
 }
 
 // ============================================================
+// JADWAL KA, STATUS KEBERANGKATAN, DATA JALUR
+// ============================================================
+const KONDISI = ['Belum diisi', 'Baik', 'Perlu perhatian', 'Rusak', 'Tidak dioperasikan'];
+const NAMA_JALUR = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const BATAS_HIJAU = 15, BATAS_MERAH = 60;   // menit sebelum berangkat
+const dataJalur = () => BERANDA.jalur || { km: '', mdpl: '', berlaku: '', daftar: [], sarana: '', keterangan: '' };
+const keMenit = j => { const m = /^(\d{2}):(\d{2})$/.exec(j || ''); return m ? m[1] * 60 + +m[2] : null; };
+const jamAcuan = k => k.berangkat || k.datang;
+const jadwalUrut = () => [...(BERANDA.jadwal || [])].sort((a, b) => jamAcuan(a).localeCompare(jamAcuan(b)));
+function buat(tag, kelas, teks) {
+  const el = document.createElement(tag);
+  if (kelas) el.className = kelas;
+  if (teks !== undefined) el.textContent = teks;
+  return el;
+}
+
+// Status keberangkatan dari Ketapang pada jam tertentu (menit sejak 00:00 WIB)
+function statusBerangkat(menitKini) {
+  return (BERANDA.jadwal || []).filter(k => k.status !== 'BATAL' && keMenit(k.berangkat) !== null)
+    .map(k => ({ ...k, sisa: (keMenit(k.berangkat) - menitKini + 1440) % 1440 }))
+    .filter(k => k.sisa <= BATAS_MERAH)
+    .sort((a, b) => a.sisa - b.sisa)
+    .map(k => ({ ...k, siap: k.sisa <= BATAS_HIJAU }));
+}
+let tandaJadwal = '', sudahGulir = false;
+function renderStatusKA() {
+  const kini = keMenit(jamWIB()), kotak = document.getElementById('statusKA');
+  tandaJadwal = jamWIB();
+  kotak.innerHTML = '';
+  statusBerangkat(kini).forEach(k => {
+    const kartu = buat('div', 'ka-status ' + (k.siap ? 'hijau' : 'merah'));
+    const teks = buat('div', 'isi');
+    teks.append(buat('b', '', `KA ${k.ka} ${k.nama}`), buat('small', '', `${k.relasi} · berangkat ${k.berangkat} WIB · ${k.sisa ? k.sisa + ' menit lagi' : 'sekarang'}`));
+    const kanan = buat('div', 'kanan');
+    kanan.append(buat('span', 'label-status', k.siap ? 'SIAP BERANGKAT' : 'BELUM SIAP'), buat('span', 'jalur-besar', 'Jalur ' + (k.jalur || '-')));
+    kartu.append(buat('span', 'lampu'), teks, kanan);
+    kotak.appendChild(kartu);
+  });
+  if (!kotak.children.length) {
+    const depan = (BERANDA.jadwal || []).filter(k => k.status !== 'BATAL' && keMenit(k.berangkat) !== null)
+      .sort((a, b) => (keMenit(a.berangkat) - kini + 1440) % 1440 - (keMenit(b.berangkat) - kini + 1440) % 1440)[0];
+    kotak.appendChild(buat('div', 'empty-hint', depan
+      ? `Belum ada KA yang akan berangkat dalam 1 jam. Berikutnya: KA ${depan.ka} ${depan.nama}, ${depan.berangkat} WIB, jalur ${depan.jalur}.`
+      : 'Jadwal belum diisi.'));
+  }
+}
+function renderJadwal() {
+  renderStatusKA();
+  const badan = document.getElementById('jadwalBadan'), kini = keMenit(jamWIB());
+  const gulir = badan.closest('.tabel-gulir'), posisi = gulir.scrollTop;
+  badan.innerHTML = '';
+  const data = jadwalUrut();
+  data.forEach(k => {
+    const tr = buat('tr', (keMenit(jamAcuan(k)) < kini ? 'lewat ' : '') + (k.status === 'BATAL' ? 'batal' : ''));
+    const ka = buat('td'); ka.append(buat('b', '', k.ka), buat('small', '', k.nama));
+    const status = buat('td'); status.appendChild(buat('span', 'cap ' + (k.status === 'BATAL' ? 'cap-batal' : 'cap-jalan'), k.status));
+    const rel = buat('td', '', k.relasi); if (k.ket) rel.appendChild(buat('small', '', k.ket));
+    tr.append(ka, rel, buat('td', 'jam', k.datang || '-'), buat('td', 'jam', k.berangkat || '-'), buat('td', 'jam', k.jalur || '-'), status);
+    if (isAdmin()) {
+      const aksi = buat('td'), t = buat('button', 'edit-btn', '✏️'); t.type = 'button'; t.setAttribute('aria-label', 'Ubah KA ' + k.ka);
+      t.onclick = () => bukaEditKA(k.id);
+      aksi.appendChild(t); tr.appendChild(aksi);
+    }
+    badan.appendChild(tr);
+  });
+  document.getElementById('jadwalKosong').style.display = data.length ? 'none' : 'block';
+  // saat pertama tampil, langsung ke kereta berikutnya; setelah itu posisi gulir dipertahankan
+  const berikut = badan.querySelector('tr:not(.lewat)');
+  if (!sudahGulir && berikut && gulir.offsetHeight) { gulir.scrollTop = Math.max(0, berikut.offsetTop - 70); sudahGulir = true; }
+  else gulir.scrollTop = posisi;
+}
+
+// ---------- halaman data jalur ----------
+function renderJalur() {
+  const j = dataJalur();
+  const ringkas = document.getElementById('stasiunRingkas');
+  ringkas.innerHTML = '';
+  [['Letak', j.km || '-'], ['Ketinggian', j.mdpl ? j.mdpl + ' mdpl' : '-'], ['Jumlah jalur', j.daftar.length], ['Gapeka berlaku', j.berlaku || '-']].forEach(([l, v]) => {
+    const k = buat('div', 'kpi'); k.append(buat('div', 'val', String(v)), buat('div', 'lbl', l)); ringkas.appendChild(k);
+  });
+  const grid = document.getElementById('jalurGrid');
+  grid.innerHTML = '';
+  j.daftar.forEach(r => {
+    const kartu = buat('div', 'jalur-kartu');
+    const kepala = buat('h3', '', 'Jalur ' + r.nama);
+    kepala.appendChild(buat('span', 'cap kondisi-' + Math.max(0, KONDISI.indexOf(r.kondisi)), r.kondisi || KONDISI[0]));
+    kartu.appendChild(kepala);
+    const baris = (l, v) => { const d = buat('div', 'baris'); d.append(buat('span', '', l), buat('b', '', v === '' || v === undefined ? '-' : String(v))); kartu.appendChild(d); };
+    baris('Panjang jalur efektif', r.efektif ? r.efektif + ' m' : '');
+    baris('Panjang peron', r.peron ? r.peron + ' m' : '');
+    baris('Atap peron', r.atap); baris('Jenis rel', r.rel);
+    kartu.appendChild(buat('div', 'sub', 'Kapasitas (+ 1 lokomotif)'));
+    const kap = buat('div', 'kapasitas');
+    [['Kereta', r.kereta], ['GB', r.gb], ['GD', r.gd], ['GT', r.gt], ['GK', r.gk]].forEach(([l, v]) => {
+      const d = buat('div'); d.append(buat('b', '', v || v === 0 ? String(v) : '-'), buat('small', '', l)); kap.appendChild(d);
+    });
+    kartu.appendChild(kap);
+    const pakai = jadwalUrut().filter(k => k.jalur === r.nama);
+    kartu.appendChild(buat('div', 'sub', `KA di jalur ini (${pakai.length})`));
+    kartu.appendChild(buat('div', 'daftar-ka', pakai.map(k => `${jamAcuan(k)} KA ${k.ka}${k.status === 'BATAL' ? ' (batal)' : ''}`).join(' · ') || 'Tidak ada'));
+    if (r.catatan) kartu.appendChild(buat('div', 'status-note warn', r.catatan));
+    const t = buat('button', 'edit-btn hanya-admin', '✏️ Ubah'); t.type = 'button'; t.onclick = () => bukaEditJalur(r.nama);
+    kartu.appendChild(t); grid.appendChild(kartu);
+  });
+  document.getElementById('jalurKosong').style.display = j.daftar.length ? 'none' : 'block';
+  const sarana = document.getElementById('saranaBadan');
+  sarana.innerHTML = '';
+  String(j.sarana || '').split('\n').filter(x => x.trim()).forEach(x => {
+    const tr = buat('tr');
+    const [a, b, c] = x.split(';').map(s => s.trim());
+    tr.append(buat('td', '', a || ''), buat('td', '', b || ''), buat('td', 'jam', c ? c + ' m' : ''));
+    sarana.appendChild(tr);
+  });
+  document.getElementById('keteranganJalur').textContent = j.keterangan || '-';
+}
+
+// ---------- formulir ubah (satu modal untuk KA, jalur, info stasiun) ----------
+let simpanUbah = null, hapusUbah = null;
+function bukaUbah(judul, isian, simpan, hapus) {
+  if (!isAdmin()) return;
+  const kotak = document.getElementById('ubahIsian');
+  kotak.innerHTML = '';
+  isian.forEach(f => {
+    const label = buat('label', 'isian', f.label);
+    let el;
+    if (f.pilihan) { el = buat('select'); f.pilihan.forEach(p => el.add(new Option(p, p))); }
+    else if (f.jenis === 'area') { el = buat('textarea'); el.rows = 6; }
+    else { el = buat('input'); el.type = f.jenis || 'text'; el.maxLength = 120; }
+    el.id = 'u-' + f.id; el.value = f.nilai ?? '';
+    label.appendChild(el); kotak.appendChild(label);
+  });
+  simpanUbah = () => simpan(Object.fromEntries(isian.map(f => [f.id, document.getElementById('u-' + f.id).value.trim()])));
+  hapusUbah = hapus || null;
+  document.getElementById('ubahJudul').textContent = judul;
+  document.getElementById('ubahHapus').style.display = hapus ? '' : 'none';
+  document.getElementById('ubahModal').classList.add('active');
+}
+function tutupUbah() { document.getElementById('ubahModal').classList.remove('active'); simpanUbah = hapusUbah = null; }
+function kirimUbah(event) {
+  event.preventDefault();
+  if (!isAdmin() || !simpanUbah || simpanUbah() === false) return;
+  tutupUbah(); saveBerandaData(); renderJadwal(); renderJalur(); toast('✅ Tersimpan');
+}
+function klikHapusUbah() {
+  if (!isAdmin() || !hapusUbah || !confirm('Hapus data ini?')) return;
+  hapusUbah(); tutupUbah(); saveBerandaData(); renderJadwal(); renderJalur();
+}
+function bukaEditKA(id) {
+  const lama = (BERANDA.jadwal || []).find(k => k.id === id);
+  const k = lama || { ka: '', nama: '', relasi: '', datang: '', berangkat: '', jalur: 'I', status: 'JALAN', ket: '' };
+  const jalur = [...new Set([...dataJalur().daftar.map(r => r.nama), k.jalur, ...(dataJalur().daftar.length ? [] : NAMA_JALUR.slice(0, 6))])].filter(Boolean);
+  bukaUbah(lama ? 'Ubah KA ' + k.ka : 'Tambah KA', [
+    { id: 'ka', label: 'Nomor KA', nilai: k.ka }, { id: 'nama', label: 'Nama kereta', nilai: k.nama },
+    { id: 'relasi', label: 'Relasi (mis. KTG-SGU)', nilai: k.relasi },
+    { id: 'datang', label: 'Jam datang (kosongkan bila berangkat dari KTG)', jenis: 'time', nilai: k.datang },
+    { id: 'berangkat', label: 'Jam berangkat (kosongkan bila berakhir di KTG)', jenis: 'time', nilai: k.berangkat },
+    { id: 'jalur', label: 'Jalur', pilihan: jalur, nilai: k.jalur },
+    { id: 'status', label: 'Status', pilihan: ['JALAN', 'BATAL'], nilai: k.status },
+    { id: 'ket', label: 'Keterangan', nilai: k.ket }
+  ], v => {
+    if (!v.ka || !v.nama || (!v.datang && !v.berangkat)) { alert('Isi nomor KA, nama, dan jam datang atau berangkat.'); return false; }
+    const baru = { id: lama ? lama.id : 'ka' + Date.now(), ...v };
+    BERANDA.jadwal = [...(BERANDA.jadwal || []).filter(x => x.id !== baru.id), baru];
+  }, lama ? () => { BERANDA.jadwal = BERANDA.jadwal.filter(x => x.id !== lama.id); } : null);
+}
+function bukaEditJalur(nama) {
+  const j = dataJalur(), r = j.daftar.find(x => x.nama === nama) || { nama: '', efektif: '', peron: '', atap: '', rel: '', kereta: '', gb: '', gd: '', gt: '', gk: '', kondisi: KONDISI[0], catatan: '' };
+  const lama = !!r.nama;
+  bukaUbah(lama ? 'Ubah Jalur ' + r.nama : 'Tambah Jalur', [
+    { id: 'nama', label: 'Nama jalur (angka Romawi)', nilai: r.nama },
+    { id: 'kondisi', label: 'Kondisi jalur', pilihan: KONDISI, nilai: r.kondisi || KONDISI[0] },
+    { id: 'catatan', label: 'Catatan kondisi', nilai: r.catatan },
+    { id: 'efektif', label: 'Panjang jalur efektif (m)', jenis: 'number', nilai: r.efektif },
+    { id: 'peron', label: 'Panjang peron (m)', nilai: r.peron },
+    { id: 'atap', label: 'Atap peron', nilai: r.atap }, { id: 'rel', label: 'Jenis rel', nilai: r.rel },
+    { id: 'kereta', label: 'Kapasitas kereta', jenis: 'number', nilai: r.kereta },
+    { id: 'gb', label: 'Kapasitas GB', jenis: 'number', nilai: r.gb }, { id: 'gd', label: 'Kapasitas GD', jenis: 'number', nilai: r.gd },
+    { id: 'gt', label: 'Kapasitas GT', jenis: 'number', nilai: r.gt }, { id: 'gk', label: 'Kapasitas GK', jenis: 'number', nilai: r.gk }
+  ], v => {
+    v.nama = v.nama.toUpperCase();
+    if (!v.nama || j.daftar.some(x => x.nama === v.nama && x.nama !== nama)) { alert('Nama jalur kosong atau sudah ada.'); return false; }
+    const daftar = lama ? j.daftar.map(x => x.nama === nama ? v : x) : [...j.daftar, v];
+    daftar.sort((a, b) => NAMA_JALUR.indexOf(a.nama) - NAMA_JALUR.indexOf(b.nama));
+    BERANDA.jalur = { ...j, daftar };
+  }, lama ? () => { BERANDA.jalur = { ...j, daftar: j.daftar.filter(x => x.nama !== nama) }; } : null);
+}
+function bukaEditStasiun() {
+  const j = dataJalur();
+  bukaUbah('Info Stasiun & Keterangan', [
+    { id: 'km', label: 'Letak kilometer', nilai: j.km }, { id: 'mdpl', label: 'Ketinggian (mdpl)', nilai: j.mdpl },
+    { id: 'berlaku', label: 'Gapeka berlaku sejak', nilai: j.berlaku },
+    { id: 'sarana', label: 'Panjang sarana (satu baris: jenis; tipe; meter)', jenis: 'area', nilai: j.sarana },
+    { id: 'keterangan', label: 'Keterangan', jenis: 'area', nilai: j.keterangan }
+  ], v => { BERANDA.jalur = { ...j, ...v }; });
+}
+
+// ---------- impor dari Excel ----------
+const jamDariSel = v => {
+  const s = String(v ?? '').trim().replace('.', ':');
+  const m = /^(\d{1,2}):(\d{2})$/.exec(s);
+  if (m) return m[1].padStart(2, '0') + ':' + m[2];
+  const n = Number(v);   // Excel menyimpan jam sebagai pecahan hari
+  if (v === undefined || !Number.isFinite(n) || n < 0 || n >= 1) return '';
+  const t = Math.round(n * 1440);
+  return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+};
+const angka = v => { const n = Number(v); return v !== undefined && Number.isFinite(n) ? Math.round(n * 1000) / 1000 : ''; };
+function bacaJalur(lembar) {
+  const cari = (baris, syarat) => [...baris.keys()].sort((a, b) => a - b).find(r => syarat([...baris.get(r).values()].map(x => x.toUpperCase().trim())));
+  const kepalaKA = s => ['NOMOR KA', 'NAMA KA', 'STATUS', 'JALUR', 'KETAPANG'].every(x => s.includes(x));
+  const sesuai = lembar.filter(l => cari(l.baris, kepalaKA));
+  const l = sesuai.find(x => !/salinan|copy/i.test(x.nama)) || sesuai[0];
+  if (!l) throw new Error('Tabel "DAFTAR WAKTU KA" (NOMOR KA, NAMA KA, STATUS, JALUR, KETAPANG) tidak ditemukan.');
+  const baris = l.baris, urut = [...baris.keys()].sort((a, b) => a - b);
+  const kolom = (r, judul) => [...baris.get(r)].find(([, x]) => x.toUpperCase().trim().startsWith(judul))?.[0];
+  const sel = (r, k) => String(baris.get(r)?.get(k) ?? '').replace(/\s+/g, ' ').trim();
+
+  const h = cari(baris, kepalaKA);
+  const K = { ka: kolom(h, 'NOMOR KA'), nama: kolom(h, 'NAMA KA'), status: kolom(h, 'STATUS'), jalur: kolom(h, 'JALUR'), relasi: kolom(h, 'RELASI'), ktg: kolom(h, 'KETAPANG'), ket: kolom(h, 'KETERANGAN') };
+  const jadwal = [], catatan = [];
+  for (const r of urut.filter(r => r > h + 1)) {
+    if (sel(r, 1).startsWith('#') || cari(new Map([[r, baris.get(r)]]), s => s.includes('NAMA STASIUN'))) break;
+    const ka = sel(r, K.ka).replace(/\.0+$/, ''), nama = sel(r, K.nama);
+    if (!ka || !nama) continue;
+    const k = { id: 'ka-' + ka.replace(/[^\w]+/g, '-'), ka, nama, relasi: sel(r, K.relasi), jalur: sel(r, K.jalur).toUpperCase(),
+      status: /BATAL/i.test(sel(r, K.status)) ? 'BATAL' : 'JALAN', datang: jamDariSel(baris.get(r).get(K.ktg)), berangkat: jamDariSel(baris.get(r).get(K.ktg + 1)), ket: sel(r, K.ket) };
+    if (!k.datang && !k.berangkat) { catatan.push(`KA ${ka} ${nama}: jam di Ketapang tidak terbaca.`); continue; }
+    jadwal.push(k);
+  }
+  if (!jadwal.length) throw new Error('Tidak ada jadwal KA yang terbaca.');
+
+  const jalur = { km: '', mdpl: '', berlaku: '', daftar: [], sarana: '', keterangan: '' };
+  const semua = urut.flatMap(r => [...baris.get(r).values()]).join('\n');
+  jalur.km = /KM\s*\d+\s*\+\s*\d+/i.exec(semua)?.[0] || '';
+  jalur.berlaku = /#?\s*Editor\s*:\s*([^\n]+)/i.exec(semua)?.[1].trim() || '';
+  const hj = cari(baris, s => s.includes('NAMA STASIUN') && s.includes('JALUR'));
+  if (hj) {
+    const C = {};
+    [['jalur', 'JALUR'], ['rel', 'JENIS'], ['atap', 'ATAP'], ['peron', 'PANJANG PERON'], ['efektif', 'PANJANG JALUR'], ['singkatan', 'SINGKATAN']].forEach(([k, t]) => C[k] = kolom(hj, t));
+    // kapasitas: judul gabungan 4 kolom, angka bulat ada di kolom kedua
+    [['kereta', 'KERETA'], ['gb', 'GERBONG TERBUKA'], ['gd', 'GERBONG DATAR'], ['gt', 'GERBONG TERTUTUP'], ['gk', 'GERBONG TANGKI']].forEach(([k, t]) => {
+      const x = [...baris.get(hj)].find(([, v]) => v.replace(/\s+/g, ' ').toUpperCase().startsWith(t))?.[0];
+      C[k] = x ? x + 1 : undefined;
+    });
+    for (const r of urut.filter(r => r > hj)) {
+      const nama = sel(r, C.jalur).toUpperCase();
+      if (!/^[IVX]+$/.test(nama)) break;
+      const tinggi = /\+\s*\d+/.exec(sel(r, C.singkatan));
+      if (tinggi) jalur.mdpl = tinggi[0].replace(/\s/g, '');
+      const peron = angka(baris.get(r).get(C.peron));
+      jalur.daftar.push({ nama, rel: sel(r, C.rel), atap: sel(r, C.atap), peron, efektif: angka(baris.get(r).get(C.efektif)),
+        kereta: angka(baris.get(r).get(C.kereta)), gb: angka(baris.get(r).get(C.gb)), gd: angka(baris.get(r).get(C.gd)), gt: angka(baris.get(r).get(C.gt)), gk: angka(baris.get(r).get(C.gk)),
+        kondisi: KONDISI[0], catatan: '' });
+    }
+  }
+  const hs = cari(baris, s => s.includes('JENIS SARANA'));
+  if (hs) {
+    const a = kolom(hs, 'JENIS SARANA'), b = kolom(hs, 'JENIS KERETA'), c = kolom(hs, 'PANJANG'), daftar = [];
+    for (const r of urut.filter(r => r > hs)) { if (!sel(r, a) || !sel(r, c)) break; daftar.push(`${sel(r, a)}; ${sel(r, b)}; ${angka(baris.get(r).get(c))}`); }
+    jalur.sarana = daftar.join('\n');
+  }
+  const hk = urut.find(r => sel(r, 1).toUpperCase() === 'KETERANGAN');
+  if (hk) {
+    const daftar = [];
+    for (let r = hk + 1; /^\d+\.?$/.test(sel(r, 1)); r++) daftar.push(`${parseInt(sel(r, 1), 10)}. ${sel(r, 2)}`);
+    jalur.keterangan = daftar.join('\n');
+  }
+  return { jadwal, jalur, catatan, lembar: l.nama, adaKet: K.ket !== undefined };
+}
+let jalurBaru = null;
+function bukaImpor() {
+  if (!isAdmin()) return;
+  jalurBaru = null; gambarImpor();
+  document.getElementById('imporModal').classList.add('active');
+}
+function tutupImpor() { document.getElementById('imporModal').classList.remove('active'); jalurBaru = null; }
+function gambarImpor(galat) {
+  const isi = document.getElementById('imporPratinjau');
+  isi.innerHTML = '';
+  const tulis = (teks, kelas) => isi.appendChild(buat('div', 'status-note ' + kelas, teks));
+  if (galat) tulis(galat, 'danger');
+  document.getElementById('imporSimpan').style.display = jalurBaru ? '' : 'none';
+  if (!jalurBaru) return;
+  const b = jalurBaru, batal = b.jadwal.filter(k => k.status === 'BATAL');
+  const adaJalur = b.jalur.daftar.length;
+  tulis(`Lembar "${b.lembar}": ${b.jadwal.length} KA, berlaku ${b.jalur.berlaku || '-'}.` + (adaJalur ? ` ${adaJalur} jalur, ${b.jalur.km}, ${b.jalur.mdpl} mdpl.` : ''), 'ok');
+  if (!adaJalur) tulis('File ini tidak berisi tabel data jalur, jadi data jalur yang sudah ada TIDAK diubah.', 'warn');
+  const lama = new Map((BERANDA.jadwal || []).map(k => [k.id, k]));
+  if (lama.size) {
+    const ubah = [];
+    b.jadwal.forEach(k => {
+      const x = lama.get(k.id);
+      if (!x) { ubah.push(`KA ${k.ka}: baru`); return; }
+      const beda = [['nama', 'nama'], ['relasi', 'relasi'], ['datang', 'datang'], ['berangkat', 'berangkat'], ['jalur', 'jalur'], ['status', 'status']]
+        .filter(([f]) => x[f] !== k[f]).map(([f, l]) => `${l} ${x[f] || '-'} → ${k[f] || '-'}`);
+      if (beda.length) ubah.push(`KA ${k.ka}: ${beda.join(', ')}`);
+    });
+    const baru = new Set(b.jadwal.map(k => k.id));
+    lama.forEach(k => { if (!baru.has(k.id)) ubah.push(`KA ${k.ka}: dihapus`); });
+    tulis(ubah.length ? `${ubah.length} perubahan:\n${ubah.join('\n')}` : 'Tidak ada perubahan jadwal.', 'ok perubahan');
+  }
+  if (batal.length) tulis('Berstatus BATAL: ' + batal.map(k => `KA ${k.ka} ${k.nama}`).join(', '), 'warn');
+  b.catatan.forEach(c => tulis(c, 'warn'));
+  tulis(adaJalur ? 'Menyimpan akan mengganti jadwal dan data jalur. Kondisi dan catatan jalur yang sudah Anda isi tetap dipertahankan.' : 'Menyimpan hanya mengganti jadwal KA.', 'warn');
+}
+async function handleImporJalur(event) {
+  const f = event.target.files[0]; event.target.value = '';
+  if (!f || !isAdmin()) return;
+  jalurBaru = null;
+  try {
+    if (f.size > 5 * 1024 * 1024) throw new Error('Maks 5MB');
+    if (typeof DecompressionStream === 'undefined') throw new Error('Browser ini terlalu lama untuk membaca Excel. Perbarui browser.');
+    jalurBaru = bacaJalur(await bacaXlsx(await f.arrayBuffer()));
+    gambarImpor();
+  } catch (e) { gambarImpor('❌ ' + e.message); }
+}
+function simpanImpor() {
+  if (!isAdmin() || !jalurBaru) return;
+  const sekarang = dataJalur(), baru = jalurBaru.jalur;
+  if (baru.daftar.length) {
+    const lama = new Map(sekarang.daftar.map(r => [r.nama, r]));
+    baru.daftar.forEach(r => { const x = lama.get(r.nama); if (x) { r.kondisi = x.kondisi; r.catatan = x.catatan; } });
+    BERANDA.jalur = baru;
+  } else BERANDA.jalur = { ...sekarang, berlaku: baru.berlaku || sekarang.berlaku };
+  // tanpa kolom KETERANGAN, keterangan persilangan yang sudah ada dipertahankan
+  if (!jalurBaru.adaKet) {
+    const ket = new Map((BERANDA.jadwal || []).map(k => [k.id, k.ket]));
+    jalurBaru.jadwal.forEach(k => k.ket = ket.get(k.id) || '');
+  }
+  BERANDA.jadwal = jalurBaru.jadwal;
+  saveBerandaData(); tutupImpor(); renderJadwal(); renderJalur(); toast('✅ Disimpan');
+}
+
+// ============================================================
 // EVENT GLOBAL
 // ============================================================
 document.getElementById('modalBackdrop').addEventListener('click', e => { if (e.target.id === 'modalBackdrop') closeModal(); });
@@ -3100,7 +3527,7 @@ document.getElementById('daftarModal').addEventListener('click', e => { if (e.ta
 document.getElementById('kontakModal').addEventListener('click', e => { if (e.target.id === 'kontakModal') tutupKontak(); });
 document.addEventListener('click', e => { if (!e.target.closest('#mainNav')) bukaMenu(false); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if (document.getElementById('lightbox').classList.contains('active')) { tutupPenampil(); return; } tutupGaleri(); tutupRingkasan(); tutupAkses(); tutupDaftar(); tutupAturDinas(); tutupRoster(); tutupKontak(); bukaMenu(false); cancelLinking(); closeDeleteModal(); closeModal(); closeBerandaEditor(); closeLinkModal(); }
+  if (e.key === 'Escape') { if (document.getElementById('lightbox').classList.contains('active')) { tutupPenampil(); return; } tutupGaleri(); tutupRingkasan(); tutupAkses(); tutupDaftar(); tutupAturDinas(); tutupRoster(); tutupKontak(); tutupImpor(); tutupUbah(); bukaMenu(false); cancelLinking(); closeDeleteModal(); closeModal(); closeBerandaEditor(); closeLinkModal(); }
 });
 
 // ============================================================
