@@ -307,6 +307,9 @@ body.anggota .logo-kotak.kosong { display: none; }
 .box h2, .beranda-card h2 { border-left: 4px solid #ed6b23; padding-left: 8px; }
 .login-box button, .btn-save { background: #2d2a70; }
 .login-box .panel { border-top: 6px solid #ed6b23; }
+.dinas-geser { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.dinas-geser .kembali { background: #2d2a70; color: #fff; }
+.dinas-geser [hidden] { display: none; }
 .dinas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
 .sif { border: 1px solid #e2e8f0; border-top: 4px solid #ed6b23; border-radius: 10px; padding: 10px; }
 .sif-malam { border-top-color: #2d2a70; }
@@ -454,8 +457,14 @@ footer.tanda-air { border-top: 1px solid #e2e8f0; margin-top: 24px; padding: 12p
   </div>
 
   <div class="beranda-card">
-    <h2><span>👥 Berdinas Hari Ini — <span id="dinasTanggal"></span></span><span><button class="edit-btn" onclick="bukaRoster()">📤 Roster</button> <button class="edit-btn" onclick="bukaAturDinas()">✏️ Atur dinas</button></span></h2>
+    <h2><span>👥 Berdinas <span id="dinasJudul">Hari Ini</span> — <span id="dinasTanggal"></span></span><span><button class="edit-btn" onclick="bukaRoster()">📤 Roster</button> <button class="edit-btn" onclick="bukaAturDinas()">✏️ Atur dinas</button></span></h2>
+    <div class="dinas-geser">
+      <button type="button" class="btn-ukuran" onclick="geserHariDinas(-1)">‹ Sebelumnya</button>
+      <button type="button" class="btn-ukuran kembali" id="btnHariIni" onclick="geserHariDinas(0)" hidden>Hari ini</button>
+      <button type="button" class="btn-ukuran" onclick="geserHariDinas(1)">Berikutnya ›</button>
+    </div>
     <div class="dinas-grid" id="dinasGrid"></div>
+    <div class="empty-hint" id="dinasKosong" hidden>Dinas tanggal ini belum diisi.</div>
   </div>
 
   <div class="kpi-grid" id="kpiBeranda"></div>
@@ -2668,6 +2677,10 @@ const hariWIB = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta'
 const jamWIB = () => new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false });
 let tanggalTampil = '', sifTampil = '';
 const hariDinas = () => hariWIB();
+// 0 = hari ini, -1 = kemarin, 1 = besok, dst.
+let geserDinas = 0;
+const tanggalDilihat = () => hariWIB(new Date(Date.now() + geserDinas * 86400000));
+function geserHariDinas(arah) { geserDinas = arah ? geserDinas + arah : 0; renderDinas(); }
 const kemarinWIB = () => hariWIB(new Date(Date.now() - 86400000));
 function sifSekarang() {
   const j = BERANDA.jamDinas, k = jamWIB();
@@ -2790,12 +2803,16 @@ function urutanDinas(x) {
 }
 function renderDinas() {
   tanggalTampil = hariDinas(); sifTampil = sifSekarang();
-  const hari = bacaHari(tanggalTampil);
-  document.getElementById('dinasTanggal').textContent = tampilTanggal(tanggalTampil);
+  const tgl = tanggalDilihat(), hariIni = geserDinas === 0, sifKini = hariIni ? sifTampil : '';
+  const hari = bacaHari(tgl);
+  document.getElementById('dinasJudul').textContent = { '-1': 'Kemarin', 0: 'Hari Ini', 1: 'Besok' }[geserDinas] || '';
+  document.getElementById('dinasTanggal').textContent = tampilTanggal(tgl);
+  document.getElementById('btnHariIni').hidden = hariIni;
+  document.getElementById('dinasKosong').hidden = SIF.some(([k]) => (hari[k] || []).length);
   const kotak = document.getElementById('dinasGrid');
   kotak.innerHTML = '';
   const kolomTampil = SIF.map(([kunci, judul]) => [kunci, judul, hari[kunci]]);
-  if (sifTampil === 'malamLalu') {
+  if (sifKini === 'malamLalu') {
     const lalu = kemarinWIB();
     kolomTampil.unshift(['malamLalu', `🌙 Malam ${tampilTanggal(lalu)}`, bacaHari(lalu).malam]);
   }
@@ -2803,8 +2820,8 @@ function renderDinas() {
     const isi = Array.isArray(daftar) ? [...daftar] : [];
     if (kunci !== 'harian') isi.sort((a, b) => urutanDinas(a) - urutanDinas(b));
     if (kunci === 'harian' && !isi.length) return;
-    const kolom = document.createElement('div'); kolom.className = 'sif sif-' + kunci + (kunci === sifTampil ? ' kini' : '');
-    const h = document.createElement('h3'); h.textContent = judul + (kunci === sifTampil ? ' · sedang berdinas' : ''); kolom.appendChild(h);
+    const kolom = document.createElement('div'); kolom.className = 'sif sif-' + kunci + (kunci === sifKini ? ' kini' : '');
+    const h = document.createElement('h3'); h.textContent = judul + (kunci === sifKini ? ' · sedang berdinas' : ''); kolom.appendChild(h);
     isi.forEach(x => {
       const p = cariPetugas(x), nama = p ? p.nama : String(x.nama || x);
       const baris = document.createElement('div'); baris.className = 'petugas';
@@ -2823,7 +2840,7 @@ function renderDinas() {
 function bukaAturDinas() {
   if (!isAdmin()) return;
   const t = document.getElementById('aturTanggal');
-  t.value = hariDinas(); t.onchange = gambarAturDinas;
+  t.value = tanggalDilihat(); t.onchange = gambarAturDinas;
   gambarAturDinas();
   document.getElementById('dinasModal').classList.add('active');
 }
