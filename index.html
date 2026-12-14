@@ -324,6 +324,15 @@ body.anggota .logo-kotak.kosong { display: none; }
 .input-baris label { font-size: 12px; }
 #rosterModal .hapus-baris { border: none; border-radius: 6px; padding: 6px 9px; font-size: 11px; font-weight: 600; cursor: pointer; background: #fee2e2; color: #991b1b; }
 #rosterPratinjau .status-note { line-height: 1.5; }
+#cariKontak, #formKontak input { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-family: inherit; margin-bottom: 6px; }
+.kontak { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #e2e8f0; }
+.kontak .huruf { width: 38px; height: 38px; flex: none; border-radius: 50%; background: #2d2a70; color: white; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.kontak .siapa { flex: 1; min-width: 0; font-size: 12.5px; overflow-wrap: anywhere; }
+.kontak small { display: block; color: #475569; font-size: 12px; font-variant-numeric: tabular-nums; }
+.ktombol { width: 34px; height: 34px; flex: none; border: none; border-radius: 50%; background: #fff3ea; display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; font-size: 14px; }
+.ktombol.ubah { background: #e0def5; }
+.ktombol.hapus { background: #fee2e2; }
+.pil.btn-cancel { color: #334155; }
 </style>
 </head>
 <body>
@@ -351,8 +360,7 @@ body.anggota .logo-kotak.kosong { display: none; }
     <button data-page="emplasemen" onclick="switchPage('emplasemen')">🗺️ Emplasemen</button>
     <button data-page="sop" onclick="switchPage('sop')">📋 SOP</button>
     <button data-page="dinamis" onclick="switchPage('dinamis')">➕ Dinamis</button>
-    <div id="menuTambahan"></div>
-    <button type="button" class="kelola hanya-admin" onclick="bukaDaftar('menu')">⚙️ Tambah / hapus menu</button>
+    <button type="button" onclick="bukaKontak()">📞 Nomor Penting</button>
   </div>
 </nav>
 
@@ -643,6 +651,24 @@ body.anggota .logo-kotak.kosong { display: none; }
   </div>
 </div>
 
+<div class="modal-backdrop" id="kontakModal">
+  <div class="modal">
+    <div class="modal-header"><h3>📞 Nomor Penting</h3><button class="close" onclick="tutupKontak()">✕</button></div>
+    <div style="padding:16px 20px;">
+      <input type="search" id="cariKontak" placeholder="🔍 Cari nama atau nomor…" oninput="gambarKontak()">
+      <div id="kontakIsi"></div>
+      <form id="formKontak" onsubmit="simpanKontak(event)">
+        <h4 class="judul-kecil">Tambah / ubah nomor (admin)</h4>
+        <input id="kontakNama" maxlength="60" placeholder="Nama (mis. Polsek Kalipuro)">
+        <input id="kontakNomor" maxlength="20" inputmode="tel" placeholder="Nomor telepon">
+        <input id="kontakGrup" maxlength="30" list="daftarGrup" placeholder="Kelompok (mis. Darurat, Internal KAI)">
+        <datalist id="daftarGrup"></datalist>
+        <div class="input-baris" style="justify-content:flex-end;"><button type="button" class="btn-cancel pil" id="kontakBatal" onclick="resetKontak()">Batal</button><button class="btn-save pil" id="kontakSimpan">➕ Tambah nomor</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
 <!-- ============ MODAL LINK ============ -->
 <div class="modal-backdrop" id="linkModal">
   <div class="modal" style="max-width:460px;">
@@ -806,14 +832,14 @@ function renderBeranda() {
   const bg = document.getElementById('heroBg');
   bg.style.backgroundImage = BERANDA.hero.gambar ? `url("${BERANDA.hero.gambar}")` : '';
 
-  renderInfo(); renderMenu(); renderLogo(); renderDinas();
+  renderInfo(); renderLogo(); renderDinas();
 
   document.getElementById('sambutanJudul').textContent = BERANDA.sambutan.judul;
   document.getElementById('sambutanIsi').textContent = BERANDA.sambutan.isi;
 
   const grid = document.getElementById('aksesGrid');
   grid.innerHTML = BERANDA.aksesCepat.map(ac => `
-    <div class="akses-item" onclick="window.open('${escapeAttr(ac.url)}','_blank')">
+    <div class="akses-item" onclick="bukaAkseCepat('${escapeAttr(ac.id)}')">
       <div class="icon">${ac.icon || '🔗'}</div>
       <div class="label">${escapeHtml(ac.judul)}</div>
       <button class="del" onclick="event.stopPropagation(); deleteAksesCepat('${ac.id}')">✕</button>
@@ -2565,17 +2591,6 @@ function bukaMenu(paksa) {
   daftar.classList.toggle('active', buka);
   document.getElementById('btnMenu').setAttribute('aria-expanded', buka);
 }
-function renderMenu() {
-  const kotak = document.getElementById('menuTambahan');
-  kotak.innerHTML = '';
-  (BERANDA.menu || []).filter(m => tautanSah(m.url)).forEach(m => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.textContent = `${m.icon || '🔗'} ${m.judul}`;
-    b.onclick = () => { bukaMenu(false); window.open(m.url, '_blank', 'noopener'); };
-    kotak.appendChild(b);
-  });
-}
-
 // ---------- daftar info & menu tambahan (satu modal) ----------
 let modeDaftar = 'info';
 function daftarInfo() {
@@ -2622,7 +2637,7 @@ function gambarDaftar() {
 function simpanDaftar(data) {
   if (!isAdmin()) return;
   BERANDA[modeDaftar === 'info' ? 'info' : 'menu'] = data;
-  saveBerandaData(); gambarDaftar(); renderInfo(); renderMenu();
+  saveBerandaData(); gambarDaftar(); renderInfo();
 }
 function tambahDaftar() {
   const nilai = id => document.getElementById(id).value.trim();
@@ -2967,6 +2982,102 @@ function simpanJamDinas() {
 }
 
 // ============================================================
+// BUKU TELEPON (nomor penting) — semua bisa melihat, admin mengedit
+// ============================================================
+let editKontakId = null;
+const nomorSah = n => /^\+?[\d\s\-().]{3,20}$/.test(n) && n.replace(/\D/g, '').length >= 3;
+const nomorPolos = n => String(n).replace(/[^\d+]/g, '');
+// tautan WhatsApp hanya untuk nomor ponsel
+const nomorWA = n => { const a = nomorPolos(n).replace(/^\+/, '').replace(/^0/, '62'); return /^628\d{7,12}$/.test(a) ? a : ''; };
+function bukaKontak() {
+  bukaMenu(false);
+  resetKontak();
+  document.getElementById('cariKontak').value = '';
+  document.getElementById('formKontak').style.display = isAdmin() ? '' : 'none';
+  gambarKontak();
+  document.getElementById('kontakModal').classList.add('active');
+}
+function tutupKontak() { document.getElementById('kontakModal').classList.remove('active'); editKontakId = null; }
+function gambarKontak() {
+  const cari = document.getElementById('cariKontak').value.trim().toLowerCase();
+  const semua = BERANDA.kontak || [];
+  const grup = x => x.grup || 'Lainnya';
+  const tampil = semua.filter(x => `${x.nama} ${x.nomor} ${x.grup || ''}`.toLowerCase().includes(cari))
+    .sort((a, b) => grup(a).localeCompare(grup(b)) || a.nama.localeCompare(b.nama));
+  const isi = document.getElementById('kontakIsi');
+  isi.innerHTML = tampil.length ? '' : `<div class="empty-hint">${semua.length ? 'Tidak ditemukan.' : 'Belum ada nomor.'}</div>`;
+  document.getElementById('daftarGrup').innerHTML = [...new Set(semua.map(x => x.grup).filter(Boolean))].map(g => `<option value="${escapeHtml(g)}">`).join('');
+  let judul = null;
+  tampil.forEach(x => {
+    if (grup(x) !== judul) { judul = grup(x); const h = document.createElement('h4'); h.className = 'judul-kecil'; h.textContent = judul; isi.appendChild(h); }
+    const baris = document.createElement('div'); baris.className = 'kontak';
+    const huruf = document.createElement('div'); huruf.className = 'huruf'; huruf.textContent = x.nama.charAt(0).toUpperCase();
+    const teks = document.createElement('div'); teks.className = 'siapa';
+    const b = document.createElement('b'); b.textContent = x.nama;
+    const s = document.createElement('small'); s.textContent = x.nomor;
+    teks.append(b, s); baris.append(huruf, teks);
+    const tombol = (label, judulTombol, aksi, kelas) => {
+      const t = document.createElement(typeof aksi === 'string' ? 'a' : 'button');
+      t.textContent = label; t.title = judulTombol; t.setAttribute('aria-label', judulTombol); t.className = 'ktombol ' + (kelas || '');
+      if (typeof aksi === 'string') { t.href = aksi; if (aksi.startsWith('http')) { t.target = '_blank'; t.rel = 'noopener'; } }
+      else { t.type = 'button'; t.onclick = aksi; }
+      baris.appendChild(t);
+    };
+    tombol('📞', 'Telepon', 'tel:' + nomorPolos(x.nomor));
+    if (nomorWA(x.nomor)) tombol('💬', 'WhatsApp', 'https://wa.me/' + nomorWA(x.nomor));
+    if (isAdmin()) {
+      tombol('✏️', 'Ubah', () => ubahKontak(x.id), 'ubah');
+      tombol('🗑', 'Hapus', () => hapusKontak(x.id), 'hapus');
+    }
+    isi.appendChild(baris);
+  });
+}
+function resetKontak() {
+  editKontakId = null;
+  ['kontakNama', 'kontakNomor', 'kontakGrup'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('kontakSimpan').textContent = '➕ Tambah nomor';
+  document.getElementById('kontakBatal').style.display = 'none';
+}
+function ubahKontak(id) {
+  const x = (BERANDA.kontak || []).find(k => k.id === id); if (!x || !isAdmin()) return;
+  resetKontak(); editKontakId = id;
+  document.getElementById('kontakNama').value = x.nama;
+  document.getElementById('kontakNomor').value = x.nomor;
+  document.getElementById('kontakGrup').value = x.grup || '';
+  document.getElementById('kontakSimpan').textContent = '💾 Simpan perubahan';
+  document.getElementById('kontakBatal').style.display = '';
+  document.getElementById('kontakNama').focus();
+}
+function simpanKontak(event) {
+  event.preventDefault();
+  if (!isAdmin()) return;
+  const nilai = id => document.getElementById(id).value.trim();
+  const nama = nilai('kontakNama'), nomor = nilai('kontakNomor'), grup = nilai('kontakGrup');
+  if (!nama || !nomorSah(nomor)) { alert('Isi nama dan nomor telepon yang benar.'); return; }
+  const x = { id: editKontakId || 'k' + Date.now(), nama, nomor, grup };
+  BERANDA.kontak = [...(BERANDA.kontak || []).filter(k => k.id !== x.id), x];
+  saveBerandaData(); resetKontak(); gambarKontak(); toast('✅ Nomor disimpan');
+}
+function hapusKontak(id) {
+  if (!isAdmin()) return;
+  const x = (BERANDA.kontak || []).find(k => k.id === id);
+  if (!x || !confirm(`Hapus nomor ${x.nama}?`)) return;
+  BERANDA.kontak = BERANDA.kontak.filter(k => k.id !== id);
+  saveBerandaData(); resetKontak(); gambarKontak();
+}
+
+// Akses Cepat: kontak, SOP, dan emplasemen membuka bagian di dashboard ini
+function bukaAkseCepat(id) {
+  const x = BERANDA.aksesCepat.find(a => a.id === id); if (!x) return;
+  const url = String(x.url || '').trim();
+  if (/kontak/i.test(x.judul)) bukaKontak();
+  else if (tautanSah(url)) window.open(url, '_blank', 'noopener');
+  else if (/sop/i.test(x.judul)) switchPage('sop');
+  else if (/emplasemen/i.test(x.judul)) switchPage('emplasemen');
+  else toast('Tautan belum diisi.');
+}
+
+// ============================================================
 // EVENT GLOBAL
 // ============================================================
 document.getElementById('modalBackdrop').addEventListener('click', e => { if (e.target.id === 'modalBackdrop') closeModal(); });
@@ -2976,9 +3087,10 @@ document.getElementById('galeriModal').addEventListener('click', e => { if (e.ta
 document.getElementById('deleteModal').addEventListener('click', e => { if (e.target.id === 'deleteModal') closeDeleteModal(); });
 document.getElementById('linkModal').addEventListener('click', e => { if (e.target.id === 'linkModal') closeLinkModal(); });
 document.getElementById('daftarModal').addEventListener('click', e => { if (e.target.id === 'daftarModal') tutupDaftar(); });
+document.getElementById('kontakModal').addEventListener('click', e => { if (e.target.id === 'kontakModal') tutupKontak(); });
 document.addEventListener('click', e => { if (!e.target.closest('#mainNav')) bukaMenu(false); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if (document.getElementById('lightbox').classList.contains('active')) { tutupPenampil(); return; } tutupGaleri(); tutupRingkasan(); tutupAkses(); tutupDaftar(); tutupAturDinas(); tutupRoster(); bukaMenu(false); cancelLinking(); closeDeleteModal(); closeModal(); closeBerandaEditor(); closeLinkModal(); }
+  if (e.key === 'Escape') { if (document.getElementById('lightbox').classList.contains('active')) { tutupPenampil(); return; } tutupGaleri(); tutupRingkasan(); tutupAkses(); tutupDaftar(); tutupAturDinas(); tutupRoster(); tutupKontak(); bukaMenu(false); cancelLinking(); closeDeleteModal(); closeModal(); closeBerandaEditor(); closeLinkModal(); }
 });
 
 // ============================================================
