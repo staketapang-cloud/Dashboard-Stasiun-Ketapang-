@@ -2652,6 +2652,14 @@ function cariPetugas(x) {
   return (x.nipp && DATA.find(p => p.nipp.trim() === String(x.nipp))) || DATA.find(p => rapikanNama(p.nama) === rapikanNama(x.nama))
     || DATA.find(p => namaMirip(p.nama, x.nama));
 }
+// urutan tampil: PPKA, PRS, PLR 1, PLR 2, lainnya, Melopen, terakhir PPKW
+function urutanDinas(x) {
+  const posisi = String(x.pos || cariPetugas(x)?.jabatan || '').toUpperCase();
+  if (posisi.includes('PPKW')) return 9;
+  if (posisi.includes('MELOPEN') || /^CP(RS|LR)/.test(posisi)) return 8;
+  const i = ['PPKA', 'PRS A', 'PRS B', 'PRS', 'PLR 1', 'PLR 2', 'PLR'].findIndex(k => posisi.startsWith(k));
+  return i < 0 ? 7 : i;
+}
 function renderDinas() {
   tanggalTampil = hariDinas(); sifTampil = sifSekarang();
   const hari = bacaHari(tanggalTampil);
@@ -2664,7 +2672,8 @@ function renderDinas() {
     kolomTampil.unshift(['malamLalu', `🌙 Malam ${tampilTanggal(lalu)}`, bacaHari(lalu).malam]);
   }
   kolomTampil.forEach(([kunci, judul, daftar]) => {
-    const isi = Array.isArray(daftar) ? daftar : [];
+    const isi = Array.isArray(daftar) ? [...daftar] : [];
+    if (kunci !== 'harian') isi.sort((a, b) => urutanDinas(a) - urutanDinas(b));
     if (kunci === 'harian' && !isi.length) return;
     const kolom = document.createElement('div'); kolom.className = 'sif sif-' + kunci + (kunci === sifTampil ? ' kini' : '');
     const h = document.createElement('h3'); h.textContent = judul + (kunci === sifTampil ? ' · sedang berdinas' : ''); kolom.appendChild(h);
