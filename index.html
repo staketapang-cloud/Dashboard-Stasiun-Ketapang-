@@ -333,6 +333,12 @@ body.anggota .logo-kotak.kosong { display: none; }
 .ktombol.ubah { background: #e0def5; }
 .ktombol.hapus { background: #fee2e2; }
 .pil.btn-cancel { color: #334155; }
+.pintasan { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #c8500f, #ed6b23); color: white; border-radius: 12px; padding: 14px 18px; margin-bottom: 14px; text-decoration: none; box-shadow: 0 4px 14px rgba(237,107,35,0.3); }
+.pintasan:hover, .pintasan:focus-visible { filter: brightness(1.08); }
+.pintasan .ikon { font-size: 24px; }
+.pintasan .teks { flex: 1; font-size: 14px; }
+.pintasan small { display: block; font-size: 11px; opacity: 0.95; }
+.pintasan .panah { font-size: 24px; }
 </style>
 </head>
 <body>
@@ -379,6 +385,10 @@ body.anggota .logo-kotak.kosong { display: none; }
     <button type="button" class="label" onclick="bukaDaftar('info')">ℹ️ INFO</button>
     <div class="jalur"><div class="track" id="runningText"></div></div>
   </div>
+
+  <a class="pintasan" href="https://catkaujungtimur.github.io/home/" target="_blank" rel="noopener noreferrer">
+    <span class="ikon">🚀</span><span class="teks"><b>Catka Ujung Timur</b><small>Buka halaman pintasan</small></span><span class="panah">›</span>
+  </a>
 
   <div class="beranda-card">
     <h2><span>👥 Berdinas Hari Ini — <span id="dinasTanggal"></span></span><span><button class="edit-btn" onclick="bukaRoster()">📤 Roster</button> <button class="edit-btn" onclick="bukaAturDinas()">✏️ Atur dinas</button></span></h2>
