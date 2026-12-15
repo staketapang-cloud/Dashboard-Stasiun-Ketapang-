@@ -619,12 +619,12 @@ footer.tanda-air { border-top: 1px solid #e2e8f0; margin-top: 24px; padding: 12p
       <div id="fotoStatus" style="font-size:10px;color:#64748b;margin-top:5px;"></div>
       <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;">
       <h4 style="font-size:12px;margin-bottom:8px;color:#2d2a70;">🪪 Tanda Kecakapan</h4>
-      <label class="upload-area"><input type="file" accept="image/jpeg,image/png" multiple onchange="handleTKUpload(event)">📤 Unggah foto tanda kecakapan (JPG/PNG, otomatis dikecilkan)</label>
+      <label class="upload-area"><input type="file" accept="image/jpeg,image/png" multiple onchange="handleTKUpload(event)">📤 Unggah foto tanda kecakapan (JPG/PNG). Menggantikan foto lama; pilih semua sekaligus</label>
       <div class="thumb-grid" id="tkGrid"></div>
       <div id="tkEmpty" class="empty-hint">Belum ada foto tanda kecakapan.</div>
       <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0;">
       <h4 style="font-size:12px;margin-bottom:8px;color:#2d2a70;">💳 Smartcard</h4>
-      <label class="upload-area"><input type="file" accept="application/pdf,image/jpeg,image/png" onchange="handleSCUpload(event)">📤 Unggah smartcard (foto otomatis dikecilkan · PDF maks 5MB)</label>
+      <label class="upload-area"><input type="file" accept="application/pdf,image/jpeg,image/png" onchange="handleSCUpload(event)">📤 Unggah smartcard (PDF maks 5MB). Menggantikan file lama</label>
       <ul class="file-list" id="fileList"></ul>
       <div id="scEmpty" class="empty-hint">Belum ada smartcard.</div>
     </div>
@@ -1626,20 +1626,20 @@ async function handleFotoUpload(event) {
 }
 async function handleTKUpload(event) {
   const files = [...event.target.files]; event.target.value = '';
-  const p = currentPerson(); if (!p) return;
-  if (p && !draft && !(await pastikanPemilik(p.id))) return;
+  const p = currentPerson(); if (!p || !files.length) return;
+  if (!draft && !(await pastikanPemilik(p.id))) return;
   if (!(await muatDokumen(p.id))) return;
+  const baru = [];
   for (const f of files) {
     const err = checkImage(f);
-    if (err) { alert(`❌ ${f.name}: ${err}`); continue; }
-    try {
-      const data = await readImage(f, 2000);
-      if (!p.tandaKecakapan) p.tandaKecakapan = [];
-      p.tandaKecakapan.push({ nama: f.name, data, uploadedAt: new Date().toISOString() });
-      if (!commitDoc(() => p.tandaKecakapan.pop())) break;
-    } catch(e) { alert(`❌ ${f.name}: ${e.message}`); }
+    if (err) { alert(`❌ ${f.name}: ${err}`); return; } // ada yang gagal: yang lama tidak disentuh
+    try { baru.push({ nama: f.name, data: await readImage(f, 2000), uploadedAt: new Date().toISOString() }); }
+    catch(e) { alert(`❌ ${f.name}: ${e.message}`); return; }
   }
-  if (currentPerson() === p) renderTK();
+  const lama = p.tandaKecakapan || [];
+  if (lama.length && !confirm(`${lama.length} foto tanda kecakapan lama akan DIHAPUS dan diganti dengan ${baru.length} foto baru. Lanjutkan?`)) return;
+  p.tandaKecakapan = baru;
+  if (commitDoc(() => p.tandaKecakapan = lama) && currentPerson() === p) renderTK();
 }
 function renderTK() {
   const list = currentPerson()?.tandaKecakapan || [];
@@ -1671,9 +1671,10 @@ async function handleSCUpload(event) {
   if (f.size > (pdf ? 5 : 20)*1024*1024) { alert(pdf ? '❌ PDF maks 5MB' : '❌ Foto maks 20MB'); return; }
   try {
     const data = pdf ? await bacaBerkas(f) : await readImage(f, 2000);
-    if (!p.files) p.files = [];
-    p.files.push({ nama:f.name, tipe: pdf ? f.type : 'image/jpeg', ukuran: ukuranData(data), data, uploadedAt:new Date().toISOString() });
-    if (commitDoc(() => p.files.pop()) && currentPerson() === p) renderFileList();
+    const lama = p.files || [];
+    if (lama.length && !confirm(`Smartcard lama (${lama.map(x => x.nama).join(', ')}) akan DIHAPUS dan diganti dengan "${f.name}". Lanjutkan?`)) return;
+    p.files = [{ nama:f.name, tipe: pdf ? f.type : 'image/jpeg', ukuran: ukuranData(data), data, uploadedAt:new Date().toISOString() }];
+    if (commitDoc(() => p.files = lama) && currentPerson() === p) renderFileList();
   } catch (e) { alert('❌ ' + e.message); }
 }
 const bacaBerkas = f => new Promise((resolve, reject) => {
@@ -1714,7 +1715,9 @@ async function handleEmplasemenUpload(event) {
   if (judul === null) return;
   try {
     const data = pdf ? await bacaBerkas(f) : await readImage(f, 3000);
-    EMPLASEMEN.push({ id:'emp_'+Date.now(), judul:judul||f.name, namaFile:f.name, tipe: pdf ? f.type : 'image/jpeg', data, uploadedAt:new Date().toISOString() });
+    const nama = (judul || f.name).trim(), sama = x => String(x.judul).trim().toLowerCase() === nama.toLowerCase();
+    if (EMPLASEMEN.some(sama) && !confirm(`Gambar "${nama}" yang lama akan diganti. Lanjutkan?`)) return;
+    EMPLASEMEN = [...EMPLASEMEN.filter(x => !sama(x)), { id:'emp_'+Date.now(), judul:nama, namaFile:f.name, tipe: pdf ? f.type : 'image/jpeg', data, uploadedAt:new Date().toISOString() }];
     saveEmplasemen(); renderEmplasemen();
   } catch (e) { alert('❌ ' + e.message); }
 }
