@@ -279,7 +279,7 @@ body.anggota .org-toolbar button[onclick="openAdd()"], body.anggota .org-toolbar
 body.anggota .org-toolbar label, body.anggota #btnUndo, body.anggota button[onclick="tidyUp()"],
 body.anggota .hanya-admin, body.anggota .ocard .handle,
 body.anggota .ocard [data-act="add"], body.anggota .ocard [data-act="del"],
-body.anggota .hero .edit, body.anggota .beranda-card .edit-btn, body.anggota .akses-item .del,
+body.anggota .btn-edit-hero, body.anggota .hero .edit, body.anggota .beranda-card .edit-btn, body.anggota .akses-item .del,
 body.anggota .upload-btn, body.anggota .emplasemen-actions .btn-del,
 body.anggota .btn-edit-link, body.anggota .btn-del-link, body.anggota #btnHapusPegawai { display: none !important; }
 body.anggota .ocard { cursor: pointer; touch-action: auto; }
@@ -393,14 +393,52 @@ body.anggota .logo-kotak.kosong { display: none; }
 .tanda-air { text-align: center; font-size: 11px; color: #94a3b8; letter-spacing: .3px; line-height: 1.6; }
 footer.tanda-air { border-top: 1px solid #e2e8f0; margin-top: 24px; padding: 12px 8px 4px; }
 .login-box .tanda-air { margin-top: 14px; }
+/* ===== HEADER + FOTO LATAR DIGABUNG ===== */
+header#heroBox { position: relative; overflow: hidden; min-height: 190px; align-items: center; padding: 22px 24px; border-radius: 14px; transition: min-height .25s; }
+body.di-lain header#heroBox { min-height: 110px; }
+header#heroBox.tema-kai-oranye { background: linear-gradient(135deg, #c8500f, #ed6b23); }
+header#heroBox.tema-hijau { background: linear-gradient(135deg, #065f46, #10b981); }
+header#heroBox.tema-ungu { background: linear-gradient(135deg, #5b21b6, #8b5cf6); }
+header#heroBox.tema-hitam { background: linear-gradient(135deg, #1e293b, #475569); }
+header#heroBox .hero-bg { z-index: 0; }
+header#heroBox::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(10,12,50,.6), rgba(10,12,50,0) 70%); }
+header#heroBox > .judul-atas, header#heroBox > .header-kanan { position: relative; z-index: 2; }
+header#heroBox h1 { font-size: 26px; font-weight: 800; letter-spacing: .3px; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.btn-edit-hero { margin-top: 10px; background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.45); padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.header-kanan { text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+
+/* ===== MENU: melebar di desktop, sidebar di HP ===== */
+.main-nav { position: sticky; top: 8px; z-index: 50; }
+.menu-latar, .menu-kepala { display: none; }
+@media (min-width: 901px) {
+  .main-nav #btnMenu, #judulHalaman { display: none; }
+  .main-nav .menu-list { display: flex; flex-wrap: wrap; gap: 4px; position: static; width: 100%; background: none; border: none; box-shadow: none; padding: 0; min-width: 0; max-height: none; overflow: visible; }
+  .main-nav .menu-list button { display: block; width: auto; flex: 1 1 auto; text-align: center; white-space: nowrap; }
+}
+@media (max-width: 900px) {
+  header#heroBox { min-height: 150px; padding: 16px; }
+  body.di-lain header#heroBox { min-height: 100px; }
+  header#heroBox h1 { font-size: 19px; }
+  .main-nav #btnMenu { display: block; min-width: 0; padding: 9px 14px; }
+  .main-nav .menu-list { display: flex; flex-direction: column; gap: 2px; position: fixed; top: 0; bottom: 0; left: 0; width: 280px; max-width: 84vw; max-height: none; border-radius: 0 16px 16px 0; border-top: 5px solid #ed6b23; padding: 0 10px 16px; z-index: 200; transform: translateX(-105%); visibility: hidden; transition: transform .25s ease, visibility .25s; overflow-y: auto; }
+  .main-nav .menu-list.active { transform: none; visibility: visible; }
+  .main-nav .menu-list button { flex: none; padding: 12px 12px; font-size: 13px; min-width: 0; }
+  .menu-kepala { display: flex; align-items: center; justify-content: space-between; padding: 14px 4px 10px; color: #2d2a70; font-size: 15px; border-bottom: 1px solid #e2e8f0; margin-bottom: 6px; }
+  .menu-kepala span { font-size: 20px; padding: 2px 10px; cursor: pointer; color: #64748b; }
+  .menu-latar.active { display: block; position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 190; }
+  body.menu-terbuka { overflow: hidden; }
+}
 </style>
 </head>
 <body>
 
-<header>
-  <div>
-    <h1>🏢 Dashboard Stasiun Ketapang</h1>
-    <p>Data Nominatif Pegawai & Informasi Stasiun 2026</p>
+<header id="heroBox">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="judul-atas">
+    <h1 id="heroJudul">DASHBOARD STASIUN KETAPANG</h1>
+    <p id="heroSubjudul">PT Kereta Api Indonesia (Persero)</p>
+    <button type="button" class="btn-edit-hero" onclick="openBerandaEditor('hero')">✏️ Edit tampilan atas</button>
   </div>
   <div class="header-kanan">
     <button type="button" class="logo-kotak kosong" id="logoKotak" onclick="pilihLogo()" title="Logo (klik untuk mengganti, khusus admin)"><img id="logoImg" alt="Logo PT KAI" style="display:none"><span id="logoKosong">＋ Pasang logo KAI</span></button>
@@ -412,9 +450,11 @@ footer.tanda-air { border-top: 1px solid #e2e8f0; margin-top: 24px; padding: 12p
 
 <!-- NAV UTAMA -->
 <nav class="main-nav" id="mainNav">
-  <button type="button" id="btnMenu" aria-expanded="false" onclick="bukaMenu()">🏠 Beranda ▾</button>
+  <button type="button" id="btnMenu" aria-expanded="false" aria-controls="menuList" onclick="bukaMenu()">☰ Menu</button>
   <span id="judulHalaman">Halaman Awal</span>
+  <div class="menu-latar" id="menuLatar" onclick="bukaMenu(false)"></div>
   <div class="menu-list" id="menuList">
+    <div class="menu-kepala"><b>🚆 Menu</b><span role="button" tabindex="0" aria-label="Tutup menu" onclick="bukaMenu(false)">✕</span></div>
     <button class="active" data-page="beranda" onclick="switchPage('beranda')">🏠 Halaman Awal</button>
     <button data-page="struktur" onclick="switchPage('struktur')">🏢 Struktur Organisasi</button>
     <button data-page="emplasemen" onclick="switchPage('emplasemen')">🗺️ Emplasemen</button>
@@ -427,15 +467,6 @@ footer.tanda-air { border-top: 1px solid #e2e8f0; margin-top: 24px; padding: 12p
 
 <!-- ============ BERANDA ============ -->
 <div class="tab-page active" id="page-beranda">
-  <div class="hero" id="heroBox">
-    <div class="hero-bg" id="heroBg"></div>
-    <div class="hero-content">
-      <h1 id="heroJudul">DASHBOARD STASIUN KETAPANG</h1>
-      <p id="heroSubjudul">PT Kereta Api Indonesia (Persero)</p>
-    </div>
-    <button class="edit" onclick="openBerandaEditor('hero')">✏️ Edit</button>
-  </div>
-
   <div class="running" id="runningBox">
     <button type="button" class="label" onclick="bukaDaftar('info')">ℹ️ INFO</button>
     <div class="jalur"><div class="track" id="runningText"></div></div>
@@ -938,6 +969,7 @@ function switchPage(page) {
   const pilihan = document.querySelector(`#mainNav [data-page="${page}"]`);
   if (pilihan) document.getElementById('judulHalaman').textContent = pilihan.textContent;
   bukaMenu(false);
+  document.body.classList.toggle('di-lain', page !== 'beranda');
   if (page === 'beranda') renderBeranda();
   if (page === 'struktur') renderOrg();
   if (page === 'emplasemen') renderEmplasemen();
@@ -951,7 +983,7 @@ function switchPage(page) {
 // ============================================================
 function renderBeranda() {
   const hero = document.getElementById('heroBox');
-  hero.className = 'hero tema-' + (BERANDA.hero.warnaTema || 'kai-biru');
+  hero.className = 'tema-' + (BERANDA.hero.warnaTema || 'kai-biru');
   document.getElementById('heroJudul').textContent = BERANDA.hero.judul;
   document.getElementById('heroSubjudul').textContent = BERANDA.hero.subjudul;
   const bg = document.getElementById('heroBg');
@@ -2773,6 +2805,8 @@ function bukaMenu(paksa) {
   const daftar = document.getElementById('menuList');
   const buka = paksa !== undefined ? paksa : !daftar.classList.contains('active');
   daftar.classList.toggle('active', buka);
+  document.getElementById('menuLatar').classList.toggle('active', buka);
+  document.body.classList.toggle('menu-terbuka', buka);
   document.getElementById('btnMenu').setAttribute('aria-expanded', buka);
 }
 // ---------- daftar info & menu tambahan (satu modal) ----------
