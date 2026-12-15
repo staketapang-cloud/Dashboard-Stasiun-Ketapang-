@@ -54,6 +54,10 @@ button.kpi:hover { box-shadow: 0 4px 14px rgba(45,42,112,0.18); }
 .hero.tema-hijau { background: linear-gradient(135deg, #065f46, #10b981); }
 .hero.tema-ungu { background: linear-gradient(135deg, #5b21b6, #8b5cf6); }
 .hero.tema-hitam { background: linear-gradient(135deg, #1e293b, #475569); }
+.latar-atur { display: grid; gap: 8px; margin-top: 10px; }
+.latar-atur label { font-size: 11px; display: grid; gap: 3px; font-weight: 600; color: #475569; }
+.latar-atur label b { color: #c8500f; float: right; }
+.latar-atur select { padding: 6px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; }
 .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.25; }
 .hero-content { position: relative; z-index: 1; flex: 1; }
 .hero h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
@@ -952,6 +956,7 @@ function renderBeranda() {
   document.getElementById('heroSubjudul').textContent = BERANDA.hero.subjudul;
   const bg = document.getElementById('heroBg');
   bg.style.backgroundImage = BERANDA.hero.gambar ? `url("${BERANDA.hero.gambar}")` : '';
+  aturLatar(bg, BERANDA.hero);
 
   renderInfo(); renderLogo(); renderDinas(); renderJadwal(); renderJalur();
 
@@ -986,9 +991,21 @@ function openBerandaEditor(section) {
         </div>
       </div>
       <div class="form-group"><label>Gambar Latar (opsional)</label>
-        <label class="upload-area"><input type="file" accept="image/jpeg,image/png" onchange="handleHeroBgUpload(event)">📤 ${BERANDA.hero.gambar?'Ganti gambar':'Unggah gambar latar (JPG/PNG, maks 2MB)'}</label>
+        <label class="upload-area"><input type="file" accept="image/jpeg,image/png" onchange="handleHeroBgUpload(event)">📤 ${BERANDA.hero.gambar?'Ganti gambar':'Unggah gambar latar (JPG/PNG, otomatis dikecilkan)'}</label>
         ${BERANDA.hero.gambar ? '<button style="margin-top:6px;font-size:10px;color:#ef4444;background:none;border:none;cursor:pointer;" onclick="hapusHeroBg()">🗑 Hapus gambar</button>' : ''}
       </div>
+      ${BERANDA.hero.gambar ? `<div class="form-group"><label>Atur foto latar <small style="font-weight:400;color:#64748b">— geser langsung pada pratinjau</small></label>
+        <div class="hero tema-${BERANDA.hero.warnaTema || 'kai-biru'}" id="latarPrev" style="min-height:0;padding:0;touch-action:none;cursor:grab;aspect-ratio:${document.getElementById('heroBox').offsetWidth || 3} / ${document.getElementById('heroBox').offsetHeight || 1};">
+          <div class="hero-bg" style="background-image:url('${BERANDA.hero.gambar}')"></div>
+        </div>
+        <div class="latar-atur">
+          <label>Zoom <b id="lbZoom">${BERANDA.hero.latarZoom ?? 100}%</b><input type="range" id="rg_latarZoom" min="100" max="300" value="${BERANDA.hero.latarZoom ?? 100}" oninput="ubahLatar('latarZoom', this.value)"></label>
+          <label>Geser kiri–kanan <b id="lbX">${BERANDA.hero.latarX ?? 50}%</b><input type="range" id="rg_latarX" min="0" max="100" value="${BERANDA.hero.latarX ?? 50}" oninput="ubahLatar('latarX', this.value)"></label>
+          <label>Geser atas–bawah <b id="lbY">${BERANDA.hero.latarY ?? 50}%</b><input type="range" id="rg_latarY" min="0" max="100" value="${BERANDA.hero.latarY ?? 50}" oninput="ubahLatar('latarY', this.value)"></label>
+          <label>Kejernihan <b id="lbOpa">${BERANDA.hero.latarOpa ?? 25}%</b><input type="range" id="rg_latarOpa" min="10" max="100" value="${BERANDA.hero.latarOpa ?? 25}" oninput="ubahLatar('latarOpa', this.value)"></label>
+          <label>Cara pas <select id="rg_latarMode" onchange="ubahLatar('latarMode', this.value)"><option value="penuh">Penuhi kotak (terpotong)</option><option value="utuh" ${BERANDA.hero.latarMode === 'utuh' ? 'selected' : ''}>Tampilkan utuh</option></select></label>
+          <button type="button" class="btn-ukuran" onclick="resetLatar()">↺ Kembalikan</button>
+        </div></div>` : ''}
     `;
   }
   if (section === 'sambutan') {
@@ -1012,8 +1029,46 @@ function openBerandaEditor(section) {
     renderAksesCepatEditor();
   }
   document.getElementById('berandaModal').classList.add('active');
+  siapkanGeserLatar();
+  if (section === 'hero' && BERANDA.hero.gambar) ubahLatar('latarX', BERANDA.hero.latarX ?? 50);
 }
 
+// posisi, zoom, kejernihan, dan cara pas foto latar (nilai bawaan = tampilan lama)
+function aturLatar(el, h) {
+  const x = h.latarX ?? 50, y = h.latarY ?? 50, z = h.latarZoom ?? 100, utuh = h.latarMode === 'utuh';
+  el.style.backgroundSize = utuh ? 'contain' : 'cover';
+  el.style.backgroundRepeat = 'no-repeat';
+  el.style.backgroundPosition = `${x}% ${y}%`;
+  el.style.transformOrigin = `${x}% ${y}%`;
+  el.style.transform = z === 100 ? '' : `scale(${z / 100})`;
+  el.style.opacity = (h.latarOpa ?? 25) / 100;
+}
+function ubahLatar(kunci, nilai) {
+  BERANDA.hero[kunci] = kunci === 'latarMode' ? nilai : Number(nilai);
+  aturLatar(document.getElementById('heroBg'), BERANDA.hero);
+  const pv = document.getElementById('latarPrev'); if (pv) aturLatar(pv.firstElementChild, BERANDA.hero);
+  [['latarX','lbX','%'],['latarY','lbY','%'],['latarZoom','lbZoom','%'],['latarOpa','lbOpa','%']].forEach(([k,id,u]) => {
+    const v = BERANDA.hero[k], e = document.getElementById(id), r = document.getElementById('rg_' + k);
+    if (e) e.textContent = (v ?? { latarX:50, latarY:50, latarZoom:100, latarOpa:25 }[k]) + u;
+    if (r && v !== undefined) r.value = v;
+  });
+}
+function resetLatar() {
+  ['latarX','latarY','latarZoom','latarOpa','latarMode'].forEach(k => delete BERANDA.hero[k]);
+  ubahLatar('latarX', 50); ubahLatar('latarY', 50); ubahLatar('latarZoom', 100); ubahLatar('latarOpa', 25); ubahLatar('latarMode', 'penuh');
+  document.getElementById('rg_latarMode').value = 'penuh';
+}
+function siapkanGeserLatar() {
+  const pv = document.getElementById('latarPrev'); if (!pv) return;
+  let a = null;
+  pv.onpointerdown = e => { a = { px: e.clientX, py: e.clientY, x: BERANDA.hero.latarX ?? 50, y: BERANDA.hero.latarY ?? 50 }; pv.setPointerCapture(e.pointerId); };
+  pv.onpointermove = e => {
+    if (!a) return;
+    const w = pv.clientWidth || 1, h = pv.clientHeight || 1, k = v => Math.max(0, Math.min(100, Math.round(v)));
+    ubahLatar('latarX', k(a.x - (e.clientX - a.px) / w * 100)); ubahLatar('latarY', k(a.y - (e.clientY - a.py) / h * 100));
+  };
+  pv.onpointerup = pv.onpointercancel = () => { a = null; };
+}
 function pickWarna(el, color) {
   document.querySelectorAll('#berandaModalBody .color-option').forEach(o => o.classList.remove('active'));
   el.classList.add('active');
