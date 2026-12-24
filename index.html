@@ -2481,7 +2481,6 @@ const tampilTanggal = t => new Date(t + 'T00:00:00').toLocaleDateString('id-ID',
 function ringkasan() {
   const kini = new Date();
   const hariIni = isoTanggal(kini);
-  const enamBulan = isoTanggal(new Date(kini.getFullYear(), kini.getMonth() + 6, kini.getDate()));
   const setahun = isoTanggal(new Date(kini.getFullYear() + 1, kini.getMonth(), kini.getDate()));
   const urut = kolom => (a, b) => a[kolom].localeCompare(b[kolom]);
   return {
@@ -2495,8 +2494,8 @@ function ringkasan() {
         .map(p => ({ p, info: 's/d ' + tampilTanggal(p.kecakapanTgl), cls: p.kecakapanTgl <= setahun ? 'warn' : 'ok' }))
     },
     smartcard: {
-      judul: 'Smartcard Expired', ket: 'Sertifikasi Ditjen sudah berakhir, atau berakhir dalam 6 bulan',
-      daftar: DATA.filter(p => p.sertifikasiTgl && p.sertifikasiTgl <= enamBulan).sort(urut('sertifikasiTgl'))
+      judul: 'Smartcard Expired', ket: 'Sertifikasi Ditjen sudah berakhir, atau berakhir dalam 12 bulan',
+      daftar: DATA.filter(p => p.sertifikasiTgl && p.sertifikasiTgl <= setahun).sort(urut('sertifikasiTgl'))
         .map(p => p.sertifikasiTgl < hariIni
           ? { p, info: 'Expired ' + tampilTanggal(p.sertifikasiTgl), cls: 'danger' }
           : { p, info: 'Berakhir ' + tampilTanggal(p.sertifikasiTgl), cls: 'warn' })
