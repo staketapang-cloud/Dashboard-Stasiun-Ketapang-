@@ -772,6 +772,11 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
     <div class="modal-header"><h3>Roster Dinasan</h3><button class="close" onclick="tutupRoster()">✕</button></div>
     <div style="padding:16px 20px;">
       <label class="upload-area"><input type="file" id="rosterBerkas" accept=".xlsx" onchange="handleRosterUpload(event)">📤 Unggah roster Excel (.xlsx)</label>
+      <h4 class="judul-kecil">Atau tempel dari Excel</h4>
+      <small style="display:block;color:#64748b;font-size:10.5px;margin-bottom:6px;">Di Excel, blok tabel roster dari judul kolom (NO, NAMA, NIPP, …, tanggal) sampai baris pegawai terakhir, salin (Ctrl+C), lalu tempel di kotak ini (Ctrl+V).</small>
+      <div class="input-baris"><label>Bulan roster <input type="month" id="rosterBulanPilih"></label></div>
+      <textarea id="rosterTempel" rows="5" placeholder="Tempel hasil salinan roster di sini…" style="width:100%;box-sizing:border-box;font-size:11px;font-family:monospace;margin:6px 0;white-space:pre;overflow:auto;" onpaste="setTimeout(bacaTempelan,0)"></textarea>
+      <div class="input-baris" style="justify-content:flex-end;"><button class="btn-save pil" type="button" onclick="bacaTempelan()">🔍 Baca tempelan</button></div>
       <div id="rosterPratinjau"></div>
       <div class="input-baris" style="justify-content:flex-end;"><button class="btn-save pil" id="rosterSimpan" onclick="simpanRoster()">💾 Simpan roster</button></div>
       <h4 class="judul-kecil">Jadwal tersimpan</h4>
@@ -2490,7 +2495,7 @@ function ringkasan() {
         .map(p => ({ p, info: 's/d ' + tampilTanggal(p.kecakapanTgl), cls: p.kecakapanTgl <= setahun ? 'warn' : 'ok' }))
     },
     smartcard: {
-      judul: 'Smartcard Expired', ket: 'Sertifikasi Ditjen sudah berakhir, atau berakhir dalam 12 bulan',
+      judul: 'Smartcard Expired', ket: 'Sertifikasi Ditjen sudah berakhir, atau berakhir dalam 6 bulan',
       daftar: DATA.filter(p => p.sertifikasiTgl && p.sertifikasiTgl <= enamBulan).sort(urut('sertifikasiTgl'))
         .map(p => p.sertifikasiTgl < hariIni
           ? { p, info: 'Expired ' + tampilTanggal(p.sertifikasiTgl), cls: 'danger' }
@@ -3147,6 +3152,8 @@ let rosterBaru = null;
 function bukaRoster() {
   if (!isAdmin()) return;
   rosterBaru = null;
+  document.getElementById('rosterTempel').value = '';
+  document.getElementById('rosterBulanPilih').value = hariDinas().slice(0, 7);
   const jam = BERANDA.jamDinas || {};
   ['pagi', 'siang', 'malam'].forEach(k => document.getElementById('jam-' + k).value = jam[k] || '');
   gambarRoster();
@@ -3194,10 +3201,43 @@ async function handleRosterUpload(event) {
     gambarRoster();
   } catch (e) { gambarRoster('❌ ' + e.message); }
 }
+// tempelan dari Excel: kolom dipisah tab, baris dipisah enter
+function urai_tab(teks) {
+  const baris = []; let b = [], sel = '', kutip = false;
+  for (let i = 0; i < teks.length; i++) {
+    const c = teks[i];
+    if (kutip) { if (c === '"') { if (teks[i + 1] === '"') { sel += '"'; i++; } else kutip = false; } else sel += c; }
+    else if (c === '"' && !sel) kutip = true;
+    else if (c === '\t') { b.push(sel); sel = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && teks[i + 1] === '\n') i++; b.push(sel); baris.push(b); b = []; sel = ''; }
+    else sel += c;
+  }
+  if (sel || b.length) { b.push(sel); baris.push(b); }
+  return baris;
+}
+function bacaTempelan() {
+  if (!isAdmin()) return;
+  const teks = document.getElementById('rosterTempel').value, pilih = document.getElementById('rosterBulanPilih').value;
+  rosterBaru = null;
+  if (!teks.trim()) { gambarRoster(); return; }
+  try {
+    if (!/^\d{4}-\d{2}$/.test(pilih)) throw new Error('Pilih dulu bulan roster di atas kotak tempel.');
+    const sel = urai_tab(teks), peta = new Map();
+    sel.forEach((b, r) => b.forEach((x, k) => {
+      const v = String(x).trim().replace(/^(\d+)\.0+$/, '$1');
+      if (v === '') return;
+      if (!peta.has(r + 1)) peta.set(r + 1, new Map());
+      peta.get(r + 1).set(k + 1, v);
+    }));
+    // bulan dan tahun diambil dari pilihan, bukan dari tulisan di tabel
+    rosterBaru = bacaRoster([{ nama: BULAN[+pilih.slice(5) - 1] + ' ' + pilih.slice(0, 4), baris: peta }]);
+    gambarRoster();
+  } catch (e) { gambarRoster('❌ ' + e.message); }
+}
 function simpanRoster() {
   if (!isAdmin() || !rosterBaru) return;
   rosterBaru.hari.forEach((h, tgl) => tulisHari(tgl, h));
-  rosterBaru = null;
+  rosterBaru = null; document.getElementById('rosterTempel').value = '';
   saveDinasan(); renderDinas(); gambarRoster();
   toast('✅ Roster disimpan');
 }
