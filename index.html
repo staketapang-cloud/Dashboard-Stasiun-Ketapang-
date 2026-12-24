@@ -2490,7 +2490,7 @@ function ringkasan() {
         .map(p => ({ p, info: 's/d ' + tampilTanggal(p.kecakapanTgl), cls: p.kecakapanTgl <= setahun ? 'warn' : 'ok' }))
     },
     smartcard: {
-      judul: 'Smartcard Expired', ket: 'Sertifikasi Ditjen sudah berakhir, atau berakhir dalam 6 bulan',
+      judul: 'Smartcard Expired', ket: 'Sertifikasi Ditjen sudah berakhir, atau berakhir dalam 10 bulan',
       daftar: DATA.filter(p => p.sertifikasiTgl && p.sertifikasiTgl <= enamBulan).sort(urut('sertifikasiTgl'))
         .map(p => p.sertifikasiTgl < hariIni
           ? { p, info: 'Expired ' + tampilTanggal(p.sertifikasiTgl), cls: 'danger' }
