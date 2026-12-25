@@ -326,6 +326,9 @@ body.anggota .logo-kotak.kosong { display: none; }
 .sedang .kartu-orang b { font-size: 13px; display: block; line-height: 1.25; }
 .sedang .kartu-orang small { color: #fdba74; font-size: 11px; font-weight: 700; }
 .sedang-bawah { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.2); font-size: 11.5px; line-height: 1.6; opacity: .92; }
+.sedang-tombol { margin-top: 10px; background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; padding: 6px 12px; font-size: 11.5px; font-weight: 700; font-family: inherit; cursor: pointer; }
+.sedang-tombol:hover { background: rgba(255,255,255,.26); }
+.beranda-card[hidden] { display: none; }
 .sedang-kosong { margin-top: 10px; font-size: 12px; opacity: .85; }
 .dinas-geser { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .dinas-geser .kembali { background: #2d2a70; color: #fff; }
@@ -509,8 +512,9 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
     <div class="empty-hint" id="jadwalInfo"></div>
   </div>
 
-  <div class="beranda-card">
-    <h2><span>👥 Berdinas <span id="dinasJudul">Hari Ini</span> — <span id="dinasTanggal"></span></span><span><button class="edit-btn" onclick="bukaRoster()">📤 Roster</button> <button class="edit-btn" onclick="bukaAturDinas()">✏️ Atur dinas</button></span></h2>
+  <div class="beranda-card" id="kartuDinas">
+    <h2><span>👥 Berdinas <span id="dinasJudul">Hari Ini</span> — <span id="dinasTanggal"></span></span><span><button type="button" class="btn-ukuran" id="btnDinasUkuran" onclick="ubahUkuranDinas()"></button> <button class="edit-btn" onclick="bukaRoster()">📤 Roster</button> <button class="edit-btn" onclick="bukaAturDinas()">✏️ Atur dinas</button></span></h2>
+    <div id="dinasIsi">
     <div class="dinas-geser">
       <button type="button" class="btn-ukuran" onclick="geserHariDinas(-1)">‹ Sebelumnya</button>
       <button type="button" class="btn-ukuran kembali" id="btnHariIni" onclick="geserHariDinas(0)" hidden>Hari ini</button>
@@ -518,6 +522,7 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
     </div>
     <div class="dinas-grid" id="dinasGrid"></div>
     <div class="empty-hint" id="dinasKosong" hidden>Dinas tanggal ini belum diisi.</div>
+    </div>
   </div>
 
   <div class="kpi-grid" id="kpiBeranda"></div>
@@ -2922,6 +2927,22 @@ function urutanDinas(x) {
   const i = ['PPKA', 'PRS A', 'PRS B', 'PRS', 'PLR 1', 'PLR 2', 'PLR'].findIndex(k => posisi.startsWith(k));
   return i < 0 ? 7 : i;
 }
+// tampilan dinas pagi/siang/malam bisa diciutkan; pilihan diingat di perangkat masing-masing
+let dinasRingkas = false;
+try { dinasRingkas = localStorage.getItem('dinas_ringkas') === '1'; } catch (e) {}
+function terapkanUkuranDinas() {
+  // ringkas: seluruh kartu daftar dinas disembunyikan, yang tampil hanya kartu "Sedang Dinas Sekarang" di atas
+  document.getElementById('kartuDinas').hidden = dinasRingkas;
+  const t = document.getElementById('btnDinasUkuran');
+  t.textContent = '🔽 Minimize'; t.setAttribute('aria-expanded', !dinasRingkas);
+  const u = document.getElementById('btnSedangUkuran');
+  if (u) u.textContent = dinasRingkas ? '📋 Tampilkan semua dinas hari ini' : '🔼 Sembunyikan daftar dinas';
+}
+function ubahUkuranDinas() {
+  dinasRingkas = !dinasRingkas;
+  try { localStorage.setItem('dinas_ringkas', dinasRingkas ? '1' : '0'); } catch (e) {}
+  terapkanUkuranDinas();
+}
 function renderDinas() {
   tanggalTampil = hariDinas(); sifTampil = sifSekarang();
   const tgl = tanggalDilihat(), hariIni = geserDinas === 0, sifKini = hariIni ? sifTampil : '';
@@ -2957,6 +2978,7 @@ function renderDinas() {
     if (!isi.length) { const k = document.createElement('div'); k.className = 'empty-hint'; k.textContent = 'Belum diisi.'; kolom.appendChild(k); }
     kotak.appendChild(kolom);
   });
+  terapkanUkuranDinas();
   renderSedang(true);
 }
 // ---------- kartu "Sedang Dinas Sekarang" ----------
@@ -3012,6 +3034,8 @@ function renderSedang(paksa) {
   const bawah = tambah(kotak, 'div', 'sedang-bawah');
   if (pejabat.length) tambah(bawah, 'div', '', '🏢 Pejabat hari ini: ' + pejabat.map(sebut).join(', '));
   tambah(bawah, 'div', '', (d.berikut === 'pagi' ? '🌅 ' : d.berikut === 'siang' ? '☀️ ' : '🌙 ') + 'Berikutnya, ' + nama[d.berikut].replace(/^\S+ /, '') + ' mulai ' + d.selesai + ': ' + (berikutnya.length ? berikutnya.map(sebut).join(', ') : 'belum diisi'));
+  const tb = tambah(kotak, 'button', 'sedang-tombol'); tb.type = 'button'; tb.id = 'btnSedangUkuran'; tb.onclick = ubahUkuranDinas;
+  terapkanUkuranDinas();
   if (d.dipakaiStandar) tambah(bawah, 'div', '', 'ℹ️ Memakai jam standar 07:00 / 15:00 / 23:00. Admin bisa menyesuaikan di 📤 Roster › Jam mulai dinas.');
 }
 function bukaAturDinas() {
