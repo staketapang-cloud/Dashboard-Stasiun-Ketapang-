@@ -325,6 +325,14 @@ body.anggota .logo-kotak.kosong { display: none; }
 .sedang .foto img { width: 100%; height: 100%; object-fit: cover; }
 .sedang .kartu-orang b { font-size: 13px; display: block; line-height: 1.25; }
 .sedang .kartu-orang small { color: #fdba74; font-size: 11px; font-weight: 700; }
+.sedang-blok { width: 64%; margin-top: 12px; }
+.sedang-blok.kanan { margin-left: auto; }
+.sedang-blok .sedang-orang { margin-top: 0; }
+.sedang-sub { font-size: 11.5px; font-weight: 800; letter-spacing: .3px; color: #fdba74; margin-bottom: 8px; }
+.sedang-blok.kanan .sedang-sub { text-align: right; }
+.sedang-orang.nanti .kartu-orang { background: rgba(255,255,255,.07); border: 1px dashed rgba(255,255,255,.4); }
+.sedang-orang.nanti .foto { width: 44px; height: 44px; border-color: rgba(255,255,255,.6); }
+@media (max-width: 760px) { .sedang-blok { width: 100%; } .sedang-blok.kanan .sedang-sub { text-align: left; } }
 .sedang-bawah { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.2); font-size: 11.5px; line-height: 1.6; opacity: .92; }
 .sedang-tombol { margin-top: 10px; background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; padding: 6px 12px; font-size: 11.5px; font-weight: 700; font-family: inherit; cursor: pointer; }
 .sedang-tombol:hover { background: rgba(255,255,255,.26); }
@@ -3020,20 +3028,26 @@ function renderSedang(paksa) {
   const jam = tambah(atas, 'div', 'sedang-jam');
   jam.append(d.mulai + ' – ' + d.selesai + ' WIB · sisa ');
   const sisa = tambah(jam, 'b', '', jamSisa(d.sisa)); sisa.id = 'sedangSisa';
-  if (!orang.length) tambah(kotak, 'div', 'sedang-kosong', 'Petugas dinas ini belum diisi di roster.');
-  else {
-    const grid = tambah(kotak, 'div', 'sedang-orang');
-    orang.forEach(x => {
+  const gambarOrang = (induk, daftar, kelas) => {
+    const grid = tambah(induk, 'div', 'sedang-orang ' + kelas);
+    daftar.forEach(x => {
       const p = cariPetugas(x), nm = p ? p.nama : String(x.nama || x);
       const k = tambah(grid, 'div', 'kartu-orang'), f = tambah(k, 'div', 'foto');
       if (p && p.foto) { const img = document.createElement('img'); img.src = p.foto; img.alt = nm; f.appendChild(img); }
       else f.textContent = nm.split(' ').slice(0, 2).map(w => w[0] || '').join('');
       const t = tambah(k, 'div'); tambah(t, 'b', '', nm); tambah(t, 'small', '', x.pos || (p ? p.jabatan : ''));
     });
-  }
+  };
+  const blokKini = tambah(kotak, 'div', 'sedang-blok kiri');
+  if (!orang.length) tambah(blokKini, 'div', 'sedang-kosong', 'Petugas dinas ini belum diisi di roster.');
+  else gambarOrang(blokKini, orang, '');
+  // dinas berikutnya: letaknya di kanan bawah, bentuknya sama dengan dinas sekarang (zig-zag)
+  const blokNanti = tambah(kotak, 'div', 'sedang-blok kanan');
+  const ikon = { pagi: '🌅', siang: '☀️', malam: '🌙' }[d.berikut];
+  tambah(blokNanti, 'div', 'sedang-sub', ikon + ' BERIKUTNYA · ' + nama[d.berikut].replace(/^\S+ /, '') + ' mulai ' + d.selesai + ' WIB');
+  if (!berikutnya.length) tambah(blokNanti, 'div', 'sedang-kosong', 'Belum diisi di roster.');
+  else gambarOrang(blokNanti, berikutnya, 'nanti');
   const bawah = tambah(kotak, 'div', 'sedang-bawah');
-  if (pejabat.length) tambah(bawah, 'div', '', '🏢 Pejabat hari ini: ' + pejabat.map(sebut).join(', '));
-  tambah(bawah, 'div', '', (d.berikut === 'pagi' ? '🌅 ' : d.berikut === 'siang' ? '☀️ ' : '🌙 ') + 'Berikutnya, ' + nama[d.berikut].replace(/^\S+ /, '') + ' mulai ' + d.selesai + ': ' + (berikutnya.length ? berikutnya.map(sebut).join(', ') : 'belum diisi'));
   const tb = tambah(kotak, 'button', 'sedang-tombol'); tb.type = 'button'; tb.id = 'btnSedangUkuran'; tb.onclick = ubahUkuranDinas;
   terapkanUkuranDinas();
   if (d.dipakaiStandar) tambah(bawah, 'div', '', 'ℹ️ Memakai jam standar 07:00 / 15:00 / 23:00. Admin bisa menyesuaikan di 📤 Roster › Jam mulai dinas.');
