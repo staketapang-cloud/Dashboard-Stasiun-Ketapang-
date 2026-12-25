@@ -311,6 +311,22 @@ body.anggota .logo-kotak.kosong { display: none; }
 .box h2, .beranda-card h2 { border-left: 4px solid #ed6b23; padding-left: 8px; }
 .login-box button, .btn-save { background: #2d2a70; }
 .login-box .panel { border-top: 6px solid #ed6b23; }
+.sedang { background: linear-gradient(135deg, #2d2a70, #4a3fa0); color: #fff; border-radius: 14px; padding: 16px 20px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(45,42,112,.25); }
+.sedang[hidden] { display: none; }
+.sedang-atas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.sedang-judul { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.sedang-titik { width: 10px; height: 10px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0 rgba(74,222,128,.7); animation: denyut 1.8s infinite; }
+@keyframes denyut { 70% { box-shadow: 0 0 0 9px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
+.sedang-jam { font-size: 12px; opacity: .9; text-align: right; }
+.sedang-jam b { color: #fdba74; }
+.sedang-orang { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-top: 12px; }
+.sedang .kartu-orang { background: rgba(255,255,255,.12); border-radius: 10px; padding: 8px 10px; display: flex; gap: 10px; align-items: center; }
+.sedang .foto { width: 52px; height: 52px; flex: none; border-radius: 50%; overflow: hidden; background: #e0def5; color: #2d2a70; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid #fdba74; }
+.sedang .foto img { width: 100%; height: 100%; object-fit: cover; }
+.sedang .kartu-orang b { font-size: 13px; display: block; line-height: 1.25; }
+.sedang .kartu-orang small { color: #fdba74; font-size: 11px; font-weight: 700; }
+.sedang-bawah { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.2); font-size: 11.5px; line-height: 1.6; opacity: .92; }
+.sedang-kosong { margin-top: 10px; font-size: 12px; opacity: .85; }
 .dinas-geser { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .dinas-geser .kembali { background: #2d2a70; color: #fff; }
 .dinas-geser [hidden] { display: none; }
@@ -471,6 +487,8 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
     <button type="button" class="label" onclick="bukaDaftar('info')">ℹ️ INFO</button>
     <div class="jalur"><div class="track" id="runningText"></div></div>
   </div>
+
+  <div class="sedang" id="sedangDinas" hidden></div>
 
   <a class="pintasan" href="https://catkaujungtimur.github.io/home/" target="_blank" rel="noopener noreferrer">
     <span class="ikon">🚀</span><span class="teks"><b>Catka Ujung Timur</b><small>Buka halaman pintasan</small></span><span class="panah">›</span>
@@ -2806,6 +2824,7 @@ function detak() {
   document.getElementById('jamDigital').textContent = kini.toLocaleTimeString('id-ID', { ...z, hour12: false }).replace(/\./g, ':') + ' WIB';
   document.getElementById('jamTanggal').textContent = kini.toLocaleDateString('id-ID', { ...z, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   if (tanggalTampil && (tanggalTampil !== hariDinas() || sifTampil !== sifSekarang())) renderDinas();
+  if (tanggalTampil) renderSedang();
   if (tandaJadwal && tandaJadwal !== jamWIB()) renderJadwal();
 }
 const tautanSah = u => /^https?:\/\//i.test(String(u || '').trim());
@@ -2938,6 +2957,62 @@ function renderDinas() {
     if (!isi.length) { const k = document.createElement('div'); k.className = 'empty-hint'; k.textContent = 'Belum diisi.'; kolom.appendChild(k); }
     kotak.appendChild(kolom);
   });
+  renderSedang(true);
+}
+// ---------- kartu "Sedang Dinas Sekarang" ----------
+const JAM_STANDAR = { pagi: '07:00', siang: '15:00', malam: '23:00' };
+const menitDari = t => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+const geserTgl = (tgl, n) => hariWIB(new Date(new Date(tgl + 'T12:00:00+07:00').getTime() + n * 86400000));
+function sifBerjalan() {
+  const set = BERANDA.jamDinas || {};
+  const dipakaiStandar = !(set.pagi && set.siang && set.malam);
+  const j = dipakaiStandar ? JAM_STANDAR : set, k = jamWIB(), hariIni = hariDinas();
+  let kunci, tgl, berikut, tglBerikut, mulai, selesai;
+  if (k < j.pagi) { kunci = 'malam'; tgl = geserTgl(hariIni, -1); mulai = j.malam; selesai = j.pagi; berikut = 'pagi'; tglBerikut = hariIni; }
+  else if (k < j.siang) { kunci = 'pagi'; tgl = hariIni; mulai = j.pagi; selesai = j.siang; berikut = 'siang'; tglBerikut = hariIni; }
+  else if (k < j.malam) { kunci = 'siang'; tgl = hariIni; mulai = j.siang; selesai = j.malam; berikut = 'malam'; tglBerikut = hariIni; }
+  else { kunci = 'malam'; tgl = hariIni; mulai = j.malam; selesai = j.pagi; berikut = 'pagi'; tglBerikut = geserTgl(hariIni, 1); }
+  const sisa = (menitDari(selesai) - menitDari(k) + 1440) % 1440 || 1440;
+  return { kunci, tgl, berikut, tglBerikut, mulai, selesai, sisa, dipakaiStandar, hariIni };
+}
+const jamSisa = m => (m >= 60 ? Math.floor(m / 60) + ' jam ' : '') + (m % 60 ? (m % 60) + ' menit' : '');
+let tandaSedang = '';
+function renderSedang(paksa) {
+  const kotak = document.getElementById('sedangDinas'); if (!kotak) return;
+  const d = sifBerjalan(), tanda = d.tgl + '|' + d.kunci;
+  if (!paksa && tanda === tandaSedang) {
+    const el = document.getElementById('sedangSisa'); if (el) el.textContent = jamSisa(d.sisa);
+    return;
+  }
+  tandaSedang = tanda;
+  const nama = { pagi: '🌅 Dinas Pagi', siang: '☀️ Dinas Siang', malam: '🌙 Dinas Malam' };
+  const urut = a => [...(a || [])].sort((x, y) => urutanDinas(x) - urutanDinas(y));
+  const orang = urut(bacaHari(d.tgl)[d.kunci]);
+  const pejabat = bacaHari(d.hariIni).harian || [];
+  const berikutnya = urut(bacaHari(d.tglBerikut)[d.berikut]);
+  const sebut = x => { const p = cariPetugas(x); return (p ? p.nama : String(x.nama || x)) + ' (' + (x.pos || (p ? p.jabatan : '-')) + ')'; };
+  kotak.hidden = false; kotak.innerHTML = '';
+  const tambah = (induk, tag, kelas, teks) => { const e = document.createElement(tag); if (kelas) e.className = kelas; if (teks !== undefined) e.textContent = teks; induk.appendChild(e); return e; };
+  const atas = tambah(kotak, 'div', 'sedang-atas');
+  const jd = tambah(atas, 'div', 'sedang-judul'); tambah(jd, 'span', 'sedang-titik'); tambah(jd, 'span', '', 'SEDANG DINAS SEKARANG · ' + nama[d.kunci]);
+  const jam = tambah(atas, 'div', 'sedang-jam');
+  jam.append(d.mulai + ' – ' + d.selesai + ' WIB · sisa ');
+  const sisa = tambah(jam, 'b', '', jamSisa(d.sisa)); sisa.id = 'sedangSisa';
+  if (!orang.length) tambah(kotak, 'div', 'sedang-kosong', 'Petugas dinas ini belum diisi di roster.');
+  else {
+    const grid = tambah(kotak, 'div', 'sedang-orang');
+    orang.forEach(x => {
+      const p = cariPetugas(x), nm = p ? p.nama : String(x.nama || x);
+      const k = tambah(grid, 'div', 'kartu-orang'), f = tambah(k, 'div', 'foto');
+      if (p && p.foto) { const img = document.createElement('img'); img.src = p.foto; img.alt = nm; f.appendChild(img); }
+      else f.textContent = nm.split(' ').slice(0, 2).map(w => w[0] || '').join('');
+      const t = tambah(k, 'div'); tambah(t, 'b', '', nm); tambah(t, 'small', '', x.pos || (p ? p.jabatan : ''));
+    });
+  }
+  const bawah = tambah(kotak, 'div', 'sedang-bawah');
+  if (pejabat.length) tambah(bawah, 'div', '', '🏢 Pejabat hari ini: ' + pejabat.map(sebut).join(', '));
+  tambah(bawah, 'div', '', (d.berikut === 'pagi' ? '🌅 ' : d.berikut === 'siang' ? '☀️ ' : '🌙 ') + 'Berikutnya, ' + nama[d.berikut].replace(/^\S+ /, '') + ' mulai ' + d.selesai + ': ' + (berikutnya.length ? berikutnya.map(sebut).join(', ') : 'belum diisi'));
+  if (d.dipakaiStandar) tambah(bawah, 'div', '', 'ℹ️ Memakai jam standar 07:00 / 15:00 / 23:00. Admin bisa menyesuaikan di 📤 Roster › Jam mulai dinas.');
 }
 function bukaAturDinas() {
   if (!isAdmin()) return;
