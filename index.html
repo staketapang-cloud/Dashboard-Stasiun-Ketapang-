@@ -341,7 +341,24 @@ body.anggota .logo-kotak.kosong { display: none; }
 .agenda[hidden] { display: none; }
 .agenda b.ag-judul { color: #9a3412; display: block; margin-bottom: 4px; }
 .agenda .ag-baris { padding: 2px 0; color: #431407; }
-.kal-wadah { max-width: 820px; margin: 0 auto; }
+.kal-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 4px; }
+@media (min-width: 900px) { .kal-layout { grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: 20px; align-items: start; } }
+.kal-samping { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.kal-kartu-libur { background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 12.5px; line-height: 1.45; }
+.kal-kartu-libur b { font-size: 14px; display: block; }
+.kal-kartu-libur .sisa { font-weight: 800; color: #fde68a; }
+.kal-ringkas { font-size: 12px; color: #475569; background: #f1f5f9; border-radius: 10px; padding: 7px 12px; }
+.kal-box { border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; background: #fff; }
+.kal-box h4 { margin: 0 0 6px; font-size: 13px; color: #2d2a70; }
+.kal-detail > b { font-size: 14px; display: block; margin-bottom: 4px; }
+.kal-dinas { display: grid; gap: 4px; font-size: 12.5px; margin-top: 6px; }
+.kal-dinas div { background: #f8fafc; border-radius: 8px; padding: 5px 9px; }
+.kal-dinas b { color: #2d2a70; }
+.kal-ag-daftar { max-height: 260px; overflow-y: auto; display: grid; gap: 2px; }
+.kal-ag-baris { display: flex; gap: 8px; align-items: baseline; font-size: 12.5px; padding: 5px 6px; border-radius: 8px; cursor: pointer; border: 0; background: transparent; text-align: left; font-family: inherit; color: #1e293b; width: 100%; }
+.kal-ag-baris:hover, .kal-ag-baris.pilih { background: #f1f5f9; }
+.kal-ag-baris i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.kal-ag-baris .tg { min-width: 52px; font-weight: 800; color: #475569; }
 .kal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-top: 10px; }
 .kal-hari { text-align: center; font-size: 11px; font-weight: 800; color: #fff; background: #2d2a70; border-radius: 6px; padding: 4px 0; letter-spacing: .4px; }
 .kal-sel { min-height: 48px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 3px 4px; background: #fff; text-align: left; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; gap: 2px; min-width: 0; transition: border-color .15s, box-shadow .15s; }
@@ -366,7 +383,7 @@ body.anggota .logo-kotak.kosong { display: none; }
 }
 .kal-legenda { justify-content: center; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 11px; color: #475569; }
 .kal-legenda i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
-.kal-detail { margin-top: 12px; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+.kal-detail { border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; background: #fff; }
 .kal-item { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; background: #f8fafc; border-left: 5px solid #64748b; border-radius: 8px; padding: 10px 12px; margin-top: 8px; font-size: 14px; }
 .kal-item b { font-size: 14.5px; }
 .kal-item small { display: block; color: #475569; margin-top: 4px; font-size: 13px; line-height: 1.5; white-space: pre-line; }
@@ -575,16 +592,23 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
   <div class="beranda-card" id="kartuKalender">
     <h2><span>📅 Kalender &amp; Catatan Penting</span><span><button type="button" class="btn-ukuran" id="btnKalUkuran" onclick="ubahUkuranKalender()"></button> <span class="hanya-admin"><button class="edit-btn" onclick="bukaEditCatatan()">➕ Catatan</button></span></span></h2>
     <div id="kalenderIsi">
-      <div class="kal-wadah">
-      <div class="dinas-geser">
-        <button type="button" class="btn-ukuran" onclick="geserBulanKal(-1)">‹ Sebelumnya</button>
-        <b id="kalJudul" style="min-width:110px;text-align:center;"></b>
-        <button type="button" class="btn-ukuran" onclick="geserBulanKal(1)">Berikutnya ›</button>
-        <button type="button" class="btn-ukuran kembali" id="btnKalHariIni" onclick="geserBulanKal(0)" hidden>Hari ini</button>
-      </div>
-      <div class="kal-grid" id="kalGrid"></div>
-      <div class="kal-legenda" id="kalLegenda"></div>
-      <div id="kalDetail"></div>
+      <div class="kal-layout">
+        <div class="kal-utama">
+          <div class="dinas-geser">
+            <button type="button" class="btn-ukuran" onclick="geserBulanKal(-1)">‹ Sebelumnya</button>
+            <b id="kalJudul" style="min-width:110px;text-align:center;"></b>
+            <button type="button" class="btn-ukuran" onclick="geserBulanKal(1)">Berikutnya ›</button>
+            <button type="button" class="btn-ukuran kembali" id="btnKalHariIni" onclick="geserBulanKal(0)" hidden>Hari ini</button>
+          </div>
+          <div class="kal-grid" id="kalGrid"></div>
+          <div class="kal-legenda" id="kalLegenda"></div>
+        </div>
+        <div class="kal-samping">
+          <div class="kal-kartu-libur" id="kalBerikut"></div>
+          <div class="kal-ringkas" id="kalRingkas"></div>
+          <div id="kalDetail"></div>
+          <div id="kalAgendaBulan"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -3964,26 +3988,78 @@ function renderKalender() {
   const leg = document.getElementById('kalLegenda'); leg.innerHTML = '';
   Object.entries(KAT_CATATAN).forEach(([n, w]) => { const e = buat('span'); const i = buat('i'); i.style.background = w; e.append(i, n); leg.appendChild(e); });
   const eN = buat('span'); const iN = buat('i'); iN.style.background = '#dc2626'; eN.append(iN, 'Tanggal merah (libur nasional)'); leg.appendChild(eN);
+  renderSamping(peta, hariIni);
+}
+const namaPetugas = x => { const p = cariPetugas(x); return (p ? p.nama : String(x.nama || x)) + (x.pos ? ' (' + x.pos + ')' : ''); };
+function renderSamping(peta, hariIni) {
+  const tglPanjang = t => new Date(t + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  // 1) libur nasional berikutnya
+  const kb = document.getElementById('kalBerikut'); kb.innerHTML = '';
+  const nanti = Object.keys(LIBUR_NASIONAL).sort().find(t => t >= hariIni);
+  if (nanti) {
+    const sisa = Math.round((new Date(nanti + 'T00:00:00') - new Date(hariIni + 'T00:00:00')) / 86400000);
+    kb.appendChild(buat('div', '', '🔴 Libur nasional berikutnya'));
+    kb.appendChild(buat('b', '', LIBUR_NASIONAL[nanti]));
+    const baris = buat('div'); baris.append(new Date(nanti + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ');
+    baris.appendChild(buat('span', 'sisa', sisa === 0 ? 'hari ini' : sisa === 1 ? 'besok' : sisa + ' hari lagi')); kb.appendChild(baris);
+  } else { kb.appendChild(buat('div', '', '🔴 Data libur nasional berikutnya belum tersedia.')); }
+  // 2) ringkasan bulan
+  const catBulan = catatanAll().filter(c => c.tgl.startsWith(kalBulan));
+  const nLibur = Object.keys(LIBUR_NASIONAL).filter(t => t.startsWith(kalBulan)).length;
+  const sub = Object.keys(KAT_CATATAN).map(k => [k, catBulan.filter(c => c.kat === k).length]).filter(x => x[1]).map(x => x[1] + ' ' + x[0].toLowerCase()).join(', ');
+  document.getElementById('kalRingkas').textContent = `Bulan ini: ${catBulan.length} catatan${sub ? ' (' + sub + ')' : ''} · ${nLibur} hari libur nasional`;
+  // 3) detail tanggal terpilih, lengkap dengan petugas dinasnya
   const det = document.getElementById('kalDetail'); det.innerHTML = '';
-  if (!kalPilih) return;
-  const kotak = buat('div', 'kal-detail'); det.appendChild(kotak);
-  kotak.appendChild(buat('b', '', '📌 ' + new Date(kalPilih + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })));
-  const hari = (peta.get(kalPilih) || []).sort(urutCatatan);
-  if (LIBUR_NASIONAL[kalPilih]) {
-    const it = buat('div', 'kal-item nasional'); it.style.borderLeftColor = '#dc2626';
-    const kiri = buat('div'); kiri.appendChild(buat('b', '', LIBUR_NASIONAL[kalPilih] + ' ')); kiri.appendChild(buat('span', 'cap', 'Libur nasional'));
-    it.appendChild(kiri); kotak.appendChild(it);
+  if (kalPilih) {
+    const kotak = buat('div', 'kal-detail'); det.appendChild(kotak);
+    kotak.appendChild(buat('b', '', '📌 ' + tglPanjang(kalPilih)));
+    const hari = (peta.get(kalPilih) || []).sort(urutCatatan);
+    if (LIBUR_NASIONAL[kalPilih]) {
+      const it = buat('div', 'kal-item nasional'); it.style.borderLeftColor = '#dc2626';
+      const kiri = buat('div'); kiri.appendChild(buat('b', '', LIBUR_NASIONAL[kalPilih] + ' ')); kiri.appendChild(buat('span', 'cap', 'Libur nasional'));
+      it.appendChild(kiri); kotak.appendChild(it);
+    }
+    if (!hari.length && !LIBUR_NASIONAL[kalPilih]) kotak.appendChild(buat('div', 'empty-hint', 'Tidak ada catatan pada tanggal ini.'));
+    hari.forEach(c => {
+      const it = buat('div', 'kal-item'); it.style.borderLeftColor = KAT_CATATAN[c.kat] || '#64748b';
+      const kiri = buat('div'); kiri.appendChild(buat('b', '', `${c.judul} `)); kiri.appendChild(buat('span', 'cap', c.kat));
+      if (c.ket) kiri.appendChild(buat('small', '', c.ket));
+      it.appendChild(kiri);
+      if (isAdmin()) { const e = buat('button', 'edit-btn', '✏️'); e.type = 'button'; e.setAttribute('aria-label', 'Ubah catatan'); e.onclick = () => bukaEditCatatan(c.id); it.appendChild(e); }
+      kotak.appendChild(it);
+    });
+    if (isAdmin()) { const tb = buat('button', 'edit-btn', '➕ Tambah catatan di tanggal ini'); tb.type = 'button'; tb.style.marginTop = '8px'; tb.onclick = () => bukaEditCatatan(null, kalPilih); kotak.appendChild(tb); }
+    const h = bacaHari(kalPilih), dn = buat('div', 'kal-dinas');
+    let adaDinas = false;
+    [['pagi', '🌅 Pagi'], ['siang', '☀️ Siang'], ['malam', '🌙 Malam']].forEach(([k, label]) => {
+      const l = [...(h[k] || [])].sort((x, y) => urutanDinas(x) - urutanDinas(y));
+      if (!l.length) return; adaDinas = true;
+      const b = buat('div'); b.appendChild(buat('b', '', label + ': ')); b.append(l.map(namaPetugas).join(', ')); dn.appendChild(b);
+    });
+    kotak.appendChild(buat('div', '', '')).style.height = '6px';
+    kotak.appendChild(buat('b', '', '👥 Yang berdinas'));
+    if (adaDinas) kotak.appendChild(dn); else kotak.appendChild(buat('div', 'empty-hint', 'Roster tanggal ini belum diisi.'));
+  } else {
+    det.appendChild(buat('div', 'kal-ringkas', '👆 Klik sebuah tanggal untuk melihat catatan dan petugas dinasnya.'));
   }
-  if (!hari.length && !LIBUR_NASIONAL[kalPilih]) kotak.appendChild(buat('div', 'empty-hint', 'Tidak ada catatan pada tanggal ini.'));
-  hari.forEach(c => {
-    const it = buat('div', 'kal-item'); it.style.borderLeftColor = KAT_CATATAN[c.kat] || '#64748b';
-    const kiri = buat('div'); kiri.appendChild(buat('b', '', `${c.judul} `)); kiri.appendChild(buat('span', 'cap', c.kat));
-    if (c.ket) kiri.appendChild(buat('small', '', c.ket));
-    it.appendChild(kiri);
-    if (isAdmin()) { const e = buat('button', 'edit-btn', '✏️'); e.type = 'button'; e.setAttribute('aria-label', 'Ubah catatan'); e.onclick = () => bukaEditCatatan(c.id); it.appendChild(e); }
-    kotak.appendChild(it);
+  // 4) daftar agenda bulan ini
+  const ag = document.getElementById('kalAgendaBulan'); ag.innerHTML = '';
+  const baris = [];
+  Object.keys(LIBUR_NASIONAL).filter(t => t.startsWith(kalBulan)).forEach(t => baris.push({ tgl: t, judul: LIBUR_NASIONAL[t], w: '#dc2626' }));
+  catBulan.forEach(c => baris.push({ tgl: c.tgl, judul: c.judul, w: KAT_CATATAN[c.kat] || '#64748b' }));
+  baris.sort((a, b) => a.tgl.localeCompare(b.tgl));
+  const box = buat('div', 'kal-box'); ag.appendChild(box);
+  box.appendChild(buat('h4', '', '🗓️ Agenda ' + NAMA_BULAN[+kalBulan.slice(5) - 1] + ' ' + kalBulan.slice(0, 4)));
+  if (!baris.length) box.appendChild(buat('div', 'empty-hint', 'Belum ada agenda bulan ini.'));
+  const dft = buat('div', 'kal-ag-daftar'); box.appendChild(dft);
+  baris.forEach(r => {
+    const b = buat('button', 'kal-ag-baris' + (r.tgl === kalPilih ? ' pilih' : '')); b.type = 'button';
+    const i = buat('i'); i.style.background = r.w; b.appendChild(i);
+    b.appendChild(buat('span', 'tg', new Date(r.tgl + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric' })));
+    b.appendChild(buat('span', '', r.judul));
+    b.onclick = () => { kalPilih = r.tgl; renderKalender(); };
+    dft.appendChild(b);
   });
-  if (isAdmin()) { const tb = buat('button', 'edit-btn', '➕ Tambah catatan di tanggal ini'); tb.type = 'button'; tb.style.marginTop = '8px'; tb.onclick = () => bukaEditCatatan(null, kalPilih); kotak.appendChild(tb); }
 }
 // agenda hari ini dan besok, tampil di bagian atas beranda
 function renderAgenda() {
