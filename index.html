@@ -7,6 +7,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Dashboard Stasiun Ketapang</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2d2a70">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stasiun Ketapang">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="ikon-192.png">
 <script>
 (function () { try { var t = JSON.parse(localStorage.getItem('tampilan') || '{}'), h = document.documentElement;
   if (t.tema && t.tema !== 'ungu') h.setAttribute('data-tema', t.tema);
@@ -530,7 +538,22 @@ body.anggota .logo-kotak.kosong { display: none; }
 #rosterModal .hapus-baris { border: none; border-radius: 6px; padding: 6px 9px; font-size: 11px; font-weight: 600; cursor: pointer; background: #fee2e2; color: #991b1b; }
 #rosterPratinjau .status-note { line-height: 1.5; }
 #cariKontak, #formKontak input { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-family: inherit; margin-bottom: 6px; }
-#kartuNataru[hidden] { display: none; }
+#kartuNataru[hidden], #kartuCuaca[hidden], #btnPasang[hidden] { display: none; }
+.cu-waspada { border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 700; margin-bottom: 10px; line-height: 1.45; }
+.cu-waspada.kuning { background: #fef3c7; color: #92400e; } .cu-waspada.merah { background: #fee2e2; color: #b91c1c; }
+.cu-utama { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.cu-ikon { font-size: 54px; line-height: 1; }
+.cu-suhu { font-size: 38px; font-weight: 800; line-height: 1; color: var(--p1); }
+.cu-ket { font-size: 13px; color: #475569; margin-top: 3px; }
+.cu-chip { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.cu-chip span { background: #f1f5f9; border-radius: 999px; padding: 5px 11px; font-size: 12.5px; color: #334155; }
+.cu-chip span.hijau { background: #dcfce7; color: #166534; } .cu-chip span.kuning { background: #fef3c7; color: #92400e; } .cu-chip span.merah { background: #fee2e2; color: #b91c1c; }
+.cu-jam { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
+.cu-jam div { flex: none; width: 62px; text-align: center; background: #f8fafc; border-radius: 12px; padding: 8px 4px; font-size: 12px; }
+.cu-jam b { display: block; font-size: 14px; } .cu-jam i { display: block; font-style: normal; font-size: 22px; margin: 2px 0; } .cu-jam small { color: #2563eb; font-weight: 700; }
+.cu-hari { display: grid; grid-template-columns: 70px 1fr auto auto; gap: 8px; align-items: center; font-size: 13px; padding: 6px 0; border-top: 1px solid #f1f5f9; }
+.cu-hari i { font-style: normal; font-size: 18px; margin-right: 6px; } .cu-hari small { color: #2563eb; font-weight: 700; }
+.cu-kaki { font-size: 11px; color: #64748b; margin-top: 8px; line-height: 1.5; } .cu-kaki a { color: var(--p1); font-weight: 700; }
 .nt-sub { font-size: 12px; color: #64748b; margin: 2px 0 10px; }
 .nt-tab { display: inline-flex; background: #f1f5f9; border-radius: 999px; padding: 3px; margin-bottom: 10px; }
 .nt-tab button { border: 0; background: transparent; padding: 6px 16px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; color: #475569; cursor: pointer; }
@@ -688,6 +711,7 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
     <button data-page="dinamis" onclick="switchPage('dinamis')">➕ Dinamis</button>
     <button data-page="sekitar" onclick="switchPage('sekitar')">📍 Sekitar Stasiun</button>
     <button type="button" onclick="bukaKontak()">📞 Nomor Penting</button>
+    <button type="button" id="btnPasang" onclick="pasangAplikasi()" hidden>📲 Pasang di HP</button>
   </div>
 </nav>
 
@@ -719,6 +743,11 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
     <div class="empty-hint" id="jadwalKosong">Jadwal belum diisi.</div>
     <div class="empty-hint" id="jadwalInfo"></div>
     <div id="jadwalNonaktif"></div>
+  </div>
+
+  <div class="beranda-card" id="kartuCuaca" hidden>
+    <h2><span>🌤️ Cuaca Ketapang</span><span><button type="button" class="btn-ukuran" id="btnCuacaMuat" onclick="muatCuaca(true)" title="Muat ulang">🔄</button> <button type="button" class="btn-ukuran" id="btnCuacaUkuran" onclick="ubahUkuranCuaca()"></button></span></h2>
+    <div id="cuacaIsi"></div>
   </div>
 
   <div class="beranda-card" id="kartuNataru" hidden>
@@ -1075,6 +1104,12 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
   </div>
 </div>
 
+<div class="modal-backdrop" id="pasangModal">
+  <div class="modal">
+    <div class="modal-header"><h3>📲 Pasang di layar HP / komputer</h3><button class="close" onclick="tutupPasang()">✕</button></div>
+    <div style="padding:16px 20px;font-size:13.5px;line-height:1.6;color:#334155;" id="pasangIsi"></div>
+  </div>
+</div>
 <div class="modal-backdrop" id="nataruModal">
   <div class="modal">
     <div class="modal-header"><h3>📈 Perbarui Program &amp; Realisasi (KTG)</h3><button class="close" onclick="tutupNataru()">✕</button></div>
@@ -1362,7 +1397,7 @@ function renderBeranda() {
   bg.style.backgroundImage = BERANDA.hero.gambar ? `url("${BERANDA.hero.gambar}")` : '';
   aturLatar(bg, BERANDA.hero);
 
-  renderInfo(); renderLogo(); renderDinas(); renderJadwal(); renderJalur(); renderKalender(); renderInventaris(); renderNataru();
+  renderInfo(); renderLogo(); renderDinas(); renderJadwal(); renderJalur(); renderKalender(); renderInventaris(); renderNataru(); renderCuaca();
 
 
   const grid = document.getElementById('aksesGrid');
@@ -4232,7 +4267,7 @@ try { if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEvent
 
 // ---------- MODE TV ----------
 let tvAktif = false, tvSlide = 0, tvPutar = null, tvDetik = null, tvTombol = null;
-const TV_SEMUA = { dinas: '🟢 Sedang Dinas (petugas sekarang dan berikutnya)', ka: '🚆 Keberangkatan KA berikutnya', agenda: '📅 Agenda dan libur nasional berikutnya', kalender: '🗓️ Kalender bulan ini', dokumen: '⚠️ Peringatan dokumen (smartcard dan kecakapan)', inventaris: '📦 Inventaris dan masa berlaku', nataru: '📈 Program dan realisasi volume penumpang (KTG)' };
+const TV_SEMUA = { dinas: '🟢 Sedang Dinas (petugas sekarang dan berikutnya)', ka: '🚆 Keberangkatan KA berikutnya', agenda: '📅 Agenda dan libur nasional berikutnya', kalender: '🗓️ Kalender bulan ini', dokumen: '⚠️ Peringatan dokumen (smartcard dan kecakapan)', inventaris: '📦 Inventaris dan masa berlaku', nataru: '📈 Program dan realisasi volume penumpang (KTG)', cuaca: '🌤️ Cuaca dan gelombang' };
 const TV_BAWAAN = { kartu: ['dinas', 'ka', 'agenda'], detik: 15, info: true };
 const bacaPilihanTV = () => { try { const t = JSON.parse(localStorage.getItem('tv_pilihan') || 'null'); if (t && Array.isArray(t.kartu)) return { ...TV_BAWAAN, ...t }; } catch (e) {} return { ...TV_BAWAAN }; };
 function gambarPilihanTV() {
@@ -4356,6 +4391,19 @@ function gambarTV(ulang) {
       const m = t(r, 'div'); t(m, 'b', '', b.nama); t(m, 'small', '', [b.kat, b.lokasi].filter(Boolean).join(' · '));
       const w2 = t(r, 'div', 'st', teksSisa(b.sisa)); w2.style.color = w; t(r, 'div', 'jam', tampilTanggal(b.berlaku)).style.fontSize = 'clamp(14px,2vw,30px)';
     });
+  } else if (tanda === 'cuaca') {
+    const o = olahCuaca();
+    t(isi, 'div', 'tv-judul', '🌤️ CUACA KETAPANG');
+    if (!o) t(isi, 'div', 'tv-agenda', 'Data cuaca belum tersedia.');
+    else {
+      const gr = t(isi, 'div', 'tv-angka'); gr.style.marginTop = '1.2vh';
+      const kotak = (nilai, ket, w) => { const e = t(gr, 'div'); const b = t(e, 'b', '', nilai); if (w) b.style.color = w; t(e, 'span', '', ket); };
+      kotak(kodeCuaca(o.c.weather_code)[0] + ' ' + Math.round(o.c.temperature_2m) + '°C', kodeCuaca(o.c.weather_code)[1]);
+      kotak(Math.round(o.c.wind_speed_10m) + ' km/jam', 'angin (hembus ' + Math.round(o.c.wind_gusts_10m) + ')');
+      if (o.tinggi) kotak(o.gel.toFixed(1) + ' m', 'gelombang Selat Bali · ' + o.tinggi[0], { hijau: '#22c55e', kuning: '#eab308', merah: '#ef4444' }[o.tinggi[1]]);
+      o.waspada.forEach(([w, tx]) => { const r = t(isi, 'div', 'tv-ka'); r.style.borderLeftColor = w === 'merah' ? '#ef4444' : '#eab308'; t(r, 'div', '', tx).style.fontSize = 'clamp(16px,2.4vw,34px)'; });
+      o.jam.slice(0, 4).forEach(x => { const r = t(isi, 'div', 'tv-ka'); t(r, 'div', 'jam', x.jam); const m = t(r, 'div'); t(m, 'b', '', kodeCuaca(x.kode)[0] + ' ' + kodeCuaca(x.kode)[1] + ' ' + Math.round(x.suhu) + '°'); t(r, 'div', 'st', '💧' + (x.hujan ?? 0) + '%'); });
+    }
   } else if (tanda === 'nataru') {
     const d = BERANDA.nataru;
     t(isi, 'div', 'tv-judul', '📈 ' + (d ? d.judul.toUpperCase() : 'PROGRAM DAN REALISASI') + ' · KTG');
@@ -4399,6 +4447,108 @@ function gambarTV(ulang) {
   const info = tvInfoTampil ? daftarInfo().map(i => i.teks).join('     •     ') : '', box = document.getElementById('tvInfo');
   if (ulang || box.dataset.teks !== info) { box.dataset.teks = info; box.innerHTML = ''; if (info) { const sp = document.createElement('span'); sp.textContent = 'INFO: ' + info; box.appendChild(sp); } }
 }
+
+// ============================================================
+// CUACA KETAPANG (prakiraan model Open-Meteo + gelombang Selat Bali)
+// ============================================================
+const CUACA_LOK = { lat: -8.1411, lon: 114.3972, laut: [-8.16, 114.43] };
+let cuacaData = null, cuacaGalat = '', cuacaMuat = false, cuacaRingkas = false;
+try { cuacaRingkas = localStorage.getItem('cuaca_ringkas') === '1'; } catch (e) {}
+function ubahUkuranCuaca() { cuacaRingkas = !cuacaRingkas; try { localStorage.setItem('cuaca_ringkas', cuacaRingkas ? '1' : '0'); } catch (e) {} renderCuaca(); }
+function kodeCuaca(k) {
+  if (k === 0) return ['☀️', 'Cerah']; if (k === 1) return ['🌤️', 'Cerah berawan']; if (k === 2) return ['⛅', 'Berawan sebagian']; if (k === 3) return ['☁️', 'Berawan'];
+  if (k === 45 || k === 48) return ['🌫️', 'Berkabut']; if (k >= 51 && k <= 57) return ['🌦️', 'Gerimis'];
+  if (k === 61 || k === 80) return ['🌦️', 'Hujan ringan']; if (k === 63 || k === 81) return ['🌧️', 'Hujan sedang']; if (k === 65 || k === 82) return ['🌧️', 'Hujan lebat'];
+  if (k === 66 || k === 67) return ['🌧️', 'Hujan']; if (k >= 95) return ['⛈️', 'Badai petir']; return ['🌡️', 'Cuaca'];
+}
+const tinggiGelombang = h => h === null || h === undefined ? null : h >= 4 ? ['Sangat tinggi', 'merah'] : h >= 2.5 ? ['Tinggi', 'merah'] : h >= 1.25 ? ['Sedang', 'kuning'] : ['Rendah', 'hijau'];
+async function ambilJSON(url, ms) {
+  const k = new AbortController(), t = setTimeout(() => k.abort(), ms || 10000);
+  try { const r = await fetch(url, { signal: k.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); }
+}
+async function muatCuaca(paksa) {
+  if (cuacaMuat) return;
+  try { const c = JSON.parse(localStorage.getItem('cuaca_cache') || 'null'); if (c && !cuacaData) { cuacaData = c; renderCuaca(); } if (!paksa && c && Date.now() - c.t < 25 * 60 * 1000) return; } catch (e) {}
+  cuacaMuat = true; cuacaGalat = ''; renderCuaca();
+  const prak = `https://api.open-meteo.com/v1/forecast?latitude=${CUACA_LOK.lat}&longitude=${CUACA_LOK.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m&hourly=temperature_2m,precipitation_probability,weather_code,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FJakarta&forecast_days=3&wind_speed_unit=kmh`;
+  const laut = `https://marine-api.open-meteo.com/v1/marine?latitude=${CUACA_LOK.laut[0]}&longitude=${CUACA_LOK.laut[1]}&current=wave_height&hourly=wave_height&timezone=Asia%2FJakarta&forecast_days=2`;
+  const [a, b] = await Promise.allSettled([ambilJSON(prak), ambilJSON(laut)]);
+  if (a.status === 'fulfilled' && a.value && a.value.current) {
+    cuacaData = { t: Date.now(), prak: a.value, laut: b.status === 'fulfilled' ? b.value : null };
+    try { localStorage.setItem('cuaca_cache', JSON.stringify(cuacaData)); } catch (e) {}
+  } else cuacaGalat = 'Cuaca belum bisa dimuat. Periksa koneksi internet.';
+  cuacaMuat = false; renderCuaca();
+}
+// ringkasan yang dipakai kartu dan Mode TV
+function olahCuaca() {
+  if (!cuacaData || !cuacaData.prak || !cuacaData.prak.current) return null;
+  const p = cuacaData.prak, c = p.current, h = p.hourly, now = (c.time || '').slice(0, 13) + ':00';
+  let i0 = h.time.findIndex(t => t >= now); if (i0 < 0) i0 = 0;
+  const jam = []; for (let i = i0; i < Math.min(h.time.length, i0 + 16); i += 2) jam.push({ jam: h.time[i].slice(11, 16), kode: h.weather_code[i], suhu: h.temperature_2m[i], hujan: h.precipitation_probability[i] });
+  const depan = []; for (let i = i0; i < Math.min(h.time.length, i0 + 12); i++) depan.push(i);
+  const gel = cuacaData.laut && cuacaData.laut.current ? cuacaData.laut.current.wave_height : null;
+  let gelMaks = gel; if (cuacaData.laut && cuacaData.laut.hourly) { const lh = cuacaData.laut.hourly, j0 = Math.max(0, lh.time.findIndex(t => t >= now)); const v = lh.wave_height.slice(j0, j0 + 12).filter(x => x !== null); if (v.length) gelMaks = Math.max(gel || 0, ...v); }
+  const waspada = [];
+  if (depan.some(i => [95, 96, 99].includes(h.weather_code[i]))) waspada.push(['merah', '⛈️ Potensi badai petir dalam 12 jam ke depan']);
+  else if (depan.some(i => [65, 82].includes(h.weather_code[i]))) waspada.push(['kuning', '🌧️ Potensi hujan lebat dalam 12 jam ke depan']);
+  const hembus = Math.max(c.wind_gusts_10m || 0, ...depan.map(i => h.wind_gusts_10m[i] || 0));
+  if (hembus >= 45) waspada.push([hembus >= 60 ? 'merah' : 'kuning', `💨 Hembusan angin hingga ${Math.round(hembus)} km/jam`]);
+  if (gelMaks !== null && gelMaks >= 2.5) waspada.push(['merah', `🌊 Gelombang Selat Bali hingga ${gelMaks.toFixed(1)} m (tinggi)`]);
+  else if (gelMaks !== null && gelMaks >= 1.25) waspada.push(['kuning', `🌊 Gelombang Selat Bali hingga ${gelMaks.toFixed(1)} m (sedang)`]);
+  const hari = p.daily.time.map((t, i) => ({ tgl: t, kode: p.daily.weather_code[i], maks: p.daily.temperature_2m_max[i], min: p.daily.temperature_2m_min[i], hujan: p.daily.precipitation_probability_max[i] }));
+  return { c, jam, hari, gel, gelMaks, waspada, tinggi: tinggiGelombang(gel), t: cacheWaktu() };
+}
+const cacheWaktu = () => cuacaData && cuacaData.t ? new Date(cuacaData.t).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' }).replace('.', ':') : '';
+function renderCuaca() {
+  const kartu = document.getElementById('kartuCuaca'); if (!kartu) return;
+  const isi = document.getElementById('cuacaIsi'), o = olahCuaca();
+  kartu.hidden = !o && !cuacaMuat && !cuacaGalat;
+  document.getElementById('btnCuacaUkuran').textContent = cuacaRingkas ? '🔼 Maximize' : '🔽 Minimize';
+  document.getElementById('btnCuacaMuat').disabled = cuacaMuat;
+  isi.hidden = cuacaRingkas; if (cuacaRingkas) return;
+  isi.innerHTML = '';
+  if (!o) { isi.appendChild(buat('div', 'empty-hint', cuacaMuat ? 'Memuat cuaca…' : cuacaGalat)); return; }
+  if (cuacaGalat) isi.appendChild(buat('div', 'cu-waspada kuning', cuacaGalat + ' Menampilkan data terakhir (' + o.t + ').'));
+  o.waspada.forEach(([w, t]) => isi.appendChild(buat('div', 'cu-waspada ' + w, t)));
+  const [ik, ket] = kodeCuaca(o.c.weather_code), u = buat('div', 'cu-utama');
+  u.appendChild(buat('div', 'cu-ikon', ik));
+  const tx = buat('div'); tx.appendChild(buat('div', 'cu-suhu', Math.round(o.c.temperature_2m) + '°C')); tx.appendChild(buat('div', 'cu-ket', ket + ' · terasa ' + Math.round(o.c.apparent_temperature) + '°C')); u.appendChild(tx); isi.appendChild(u);
+  const ch = buat('div', 'cu-chip');
+  ch.appendChild(buat('span', '', '💨 Angin ' + Math.round(o.c.wind_speed_10m) + ' km/jam (hembus ' + Math.round(o.c.wind_gusts_10m) + ')'));
+  ch.appendChild(buat('span', '', '💧 Lembap ' + Math.round(o.c.relative_humidity_2m) + '%'));
+  if (o.tinggi) ch.appendChild(buat('span', o.tinggi[1], '🌊 Gelombang Selat Bali ' + o.gel.toFixed(1) + ' m · ' + o.tinggi[0]));
+  isi.appendChild(ch);
+  const jm = buat('div', 'cu-jam');
+  o.jam.forEach(x => { const d = buat('div'); d.appendChild(buat('b', '', x.jam)); d.appendChild(buat('i', '', kodeCuaca(x.kode)[0])); d.appendChild(buat('b', '', Math.round(x.suhu) + '°')); d.appendChild(buat('small', '', '💧' + (x.hujan ?? 0) + '%')); jm.appendChild(d); });
+  isi.appendChild(jm);
+  const nama = ['Hari ini', 'Besok', 'Lusa'];
+  o.hari.forEach((x, i) => { const r = buat('div', 'cu-hari'); r.appendChild(buat('b', '', nama[i] || tglPendek(x.tgl))); const m = buat('span'); m.appendChild(buat('i', '', kodeCuaca(x.kode)[0])); m.append(kodeCuaca(x.kode)[1]); r.appendChild(m); r.appendChild(buat('span', '', Math.round(x.min) + '° – ' + Math.round(x.maks) + '°')); r.appendChild(buat('small', '', '💧' + (x.hujan ?? 0) + '%')); isi.appendChild(r); });
+  const k = buat('div', 'cu-kaki'); k.append('Perkiraan model cuaca (bukan prakiraan resmi), diperbarui ' + o.t + ' WIB. Data: Open-Meteo.com. Untuk keputusan operasional, rujuk BMKG: ');
+  [['Prakiraan', 'https://cuaca.bmkg.go.id/'], ['Maritim', 'https://www.bmkg.go.id/data/maritim']].forEach(([t, u2], i) => { if (i) k.append(' · '); const a = buat('a', '', t); a.href = u2; a.target = '_blank'; a.rel = 'noopener'; k.appendChild(a); });
+  isi.appendChild(k);
+}
+setTimeout(() => muatCuaca(), 1200); setInterval(() => muatCuaca(), 30 * 60 * 1000);
+
+// ============================================================
+// PASANG SEBAGAI APLIKASI (PWA)
+// ============================================================
+let promptPasang = null;
+const sudahTerpasang = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+function tombolPasang() { const b = document.getElementById('btnPasang'); if (b) b.hidden = sudahTerpasang(); }
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptPasang = e; tombolPasang(); });
+window.addEventListener('appinstalled', () => { promptPasang = null; tombolPasang(); toast('✅ Aplikasi terpasang'); });
+function tutupPasang() { document.getElementById('pasangModal').classList.remove('active'); }
+function pasangAplikasi() {
+  if (promptPasang) { const p = promptPasang; promptPasang = null; p.prompt(); p.userChoice.finally(tombolPasang); return; }
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent), andro = /Android/i.test(navigator.userAgent), el = document.getElementById('pasangIsi');
+  const langkah = ios ? ['Buka alamat dashboard ini di <b>Safari</b> (bukan Chrome).', 'Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).', 'Pilih <b>Tambah ke Layar Utama</b>, lalu ketuk <b>Tambah</b>.']
+    : andro ? ['Buka dashboard ini di <b>Chrome</b>.', 'Ketuk menu <b>⋮</b> di pojok kanan atas.', 'Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.']
+    : ['Gunakan <b>Chrome</b> atau <b>Edge</b>.', 'Klik ikon <b>pasang</b> (layar dengan panah) di ujung kanan kolom alamat, atau menu <b>⋮</b> → <b>Instal</b>.', 'Aplikasi akan terbuka di jendela sendiri dan ikonnya muncul di komputer.'];
+  el.innerHTML = '<p>Setelah dipasang, ikon <b>Stasiun Ketapang</b> muncul di layar utama dan dashboard terbuka seperti aplikasi, tanpa mengetik alamat.</p><ol style="margin:10px 0 0 20px;">' + langkah.map(x => '<li>' + x + '</li>').join('') + '</ol>';
+  document.getElementById('pasangModal').classList.add('active');
+}
+tombolPasang();
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
 // ============================================================
 // PROGRAM & REALISASI VOLUME PENUMPANG (khusus stasiun KTG)
@@ -5585,6 +5735,7 @@ document.getElementById('deleteModal').addEventListener('click', e => { if (e.ta
 document.getElementById('linkModal').addEventListener('click', e => { if (e.target.id === 'linkModal') closeLinkModal(); });
 document.getElementById('daftarModal').addEventListener('click', e => { if (e.target.id === 'daftarModal') tutupDaftar(); });
 document.getElementById('nataruManualModal').addEventListener('click', e => { if (e.target.id === 'nataruManualModal') tutupManualNataru(); });
+document.getElementById('pasangModal').addEventListener('click', e => { if (e.target.id === 'pasangModal') tutupPasang(); });
 document.getElementById('nataruModal').addEventListener('click', e => { if (e.target.id === 'nataruModal') tutupNataru(); });
 document.getElementById('kontakModal').addEventListener('click', e => { if (e.target.id === 'kontakModal') tutupKontak(); });
 document.addEventListener('click', e => { if (!e.target.closest('#mainNav')) bukaMenu(false); });
