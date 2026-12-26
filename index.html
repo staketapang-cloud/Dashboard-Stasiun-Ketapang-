@@ -591,11 +591,6 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
   <div class="kpi-grid" id="kpiBeranda"></div>
 
   <div class="beranda-card">
-    <h2><span>📝 <span id="sambutanJudul">Sambutan</span></span><button class="edit-btn" onclick="openBerandaEditor('sambutan')">✏️ Edit</button></h2>
-    <p id="sambutanIsi"></p>
-  </div>
-
-  <div class="beranda-card">
     <h2><span>🔗 Akses Cepat</span><button class="edit-btn" onclick="openBerandaEditor('aksesCepat')">✏️ Kelola</button></h2>
     <div class="akses-grid" id="aksesGrid"></div>
   </div>
@@ -1083,8 +1078,6 @@ function renderBeranda() {
 
   renderInfo(); renderLogo(); renderDinas(); renderJadwal(); renderJalur(); renderKalender();
 
-  document.getElementById('sambutanJudul').textContent = BERANDA.sambutan.judul;
-  document.getElementById('sambutanIsi').textContent = BERANDA.sambutan.isi;
 
   const grid = document.getElementById('aksesGrid');
   grid.innerHTML = BERANDA.aksesCepat.map(ac => `
@@ -2916,6 +2909,9 @@ function daftarInfo() {
 }
 function renderInfo() {
   const el = document.getElementById('runningText');
+  const ada = daftarInfo().length;
+  // tanpa info, baris INFO disembunyikan dari petugas; admin tetap melihatnya karena dari situ info ditambah
+  document.getElementById('runningBox').style.display = (ada || isAdmin()) ? '' : 'none';
   const teks = daftarInfo().map(i => i.teks).join('     •     ') || 'Belum ada info.';
   if (el.textContent !== teks) {
     el.textContent = teks;
