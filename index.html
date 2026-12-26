@@ -530,6 +530,35 @@ body.anggota .logo-kotak.kosong { display: none; }
 #rosterModal .hapus-baris { border: none; border-radius: 6px; padding: 6px 9px; font-size: 11px; font-weight: 600; cursor: pointer; background: #fee2e2; color: #991b1b; }
 #rosterPratinjau .status-note { line-height: 1.5; }
 #cariKontak, #formKontak input { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-family: inherit; margin-bottom: 6px; }
+#kartuNataru[hidden] { display: none; }
+.nt-sub { font-size: 12px; color: #64748b; margin: 2px 0 10px; }
+.nt-tab { display: inline-flex; background: #f1f5f9; border-radius: 999px; padding: 3px; margin-bottom: 10px; }
+.nt-tab button { border: 0; background: transparent; padding: 6px 16px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; color: #475569; cursor: pointer; }
+.nt-tab button.aktif { background: var(--p1); color: #fff; }
+.nt-angka { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.nt-angka div { background: #f8fafc; border-radius: 12px; padding: 10px 12px; border-left: 4px solid var(--w, #94a3b8); }
+.nt-angka b { display: block; font-size: 22px; line-height: 1.1; color: var(--w, #1e293b); font-variant-numeric: tabular-nums; }
+.nt-angka span { font-size: 11.5px; color: #64748b; }
+.nt-legenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: #475569; margin: 4px 0; }
+.nt-legenda i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.nt-grafik svg { width: 100%; height: auto; display: block; }
+.nt-grafik text { font-size: 10.5px; fill: #64748b; font-family: inherit; }
+.nt-rinci summary { cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--p1); margin: 8px 0; }
+.nt-tabel { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.nt-tabel th { text-align: right; color: #64748b; font-weight: 700; padding: 5px 6px; border-bottom: 2px solid #e2e8f0; }
+.nt-tabel td { text-align: right; padding: 5px 6px; border-bottom: 1px solid #f1f5f9; }
+.nt-tabel th:first-child, .nt-tabel td:first-child { text-align: left; }
+.nt-tabel tr.ini td { background: #eef2ff; font-weight: 700; }
+.nt-tabel .hijau { color: #15803d; font-weight: 700; } .nt-tabel .kuning { color: #b45309; font-weight: 700; } .nt-tabel .merah { color: #dc2626; font-weight: 700; }
+#nataruModal textarea { width: 100%; min-height: 110px; font-size: 12px; font-family: ui-monospace, monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 10px; }
+#nataruModal input[type=text] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; }
+#nataruModal label.nt-l { display: block; font-size: 12px; font-weight: 700; color: #334155; margin: 10px 0 4px; }
+#nataruPratinjau { font-size: 12.5px; margin-top: 8px; line-height: 1.5; }
+#nataruPratinjau.salah { color: #b91c1c; } #nataruPratinjau.benar { color: #166534; }
+.wa-stasiun { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #ecfdf5; border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.wa-stasiun:empty { display: none; }
+.wa-stasiun-tombol { background: #16a34a; color: #fff; font-weight: 800; border-radius: 10px; padding: 9px 14px; text-decoration: none; font-size: 13px; }
+.wa-stasiun small { color: #166534; font-size: 12px; }
 .kontak { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #e2e8f0; }
 .kontak .huruf { width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--p1); color: white; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 .kontak .siapa { flex: 1; min-width: 0; font-size: 12.5px; overflow-wrap: anywhere; }
@@ -690,6 +719,11 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
     <div class="empty-hint" id="jadwalKosong">Jadwal belum diisi.</div>
     <div class="empty-hint" id="jadwalInfo"></div>
     <div id="jadwalNonaktif"></div>
+  </div>
+
+  <div class="beranda-card" id="kartuNataru" hidden>
+    <h2><span id="nataruJudul">📈 Program &amp; Realisasi</span><span><button type="button" class="btn-ukuran" id="btnNataruUkuran" onclick="ubahUkuranNataru()"></button> <span class="hanya-admin"><button class="edit-btn" onclick="bukaManualNataru()" id="btnManualNataru">✏️ Isi manual</button> <button class="edit-btn" onclick="bukaNataru()">📥 Perbarui data</button></span></span></h2>
+    <div id="nataruIsi"></div>
   </div>
 
   <div class="beranda-card" id="kartuDinas">
@@ -1041,11 +1075,46 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
   </div>
 </div>
 
+<div class="modal-backdrop" id="nataruModal">
+  <div class="modal">
+    <div class="modal-header"><h3>📈 Perbarui Program &amp; Realisasi (KTG)</h3><button class="close" onclick="tutupNataru()">✕</button></div>
+    <div style="padding:16px 20px;">
+      <p style="font-size:12.5px;color:#475569;line-height:1.5;">Cara 1: buka lembar <b>KTG</b> di Excel, blok semua tabelnya (dari kata URAIAN sampai kolom Total), salin, lalu tempel di kotak di bawah.<br>Cara 2: pilih berkas Excel langsung. Judul otomatis diambil dari nama berkas, dan data dibaca dari lembar <b>KTG</b>.</p>
+      <label class="nt-l">Berkas Excel (opsional)</label>
+      <input type="file" id="nataruBerkas" accept=".xlsx,.xls" onchange="bacaBerkasNataru(this)">
+      <label class="nt-l">Atau tempel hasil salinan di sini</label>
+      <textarea id="nataruTempel" placeholder="Tempel tabel KTG dari Excel…" oninput="bacaTempelNataru()"></textarea>
+      <label class="nt-l">Judul kartu</label>
+      <input type="text" id="nataruJudulIsi" maxlength="90" placeholder="Contoh: Angkutan Nataru 2026 - 2027">
+      <div id="nataruPratinjau"></div>
+      <div class="input-baris" style="justify-content:flex-end;margin-top:12px;">
+        <button type="button" class="btn-cancel pil" id="nataruHapusData" onclick="hapusNataru()" style="margin-right:auto;">🗑 Hapus data</button>
+        <button type="button" class="btn-cancel pil" onclick="tutupNataru()">Batal</button>
+        <button type="button" class="btn-save pil" id="nataruSimpan" onclick="simpanNataru()" disabled>💾 Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="nataruManualModal">
+  <div class="modal">
+    <div class="modal-header"><h3>✏️ Isi / koreksi realisasi manual</h3><button class="close" onclick="tutupManualNataru()">✕</button></div>
+    <div style="padding:16px 20px;">
+      <p style="font-size:12.5px;color:#475569;line-height:1.5;">Isi angka realisasi untuk tanggal yang belum terisi, atau perbaiki angka yang salah. Kosongkan atau isi 0 untuk menganggap tanggal itu belum ada realisasi. Angka manual tidak akan terhapus oleh data Excel yang masih bernilai 0, tetapi akan diganti kalau Excel sudah berisi angka untuk tanggal itu.</p>
+      <label style="display:flex;gap:6px;align-items:center;font-size:12.5px;margin-top:8px;cursor:pointer;"><input type="checkbox" id="nataruManualLama" onchange="aturBarisManual()"> Tampilkan juga tanggal sebelum hari ini</label>
+      <div style="max-height:52vh;overflow:auto;margin-top:8px;"><table class="nt-tabel" id="nataruManualTabel"></table></div>
+      <div class="input-baris" style="justify-content:flex-end;margin-top:12px;">
+        <button type="button" class="btn-cancel pil" onclick="tutupManualNataru()">Batal</button>
+        <button type="button" class="btn-save pil" onclick="simpanManualNataru()">💾 Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="modal-backdrop" id="kontakModal">
   <div class="modal">
     <div class="modal-header"><h3>📞 Nomor Penting</h3><button class="close" onclick="tutupKontak()">✕</button></div>
     <div style="padding:16px 20px;">
       <input type="search" id="cariKontak" placeholder="🔍 Cari nama atau nomor…" oninput="gambarKontak()">
+      <div id="waStasiun" class="wa-stasiun"></div>
       <div id="kontakIsi"></div>
       <form id="formKontak" onsubmit="simpanKontak(event)">
         <h4 class="judul-kecil">Tambah / ubah nomor (admin)</h4>
@@ -1293,7 +1362,7 @@ function renderBeranda() {
   bg.style.backgroundImage = BERANDA.hero.gambar ? `url("${BERANDA.hero.gambar}")` : '';
   aturLatar(bg, BERANDA.hero);
 
-  renderInfo(); renderLogo(); renderDinas(); renderJadwal(); renderJalur(); renderKalender(); renderInventaris();
+  renderInfo(); renderLogo(); renderDinas(); renderJadwal(); renderJalur(); renderKalender(); renderInventaris(); renderNataru();
 
 
   const grid = document.getElementById('aksesGrid');
@@ -3104,7 +3173,7 @@ function detak() {
   document.getElementById('jamTanggal').textContent = kini.toLocaleDateString('id-ID', { ...z, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   if (tanggalTampil && (tanggalTampil !== hariDinas() || sifTampil !== sifSekarang())) renderDinas();
   if (tanggalTampil) renderSedang();
-  if (tanggalTampil && tandaAgenda !== hariWIB()) { tandaAgenda = hariWIB(); renderKalender(); renderInventaris(); renderPeringatan(); }
+  if (tanggalTampil && tandaAgenda !== hariWIB()) { tandaAgenda = hariWIB(); renderKalender(); renderInventaris(); renderPeringatan(); renderNataru(); }
   if (tandaJadwal && tandaJadwal !== jamWIB()) renderJadwal();
 }
 const tautanSah = u => /^https?:\/\//i.test(String(u || '').trim());
@@ -3639,12 +3708,39 @@ const nomorSah = n => /^\+?[\d\s\-().]{3,20}$/.test(n) && n.replace(/\D/g, '').l
 const nomorPolos = n => String(n).replace(/[^\d+]/g, '');
 // tautan WhatsApp hanya untuk nomor ponsel
 const nomorWA = n => { const a = nomorPolos(n).replace(/^\+/, '').replace(/^0/, '62'); return /^628\d{7,12}$/.test(a) ? a : ''; };
+// Tautan WhatsApp: di komputer langsung ke WhatsApp Web, di HP ke aplikasi WhatsApp
+const sedangDiHP = () => /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
+function linkWA(nomorDigit, teks) {
+  const t = teks ? (sedangDiHP() ? '?text=' : '&text=') + encodeURIComponent(teks) : '';
+  return sedangDiHP() ? 'https://wa.me/' + nomorDigit + t : 'https://web.whatsapp.com/send?phone=' + nomorDigit + t;
+}
+const pengaturanWA = () => Object.assign({ nomor: '', pesan: '' }, BERANDA.wa || {});
+function gambarWAStasiun() {
+  const el = document.getElementById('waStasiun'); if (!el) return;
+  const w = pengaturanWA(), digit = nomorWA(w.nomor); el.innerHTML = '';
+  if (digit) {
+    const a = buat('a', 'wa-stasiun-tombol', '💬 Chat WhatsApp Stasiun'); a.href = linkWA(digit, w.pesan); a.target = '_blank'; a.rel = 'noopener';
+    const k = buat('small', '', w.nomor); el.append(a, k);
+  } else if (isAdmin()) el.appendChild(buat('small', '', 'Nomor WhatsApp stasiun belum diatur.'));
+  if (isAdmin()) { const b = buat('button', 'edit-btn', '⚙️ Atur nomor WhatsApp'); b.type = 'button'; b.onclick = bukaAturWA; el.appendChild(b); }
+}
+function bukaAturWA() {
+  if (!isAdmin()) return;
+  const w = pengaturanWA();
+  bukaUbah('Atur WhatsApp stasiun', [
+    { id: 'nomor', label: 'Nomor WhatsApp stasiun (contoh: 0812-3456-7890). Kosongkan untuk menonaktifkan.', nilai: w.nomor },
+    { id: 'pesan', label: 'Pesan pembuka untuk tombol WhatsApp Stasiun (boleh kosong)', jenis: 'area', nilai: w.pesan }
+  ], v => {
+    if (v.nomor && !nomorWA(v.nomor)) { alert('Nomor WhatsApp tidak benar. Gunakan nomor ponsel, misalnya 0812-3456-7890.'); return false; }
+    BERANDA.wa = { nomor: v.nomor, pesan: v.pesan }; gambarWAStasiun();
+  });
+}
 function bukaKontak() {
   bukaMenu(false);
   resetKontak();
   document.getElementById('cariKontak').value = '';
   document.getElementById('formKontak').style.display = isAdmin() ? '' : 'none';
-  gambarKontak();
+  gambarKontak(); gambarWAStasiun();
   document.getElementById('kontakModal').classList.add('active');
 }
 function tutupKontak() { document.getElementById('kontakModal').classList.remove('active'); editKontakId = null; }
@@ -3674,7 +3770,7 @@ function gambarKontak() {
       baris.appendChild(t);
     };
     tombol('📞', 'Telepon', 'tel:' + nomorPolos(x.nomor));
-    if (nomorWA(x.nomor)) tombol('💬', 'WhatsApp', 'https://wa.me/' + nomorWA(x.nomor));
+    if (nomorWA(x.nomor)) tombol('💬', 'WhatsApp', linkWA(nomorWA(x.nomor)));
     if (isAdmin()) {
       tombol('✏️', 'Ubah', () => ubahKontak(x.id), 'ubah');
       tombol('🗑', 'Hapus', () => hapusKontak(x.id), 'hapus');
@@ -4136,7 +4232,7 @@ try { if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEvent
 
 // ---------- MODE TV ----------
 let tvAktif = false, tvSlide = 0, tvPutar = null, tvDetik = null, tvTombol = null;
-const TV_SEMUA = { dinas: '🟢 Sedang Dinas (petugas sekarang dan berikutnya)', ka: '🚆 Keberangkatan KA berikutnya', agenda: '📅 Agenda dan libur nasional berikutnya', kalender: '🗓️ Kalender bulan ini', dokumen: '⚠️ Peringatan dokumen (smartcard dan kecakapan)', inventaris: '📦 Inventaris dan masa berlaku' };
+const TV_SEMUA = { dinas: '🟢 Sedang Dinas (petugas sekarang dan berikutnya)', ka: '🚆 Keberangkatan KA berikutnya', agenda: '📅 Agenda dan libur nasional berikutnya', kalender: '🗓️ Kalender bulan ini', dokumen: '⚠️ Peringatan dokumen (smartcard dan kecakapan)', inventaris: '📦 Inventaris dan masa berlaku', nataru: '📈 Program dan realisasi volume penumpang (KTG)' };
 const TV_BAWAAN = { kartu: ['dinas', 'ka', 'agenda'], detik: 15, info: true };
 const bacaPilihanTV = () => { try { const t = JSON.parse(localStorage.getItem('tv_pilihan') || 'null'); if (t && Array.isArray(t.kartu)) return { ...TV_BAWAAN, ...t }; } catch (e) {} return { ...TV_BAWAAN }; };
 function gambarPilihanTV() {
@@ -4260,6 +4356,28 @@ function gambarTV(ulang) {
       const m = t(r, 'div'); t(m, 'b', '', b.nama); t(m, 'small', '', [b.kat, b.lokasi].filter(Boolean).join(' · '));
       const w2 = t(r, 'div', 'st', teksSisa(b.sisa)); w2.style.color = w; t(r, 'div', 'jam', tampilTanggal(b.berlaku)).style.fontSize = 'clamp(14px,2vw,30px)';
     });
+  } else if (tanda === 'nataru') {
+    const d = BERANDA.nataru;
+    t(isi, 'div', 'tv-judul', '📈 ' + (d ? d.judul.toUpperCase() : 'PROGRAM DAN REALISASI') + ' · KTG');
+    if (!d) t(isi, 'div', 'tv-agenda', 'Data program dan realisasi belum diisi.');
+    else {
+      [['naik', '⬆️ NAIK'], ['turun', '⬇️ TURUN']].forEach(([k, nm]) => {
+        const r = ringkasNataru(d, k); if (!r || !r.hari) return;
+        const gr = t(isi, 'div', 'tv-angka'); gr.style.marginTop = '1.2vh';
+        const kotak = (nilai, ket, w) => { const e = t(gr, 'div'); const b = t(e, 'b', '', nilai); if (w) b.style.color = w; t(e, 'span', '', ket); };
+        kotak(angkaID(r.real), nm + ' · realisasi s.d. ' + tglPendek(d.tgl[r.akhir]));
+        if (r.prog !== null) kotak(r.pctProg.toFixed(1) + '%', 'dari program (' + angkaID(r.prog) + ')', { hijau: '#22c55e', kuning: '#eab308', merah: '#ef4444' }[kelasPct(r.pctProg)]);
+        else if (r.lalu !== null) kotak((r.pctLalu - 100 >= 0 ? '+' : '') + (r.pctLalu - 100).toFixed(1) + '%', 'dibanding tahun lalu');
+        if (r.prog !== null && r.lalu !== null) kotak((r.pctLalu - 100 >= 0 ? '+' : '') + (r.pctLalu - 100).toFixed(1) + '%', 'dibanding tahun lalu', r.pctLalu >= 100 ? '#22c55e' : '#ef4444');
+      });
+      const r = ringkasNataru(d, 'naik');
+      if (r) r.idx.slice(-4).reverse().forEach(i => {
+        const w = r.b.program && r.b.program[i] ? { hijau: '#22c55e', kuning: '#eab308', merah: '#ef4444' }[kelasPct(r.b.real[i] / r.b.program[i] * 100)] : '#94a3b8', row = t(isi, 'div', 'tv-ka'); row.style.borderLeftColor = w;
+        t(row, 'div', 'jam', tglPendek(d.tgl[i])).style.fontSize = 'clamp(16px,2.4vw,36px)';
+        const m = t(row, 'div'); t(m, 'b', '', 'Naik ' + angkaID(r.b.real[i])); t(m, 'small', '', r.b.program && r.b.program[i] ? 'Program ' + angkaID(r.b.program[i]) : '');
+        if (r.b.program && r.b.program[i]) { const pc = t(row, 'div', 'st', Math.round(r.b.real[i] / r.b.program[i] * 100) + '%'); pc.style.color = w; }
+      });
+    }
   } else {
     sinkronLibur();
     const hariIni = hariWIB(), besok = geserTgl(hariIni, 1);
@@ -4280,6 +4398,285 @@ function gambarTV(ulang) {
   TV_SLIDE.forEach((_, i) => { const e = document.createElement('i'); if (i === tvSlide) e.className = 'aktif'; titik.appendChild(e); });
   const info = tvInfoTampil ? daftarInfo().map(i => i.teks).join('     •     ') : '', box = document.getElementById('tvInfo');
   if (ulang || box.dataset.teks !== info) { box.dataset.teks = info; box.innerHTML = ''; if (info) { const sp = document.createElement('span'); sp.textContent = 'INFO: ' + info; box.appendChild(sp); } }
+}
+
+// ============================================================
+// PROGRAM & REALISASI VOLUME PENUMPANG (khusus stasiun KTG)
+// ============================================================
+let natArah = 'naik', natRingkas = false, natSementara = null;
+try { natRingkas = localStorage.getItem('nataru_ringkas') === '1'; } catch (e) {}
+function ubahUkuranNataru() { natRingkas = !natRingkas; try { localStorage.setItem('nataru_ringkas', natRingkas ? '1' : '0'); } catch (e) {} renderNataru(); }
+const BLN_SINGKAT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const tglPendek = iso => { const [, m, d] = iso.split('-').map(Number); return d + ' ' + BLN_SINGKAT[m - 1]; };
+const angkaID = n => Math.round(n).toLocaleString('id-ID');
+// membaca teks tempelan Excel (tab, boleh ada tanda kutip dan baris di dalam sel)
+function uraiTSV(teks) {
+  const baris = []; let sel = '', b = [], kutip = false;
+  for (let i = 0; i < teks.length; i++) {
+    const c = teks[i];
+    if (kutip) { if (c === '"') { if (teks[i + 1] === '"') { sel += '"'; i++; } else kutip = false; } else sel += c; }
+    else if (c === '"' && sel === '') kutip = true;
+    else if (c === '\t') { b.push(sel); sel = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && teks[i + 1] === '\n') i++; b.push(sel); sel = ''; baris.push(b); b = []; }
+    else sel += c;
+  }
+  if (sel !== '' || b.length) { b.push(sel); baris.push(b); }
+  return baris;
+}
+function angkaSel(v) {
+  if (typeof v === 'number') return v;
+  let t = String(v == null ? '' : v).trim().replace(/\s/g, '');
+  if (!t || t === '-') return 0;
+  if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  else if (/^\d{1,3}(,\d{3})+$/.test(t)) t = t.replace(/,/g, '');
+  else t = t.replace(',', '.');
+  const n = parseFloat(t); return isFinite(n) ? n : 0;
+}
+function uraiNataru(baris) {
+  const rows = baris.map(r => r.map(c => (typeof c === 'number' ? c : String(c == null ? '' : c).trim())));
+  const iso = (d, m, y) => `${y < 100 ? 2000 + y : y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  let tgl = null;
+  for (const r of rows) {
+    const x = r.map(c => { const m = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(String(c)); if (m) return iso(+m[1], +m[2], +m[3]); if (typeof c === 'number' && c > 40000 && c < 60000) return new Date(Math.round((c - 25569) * 86400000)).toISOString().slice(0, 10); return null; }).filter(Boolean);
+    if (x.length >= 5) { tgl = x; break; }
+  }
+  if (!tgl) { // cadangan: baris nomor hari + judul bulan
+    let bln = null, thn = null;
+    for (const r of rows) for (const c of r) { const m = /^(JANUARI|FEBRUARI|MARET|APRIL|MEI|JUNI|JULI|AGUSTUS|SEPTEMBER|OKTOBER|NOVEMBER|DESEMBER)\s+(\d{4})$/i.exec(String(c)); if (m && bln === null) { bln = ['JANUARI', 'FEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI', 'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DESEMBER'].indexOf(m[1].toUpperCase()) + 1; thn = +m[2]; } }
+    for (const r of rows) {
+      const n = r.map(c => (/^\d{1,2}$/.test(String(c)) ? +c : null));
+      const lurus = n.filter(v => v !== null && v >= 1 && v <= 31);
+      if (bln && lurus.length >= 5 && lurus.length === n.filter(v => v !== null).length) {
+        tgl = []; let b = bln, t = thn, prev = 0;
+        lurus.forEach(d => { if (d < prev) { b++; if (b > 12) { b = 1; t++; } } prev = d; tgl.push(iso(d, b, t)); }); break;
+      }
+    }
+  }
+  if (!tgl) return { err: 'Baris tanggal tidak ditemukan. Pastikan baris tanggal (contoh 17/12/26) atau judul bulan ikut tersalin.' };
+  const n = tgl.length, naikTurun = { naik: { prog: null, real: [] }, turun: { prog: null, real: [] } };
+  let bagian = null;
+  for (const r of rows) {
+    const li = r.slice(0, 3).findIndex(c => /^(REALISASI|PROGRAM|TARGET|RENCANA)\b/i.test(String(c)));
+    const kepala = r.slice(0, li < 0 ? 3 : li).join(' ');
+    if (/NAIK/i.test(kepala)) bagian = 'naik'; else if (/TURUN/i.test(kepala)) bagian = 'turun';
+    if (li < 0 || !bagian) continue;
+    const label = String(r[li]); if (label.includes('%')) continue;
+    const nilai = r.slice(li + 1, li + 1 + n).map(angkaSel); while (nilai.length < n) nilai.push(0);
+    const th = /(\d{4})\s*[-–]\s*(\d{4})/.exec(label) || /(\d{4})/.exec(label), tahun = th ? +th[1] : 0, nmTahun = th ? (th[2] ? th[1] + ' - ' + th[2] : th[1]) : '';
+    if (/^(PROGRAM|TARGET|RENCANA)/i.test(label)) naikTurun[bagian].prog = { tahun, label: nmTahun, nilai };
+    else naikTurun[bagian].real.push({ tahun, label: nmTahun, nilai });
+  }
+  // kalau tahun tidak tertulis di judul baris, urutan baris dipakai: realisasi paling bawah = tahun berjalan
+  for (const k of ['naik', 'turun']) { const b = naikTurun[k]; if (b.real.length >= 2 && new Set(b.real.map(x => x.tahun)).size < b.real.length) { b.real.forEach((x, i) => { x.tahun = 1000 + i; }); if (b.prog) b.prog.tahun = 1000 + b.real.length - 1; } }
+  const sekarang = Math.max(0, ...['naik', 'turun'].flatMap(k => [naikTurun[k].prog, ...naikTurun[k].real]).filter(Boolean).map(x => x.tahun));
+  const hasil = { tgl, tahun: '', tahunLalu: '' }, peringatan = [];
+  for (const k of ['naik', 'turun']) {
+    const b = naikTurun[k]; if (!b.real.length && !b.prog) continue;
+    const real = b.real.filter(x => x.tahun === sekarang)[0];
+    const lalu = b.real.filter(x => x.tahun < sekarang).sort((a, c) => c.tahun - a.tahun)[0];
+    if (!real) { if (k === 'naik') return { err: 'Baris "REALISASI TH. ' + (sekarang || '…') + '" untuk volume naik tidak ditemukan.' }; continue; }
+    hasil[k] = { real: real.nilai, lalu: lalu ? lalu.nilai : [], program: b.prog ? b.prog.nilai : [] };
+    if (real.label) hasil.tahun = real.label; if (lalu && lalu.label) hasil.tahunLalu = lalu.label;
+  }
+  if (!hasil.naik) return { err: 'Bagian VOLUME PENUMPANG NAIK tidak ditemukan. Salin tabel mulai dari kata URAIAN.' };
+  if (!hasil.naik.program.length) peringatan.push('Baris PROGRAM untuk volume naik tidak ditemukan, perbandingan dengan program tidak akan tampil.');
+  hasil.peringatan = peringatan; return { data: hasil };
+}
+function judulDariBerkas(nama) {
+  let t = String(nama || '').replace(/\.[a-z0-9]+$/i, '').replace(/_/g, ' ').replace(/^\s*\d+\s*[.\-)]*\s*/, '').replace(/\s+/g, ' ').trim();
+  if (/\d{4}\s*-\s*\d{4}\s+\d{1,2}$/.test(t)) t = t.replace(/\s+\d{1,2}$/, '');
+  return t;
+}
+function pratinjauNataru() {
+  const el = document.getElementById('nataruPratinjau'), simpan = document.getElementById('nataruSimpan');
+  if (!natSementara) { el.textContent = ''; el.className = ''; simpan.disabled = true; return; }
+  if (natSementara.err) { el.className = 'salah'; el.textContent = '❌ ' + natSementara.err; simpan.disabled = true; return; }
+  const d = natSementara.data, isi = a => (a || []).filter(v => v > 0).length;
+  el.className = 'benar';
+  el.textContent = `✔ Terbaca ${d.tgl.length} hari (${tglPendek(d.tgl[0])} – ${tglPendek(d.tgl[d.tgl.length - 1])}). Realisasi naik terisi ${isi(d.naik.real)} hari` + (d.turun ? `, turun terisi ${isi(d.turun.real)} hari.` : '.') + (d.peringatan.length ? ' ⚠️ ' + d.peringatan.join(' ') : '');
+  simpan.disabled = false;
+}
+function bukaNataru() {
+  if (!isAdmin()) return;
+  natSementara = null; document.getElementById('nataruBerkas').value = ''; document.getElementById('nataruTempel').value = '';
+  document.getElementById('nataruJudulIsi').value = (BERANDA.nataru && BERANDA.nataru.judul) || '';
+  document.getElementById('nataruHapusData').style.display = BERANDA.nataru ? '' : 'none';
+  pratinjauNataru(); document.getElementById('nataruModal').classList.add('active');
+}
+function tutupNataru() { document.getElementById('nataruModal').classList.remove('active'); natSementara = null; }
+function bacaTempelNataru() {
+  const t = document.getElementById('nataruTempel').value;
+  if (!t.trim()) { natSementara = null; pratinjauNataru(); return; }
+  natSementara = uraiNataru(uraiTSV(t)); natSementara.sumber = ''; pratinjauNataru();
+  const j = document.getElementById('nataruJudulIsi');
+  if (natSementara.data && !j.value.trim()) j.value = (natSementara.data.tahun ? 'Angkutan ' + natSementara.data.tahun : 'Program dan Realisasi');
+}
+let sheetJSDimuat = null;
+function muatSheetJS() {
+  if (window.XLSX) return Promise.resolve();
+  if (!sheetJSDimuat) sheetJSDimuat = new Promise((ok, gagal) => {
+    const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+    s.integrity = 'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw'; s.crossOrigin = 'anonymous';
+    s.onload = ok; s.onerror = () => { sheetJSDimuat = null; gagal(new Error('Pembaca Excel gagal dimuat. Periksa koneksi internet.')); }; document.head.appendChild(s);
+  });
+  return sheetJSDimuat;
+}
+async function bacaBerkasNataru(input) {
+  const f = input.files && input.files[0]; if (!f) return;
+  const el = document.getElementById('nataruPratinjau'); el.className = ''; el.textContent = 'Membaca berkas…';
+  try {
+    await muatSheetJS();
+    const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+    const nm = wb.SheetNames.find(x => x.trim().toUpperCase() === 'KTG') || wb.SheetNames.find(x => /KTG/i.test(x));
+    if (!nm) { natSementara = { err: 'Lembar bernama KTG tidak ditemukan di berkas ini. Lembar yang ada: ' + wb.SheetNames.slice(0, 6).join(', ') + '.' }; pratinjauNataru(); return; }
+    const baris = XLSX.utils.sheet_to_json(wb.Sheets[nm], { header: 1, raw: true, defval: '' });
+    natSementara = uraiNataru(baris); natSementara.sumber = f.name;
+    document.getElementById('nataruTempel').value = '';
+    if (natSementara.data) document.getElementById('nataruJudulIsi').value = judulDariBerkas(f.name);
+  } catch (e) { natSementara = { err: 'Berkas tidak bisa dibaca: ' + (e.message || e) }; }
+  pratinjauNataru();
+}
+function bukaManualNataru() {
+  const d = BERANDA.nataru; if (!isAdmin()) return;
+  if (!d) { alert('Belum ada data. Tempel atau unggah tabel dari Excel dulu lewat "Perbarui data".'); return; }
+  const tb = document.getElementById('nataruManualTabel'); tb.innerHTML = '';
+  const h = buat('tr'); ['Tanggal', 'Naik', 'Capaian', ...(d.turun ? ['Turun', 'vs lalu'] : [])].forEach(t => h.appendChild(buat('th', '', t))); tb.appendChild(h);
+  const hariIni = hariWIB(), man = d.manual || { naik: [], turun: [] };
+  d.tgl.forEach((tg, i) => {
+    const tr = buat('tr', tg === hariIni ? 'ini' : ''); tr.dataset.tgl = tg; tr.appendChild(buat('td', '', tglPendek(tg) + (tg === hariIni ? ' (hari ini)' : '')));
+    ['naik', 'turun'].forEach(k => {
+      if (!d[k]) return; const td = buat('td'), inp = buat('input'); inp.type = 'number'; inp.min = '0'; inp.inputMode = 'numeric'; inp.id = `nm-${k}-${i}`;
+      inp.value = d[k].real[i] > 0 ? d[k].real[i] : ''; inp.placeholder = (d[k].program && d[k].program[i]) ? 'prog ' + angkaID(d[k].program[i]) : '';
+      inp.style.cssText = 'width:100px;padding:5px 6px;border:1px solid #cbd5e1;border-radius:8px;text-align:right;font:inherit;' + ((man[k] || []).includes(tg) ? 'background:#fef9c3;' : '');
+      td.appendChild(inp); tr.appendChild(td);
+      // angka pembanding dihitung otomatis saat mengetik: capaian terhadap program (naik) atau selisih dari tahun lalu (turun)
+      const ket = buat('td'); ket.id = `nk-${k}-${i}`; tr.appendChild(ket);
+      const hitung = () => {
+        const v = parseFloat(inp.value) || 0, pembanding = k === 'naik' ? (d.naik.program || [])[i] : (d.turun.lalu || [])[i];
+        ket.className = ''; ket.textContent = '–'; if (!(v > 0) || !pembanding) return;
+        if (k === 'naik') { const pc = v / pembanding * 100; ket.textContent = pc.toFixed(0) + '%'; ket.className = kelasPct(pc); }
+        else { const sl = (v / pembanding - 1) * 100; ket.textContent = (sl >= 0 ? '+' : '') + sl.toFixed(0) + '%'; ket.className = sl >= 0 ? 'hijau' : 'merah'; }
+      };
+      inp.oninput = hitung; hitung();
+    });
+    tb.appendChild(tr);
+  });
+  document.getElementById('nataruManualLama').checked = false; aturBarisManual();
+  document.getElementById('nataruManualModal').classList.add('active');
+}
+// isian manual dimulai dari tanggal berjalan (hari ini); tanggal yang sudah lewat disembunyikan kecuali dipilih
+function aturBarisManual() {
+  const semua = document.getElementById('nataruManualLama').checked, hariIni = hariWIB(), baris = [...document.querySelectorAll('#nataruManualTabel tr[data-tgl]')];
+  const mulai = baris.some(r => r.dataset.tgl >= hariIni) ? hariIni : baris[0].dataset.tgl;
+  baris.forEach(r => { r.style.display = semua || r.dataset.tgl >= mulai ? '' : 'none'; });
+}
+function tutupManualNataru() { document.getElementById('nataruManualModal').classList.remove('active'); }
+function simpanManualNataru() {
+  const d = BERANDA.nataru; if (!isAdmin() || !d) return;
+  const man = { naik: [...((d.manual || {}).naik || [])], turun: [...((d.manual || {}).turun || [])] };
+  d.tgl.forEach((tg, i) => ['naik', 'turun'].forEach(k => {
+    if (!d[k]) return; const el = document.getElementById(`nm-${k}-${i}`); if (!el) return;
+    const baru = Math.max(0, Math.round(parseFloat(el.value) || 0)), lama = d[k].real[i] || 0;
+    if (baru === lama) return;
+    d[k].real[i] = baru; man[k] = man[k].filter(x => x !== tg); if (baru > 0) man[k].push(tg);
+  }));
+  d.manual = man; d.diperbarui = hariWIB() + ' ' + jamWIB();
+  saveBerandaData(); tutupManualNataru(); renderNataru(); toast('✅ Angka manual disimpan');
+}
+function simpanNataru() {
+  if (!isAdmin() || !natSementara || !natSementara.data) return;
+  const d = natSementara.data, judul = document.getElementById('nataruJudulIsi').value.trim() || (d.tahun ? 'Angkutan ' + d.tahun : 'Program dan Realisasi');
+  // angka manual dipertahankan selama Excel masih 0 untuk tanggal itu; kalau Excel sudah berisi, Excel yang dipakai
+  const lama = BERANDA.nataru, man = { naik: [], turun: [] };
+  if (lama && lama.manual) ['naik', 'turun'].forEach(k => (lama.manual[k] || []).forEach(tg => {
+    const i = d.tgl.indexOf(tg), j = lama.tgl.indexOf(tg), ok = lama[k] && d[k] && i >= 0 && j >= 0;
+    if (ok && !(d[k].real[i] > 0) && lama[k].real[j] > 0) { d[k].real[i] = lama[k].real[j]; man[k].push(tg); }
+  }));
+  BERANDA.nataru = { judul, sumber: natSementara.sumber || '', diperbarui: hariWIB() + ' ' + jamWIB(), tgl: d.tgl, tahun: d.tahun, tahunLalu: d.tahunLalu, naik: d.naik, turun: d.turun || null, manual: man };
+  saveBerandaData(); tutupNataru(); renderNataru(); toast('✅ Data program dan realisasi diperbarui');
+}
+function hapusNataru() {
+  if (!isAdmin() || !BERANDA.nataru || !confirm('Hapus data program dan realisasi dari dashboard?')) return;
+  delete BERANDA.nataru; saveBerandaData(); tutupNataru(); renderNataru();
+}
+// hitungan ringkas: hanya hari yang realisasinya sudah terisi
+function ringkasNataru(d, arah) {
+  const b = d[arah]; if (!b) return null;
+  const idx = b.real.map((v, i) => (v > 0 ? i : -1)).filter(i => i >= 0), jum = (a, ii) => (a && a.length ? ii.reduce((s, i) => s + (a[i] || 0), 0) : null);
+  const real = jum(b.real, idx), prog = jum(b.program, idx), lalu = jum(b.lalu, idx);
+  const hariIni = hariWIB(), akhir = idx.length ? idx[idx.length - 1] : -1;
+  return { b, idx, real, prog, lalu, hari: idx.length, akhir, pctProg: prog ? real / prog * 100 : null, pctLalu: lalu ? real / lalu * 100 : null, totalProg: b.program && b.program.length ? b.program.reduce((s, v) => s + v, 0) : null, hariIni };
+}
+const kelasPct = p => p === null ? '' : p >= 100 ? 'hijau' : p >= 80 ? 'kuning' : 'merah';
+function gambarGrafikNataru(wadah, d, r) {
+  const NS = 'http://www.w3.org/2000/svg', n = d.tgl.length, b = r.b;
+  const W = Math.max(320, Math.min(900, wadah.clientWidth || 640)), H = 230, kiri = 40, kanan = 8, atas = 12, bawah = 34;
+  const mk = (tag, atr, induk) => { const e = document.createElementNS(NS, tag); Object.entries(atr || {}).forEach(([k, v]) => e.setAttribute(k, v)); if (induk) induk.appendChild(e); return e; };
+  const nilai = [...b.real, ...(b.program || []), ...(b.lalu || [])], maks0 = Math.max(10, ...nilai), langkah = Math.pow(10, Math.floor(Math.log10(maks0))), maks = Math.ceil(maks0 / (langkah / 2)) * (langkah / 2);
+  const svg = mk('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Grafik harian program dan realisasi' });
+  const lebar = (W - kiri - kanan) / n, y = v => atas + (H - atas - bawah) * (1 - v / maks), x = i => kiri + lebar * (i + 0.5);
+  for (let g = 0; g <= 4; g++) { const v = maks * g / 4, yy = y(v); mk('line', { x1: kiri, x2: W - kanan, y1: yy, y2: yy, stroke: '#e2e8f0', 'stroke-width': 1 }, svg); const t = mk('text', { x: kiri - 5, y: yy + 3.5, 'text-anchor': 'end' }, svg); t.textContent = angkaID(v); }
+  const ini = d.tgl.indexOf(r.hariIni); if (ini >= 0) mk('rect', { x: kiri + lebar * ini, y: atas, width: lebar, height: H - atas - bawah, fill: '#6366f1', opacity: .09 }, svg);
+  const langkahLabel = lebar < 22 ? 2 : 1;
+  d.tgl.forEach((tg, i) => {
+    const [, m, dd] = tg.split('-').map(Number), kol = mk('g', {}, svg), isi = b.real[i];
+    const ket = `${tglPendek(tg)}: ` + [b.program && b.program.length ? 'Program ' + angkaID(b.program[i]) : '', isi > 0 ? 'Realisasi ' + angkaID(isi) + (b.program && b.program[i] ? ' (' + Math.round(isi / b.program[i] * 100) + '%)' : '') : 'Realisasi belum ada', b.lalu && b.lalu.length ? 'Tahun lalu ' + angkaID(b.lalu[i]) : ''].filter(Boolean).join(' · ');
+    mk('rect', { x: kiri + lebar * i, y: atas, width: lebar, height: H - atas - bawah, fill: 'transparent' }, kol).appendChild(Object.assign(document.createElementNS(NS, 'title'), { textContent: ket }));
+    if (isi > 0) mk('rect', { x: x(i) - lebar * 0.3, y: y(isi), width: lebar * 0.6, height: Math.max(1, y(0) - y(isi)), rx: 3, style: 'fill:var(--p2)' }, kol);
+    if (i % langkahLabel === 0) {
+      const t = mk('text', { x: x(i), y: H - bawah + 13, 'text-anchor': 'middle' }, svg); t.textContent = String(dd);
+      if (i === 0 || dd === 1) { const t2 = mk('text', { x: x(i), y: H - bawah + 25, 'text-anchor': 'middle', style: 'font-weight:700' }, svg); t2.textContent = BLN_SINGKAT[m - 1]; }
+    }
+  });
+  const garis = (a, warna, putus) => { if (!a || !a.length) return; const pts = a.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' '); mk('polyline', { points: pts, fill: 'none', stroke: warna, 'stroke-width': 2.2, 'stroke-linejoin': 'round', ...(putus ? { 'stroke-dasharray': '5 4' } : {}) }, svg); if (!putus) a.forEach((v, i) => mk('circle', { cx: x(i), cy: y(v), r: 2.6, fill: warna }, svg)); };
+  garis(b.lalu, '#94a3b8', true); garis(b.program, '#f59e0b', false);
+  wadah.innerHTML = ''; wadah.appendChild(svg);
+}
+function renderNataru() {
+  const kartu = document.getElementById('kartuNataru'); if (!kartu) return;
+  const d = BERANDA.nataru, admin = isAdmin(), isi = document.getElementById('nataruIsi');
+  kartu.hidden = !d && !admin;
+  document.getElementById('nataruJudul').textContent = d ? '📈 ' + d.judul : '📈 Program & Realisasi Volume Penumpang';
+  document.getElementById('btnNataruUkuran').textContent = natRingkas ? '🔼 Maximize' : '🔽 Minimize';
+  document.getElementById('btnNataruUkuran').style.display = d ? '' : 'none'; document.getElementById('btnManualNataru').style.display = d ? '' : 'none';
+  isi.hidden = !!d && natRingkas; if (d && natRingkas) return;
+  isi.innerHTML = '';
+  if (!d) { isi.appendChild(buat('div', 'empty-hint', 'Belum ada data. Klik "📥 Perbarui data", lalu tempel tabel dari lembar KTG di Excel.')); return; }
+  if (!d[natArah]) natArah = 'naik';
+  const r = ringkasNataru(d, natArah), sub = buat('div', 'nt-sub');
+  const wkt = (d.diperbarui || '').split(' ');
+  sub.textContent = 'Stasiun Ketapang (KTG) · Diperbarui ' + (wkt[0] ? tampilTanggal(wkt[0]) + (wkt[1] ? ' ' + wkt[1] + ' WIB' : '') : '-') + (d.sumber ? ' · Sumber: ' + d.sumber : '');
+  isi.appendChild(sub);
+  const tab = buat('div', 'nt-tab');
+  [['naik', '⬆️ Penumpang naik'], ['turun', '⬇️ Penumpang turun']].forEach(([k, t]) => { if (!d[k]) return; const b = buat('button', natArah === k ? 'aktif' : '', t); b.type = 'button'; b.onclick = () => { natArah = k; renderNataru(); }; tab.appendChild(b); });
+  isi.appendChild(tab);
+  if (!r.hari) { isi.appendChild(buat('div', 'empty-hint', 'Realisasi belum terisi.')); return; }
+  const angka = buat('div', 'nt-angka');
+  const tile = (nilai, ket, warna) => { const e = buat('div'); e.style.setProperty('--w', warna); e.appendChild(buat('b', '', nilai)); e.appendChild(buat('span', '', ket)); angka.appendChild(e); };
+  const warnaPct = { hijau: '#16a34a', kuning: '#d97706', merah: '#dc2626', '': '#64748b' };
+  tile(angkaID(r.real), `Realisasi (${r.hari} hari, s.d. ${tglPendek(d.tgl[r.akhir])})`, '#6366f1');
+  if (r.prog !== null) { tile(angkaID(r.prog), 'Program (hari yang sama)', '#f59e0b'); tile(r.pctProg.toFixed(1) + '%', 'Capaian terhadap program', warnaPct[kelasPct(r.pctProg)]); }
+  if (r.lalu !== null) tile((r.pctLalu >= 100 ? '+' : '') + (r.pctLalu - 100).toFixed(1) + '%', 'Dibanding tahun lalu (' + angkaID(r.lalu) + ')', r.pctLalu >= 100 ? '#16a34a' : '#dc2626');
+  if (r.totalProg) tile(angkaID(r.totalProg), 'Total program periode', '#94a3b8');
+  isi.appendChild(angka);
+  const lg = buat('div', 'nt-legenda');
+  [['var(--p2)', 'Realisasi ' + (d.tahun || '')], ['#f59e0b', 'Program ' + (d.tahun || '')], ['#94a3b8', 'Realisasi ' + (d.tahunLalu || 'tahun lalu')]].forEach(([w, t], i) => { if (i === 1 && !(r.b.program && r.b.program.length)) return; if (i === 2 && !(r.b.lalu && r.b.lalu.length)) return; const s = buat('span'); const ik = buat('i'); ik.style.background = w; s.append(ik, t); lg.appendChild(s); });
+  isi.appendChild(lg);
+  const graf = buat('div', 'nt-grafik'); isi.appendChild(graf); gambarGrafikNataru(graf, d, r);
+  const det = buat('details', 'nt-rinci'); det.appendChild(buat('summary', '', '📋 Rincian harian'));
+  const tb = buat('table', 'nt-tabel'), th = buat('tr');
+  ['Tanggal', ...(r.b.program && r.b.program.length ? ['Program'] : []), 'Realisasi', ...(r.b.program && r.b.program.length ? ['Capaian'] : []), ...(r.b.lalu && r.b.lalu.length ? ['Tahun lalu', '+/−'] : [])].forEach(h => th.appendChild(buat('th', '', h)));
+  tb.appendChild(th);
+  d.tgl.forEach((tg, i) => {
+    const tr = buat('tr', tg === r.hariIni ? 'ini' : ''), v = r.b.real[i], ada = v > 0;
+    tr.appendChild(buat('td', '', tglPendek(tg)));
+    if (r.b.program && r.b.program.length) tr.appendChild(buat('td', '', angkaID(r.b.program[i])));
+    tr.appendChild(buat('td', '', ada ? angkaID(v) + (((d.manual || {})[natArah] || []).includes(tg) ? ' ✎' : '') : '–'));
+    if (r.b.program && r.b.program.length) { const p = ada && r.b.program[i] ? v / r.b.program[i] * 100 : null; tr.appendChild(buat('td', kelasPct(p), p === null ? '–' : p.toFixed(0) + '%')); }
+    if (r.b.lalu && r.b.lalu.length) { tr.appendChild(buat('td', '', angkaID(r.b.lalu[i]))); const s = ada ? (v / r.b.lalu[i] - 1) * 100 : null; tr.appendChild(buat('td', s === null ? '' : s >= 0 ? 'hijau' : 'merah', s === null ? '–' : (s >= 0 ? '+' : '') + s.toFixed(0) + '%')); }
+    tb.appendChild(tr);
+  });
+  det.appendChild(tb); isi.appendChild(det);
 }
 // ============================================================
 // SEKITAR STASIUN: direktori fasilitas umum (bisa diedit admin kapan saja)
@@ -4771,7 +5168,7 @@ function renderSekitar() {
     const tb = buat('div', 'sk-tombol');
     nomorFasilitas(f.telp).slice(0, 2).forEach((n, i) => {
       const a = buat('a', 'tel', '📞 Telepon' + (i ? ' ' + (i + 1) : '')); a.href = 'tel:' + n.digit; tb.appendChild(a);
-      if (/^0?8\d{8,}/.test(n.digit.replace(/^\+?62/, '0'))) { const wa = buat('a', 'wa', '💬 WhatsApp'); wa.href = 'https://wa.me/' + n.digit.replace(/^\+/, '').replace(/^0/, '62'); wa.target = '_blank'; wa.rel = 'noopener'; tb.appendChild(wa); }
+      if (nomorWA(n.digit)) { const wa = buat('a', 'wa', '💬 WhatsApp'); wa.href = linkWA(nomorWA(n.digit)); wa.target = '_blank'; wa.rel = 'noopener'; tb.appendChild(wa); }
     });
     const pt = buat('a', 'peta', '🗺️ Peta'); pt.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(f.nama + ' ' + (f.alamat || '') + ' Banyuwangi'); pt.target = '_blank'; pt.rel = 'noopener'; tb.appendChild(pt);
     if (admin) { const e = buat('button', 'ubah', '✏️ Ubah'); e.type = 'button'; e.onclick = () => bukaEditFasilitas(f.id); tb.appendChild(e); }
@@ -5187,6 +5584,8 @@ document.getElementById('galeriModal').addEventListener('click', e => { if (e.ta
 document.getElementById('deleteModal').addEventListener('click', e => { if (e.target.id === 'deleteModal') closeDeleteModal(); });
 document.getElementById('linkModal').addEventListener('click', e => { if (e.target.id === 'linkModal') closeLinkModal(); });
 document.getElementById('daftarModal').addEventListener('click', e => { if (e.target.id === 'daftarModal') tutupDaftar(); });
+document.getElementById('nataruManualModal').addEventListener('click', e => { if (e.target.id === 'nataruManualModal') tutupManualNataru(); });
+document.getElementById('nataruModal').addEventListener('click', e => { if (e.target.id === 'nataruModal') tutupNataru(); });
 document.getElementById('kontakModal').addEventListener('click', e => { if (e.target.id === 'kontakModal') tutupKontak(); });
 document.addEventListener('click', e => { if (!e.target.closest('#mainNav')) bukaMenu(false); });
 document.addEventListener('keydown', e => {
