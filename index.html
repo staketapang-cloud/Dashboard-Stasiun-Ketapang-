@@ -344,18 +344,19 @@ body.anggota .logo-kotak.kosong { display: none; }
 .kal-wadah { max-width: 820px; margin: 0 auto; }
 .kal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-top: 10px; }
 .kal-hari { text-align: center; font-size: 11px; font-weight: 800; color: #fff; background: #2d2a70; border-radius: 6px; padding: 4px 0; letter-spacing: .4px; }
-.kal-hari.mg { background: #dc2626; }
 .kal-sel { min-height: 48px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 3px 4px; background: #fff; text-align: left; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; gap: 2px; min-width: 0; transition: border-color .15s, box-shadow .15s; }
 .kal-sel:hover { border-color: #4a3fa0; box-shadow: 0 2px 6px rgba(74,63,160,.18); }
 .kal-sel.kosong { background: transparent; border-color: transparent; cursor: default; box-shadow: none; }
 .kal-sel .no { font-size: 12.5px; font-weight: 800; color: #1e293b; line-height: 1.1; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
-.kal-sel.minggu .no, .kal-sel.libur .no { color: #dc2626; }
+.kal-sel.libur .no { color: #dc2626; }
 .kal-sel.libur { background: #fef2f2; }
 .kal-sel.hariini { border-color: #ea580c; }
 .kal-sel.hariini .no { background: #ea580c; color: #fff; }
 .kal-sel.pilih { outline: 2px solid #4a3fa0; outline-offset: -1px; background: #f5f3ff; }
 .kal-titik { display: flex; flex-wrap: wrap; gap: 3px; padding-left: 2px; }
 .kal-titik i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+.kal-chip.nasional { background: #dc2626 !important; color: #fff !important; border-left-color: #991b1b !important; }
+.kal-item.nasional { background: #fef2f2; }
 .kal-chip { display: none; font-size: 11.5px; font-weight: 700; line-height: 1.25; padding: 2px 5px; border-radius: 4px; border-left: 3px solid; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kal-lagi { display: none; font-size: 10.5px; font-weight: 700; color: #64748b; padding-left: 3px; }
 @media (min-width: 640px) {
@@ -3893,6 +3894,18 @@ function simpanImpor() {
 // ============================================================
 const KAT_CATATAN = { Penting: '#dc2626', Rapat: '#2563eb', Perawatan: '#d97706', Libur: '#16a34a' };
 const NAMA_BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+// hari libur nasional 2027 (tetap, tidak bisa diubah atau dihapus dari dashboard)
+const LIBUR_NASIONAL = {
+  '2027-01-01': 'Tahun Baru 2027 Masehi', '2027-01-05': 'Isra Mikraj Nabi Muhammad S.A.W. 1448 Hijriah',
+  '2027-02-06': 'Tahun Baru Imlek 2578 Kongzili', '2027-03-08': 'Hari Suci Nyepi (Tahun Baru Saka 1949)',
+  '2027-03-10': 'Idul Fitri 1448 Hijriah', '2027-03-11': 'Idul Fitri 1448 Hijriah',
+  '2027-03-26': 'Wafat Yesus Kristus', '2027-03-28': 'Kebangkitan Yesus Kristus (Paskah)',
+  '2027-05-01': 'Hari Buruh Internasional', '2027-05-06': 'Kenaikan Yesus Kristus',
+  '2027-05-17': 'Idul Adha 1448 Hijriah', '2027-05-20': 'Hari Raya Waisak 2571 BE',
+  '2027-06-01': 'Hari Lahir Pancasila', '2027-06-06': '1 Muharram Tahun Baru Islam 1449 Hijriah',
+  '2027-08-15': 'Maulid Nabi Muhammad S.A.W.', '2027-08-17': 'Proklamasi Kemerdekaan',
+  '2027-12-25': 'Kelahiran Yesus Kristus', '2027-12-26': 'Isra Mikraj Nabi Muhammad S.A.W. 1449 Hijriah'
+};
 const catatanAll = () => BERANDA.catatan || [];
 const urutCatatan = (a, b) => a.tgl.localeCompare(b.tgl) || a.judul.localeCompare(b.judul);
 let kalBulan = null, kalPilih = null, kalRingkas = false;
@@ -3920,38 +3933,48 @@ function renderKalender() {
   document.getElementById('kalJudul').textContent = NAMA_BULAN[b - 1] + ' ' + t;
   document.getElementById('btnKalHariIni').hidden = kalBulan === hariIni.slice(0, 7);
   const grid = document.getElementById('kalGrid'); grid.innerHTML = '';
-  ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].forEach(h => grid.appendChild(buat('div', 'kal-hari' + (h === 'Min' ? ' mg' : ''), h)));
+  ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].forEach(h => grid.appendChild(buat('div', 'kal-hari', h)));
   const awal = (new Date(Date.UTC(t, b - 1, 1)).getUTCDay() + 6) % 7, jml = new Date(Date.UTC(t, b, 0)).getUTCDate();
   const peta = new Map();
   catatanAll().forEach(c => { if (!peta.has(c.tgl)) peta.set(c.tgl, []); peta.get(c.tgl).push(c); });
   for (let i = 0; i < awal; i++) grid.appendChild(buat('div', 'kal-sel kosong'));
   for (let d = 1; d <= jml; d++) {
     const tgl = `${kalBulan}-${String(d).padStart(2, '0')}`, ada = peta.get(tgl) || [];
-    const sel = buat('button', 'kal-sel' + (ada.some(c => c.kat === 'Libur') ? ' libur' : '') + (tgl === hariIni ? ' hariini' : '') + ((awal + d - 1) % 7 === 6 ? ' minggu' : '') + (tgl === kalPilih ? ' pilih' : ''));
+    const sel = buat('button', 'kal-sel' + (LIBUR_NASIONAL[tgl] || ada.some(c => c.kat === 'Libur') ? ' libur' : '') + (tgl === hariIni ? ' hariini' : '') + (tgl === kalPilih ? ' pilih' : ''));
     sel.type = 'button'; sel.dataset.tgl = tgl;
     sel.appendChild(buat('span', 'no', String(d)));
-    if (ada.length) {
+    const lib = LIBUR_NASIONAL[tgl];
+    if (ada.length || lib) {
       const titik = buat('div', 'kal-titik');
+      if (lib) { const i = buat('i'); i.style.background = '#dc2626'; titik.appendChild(i); }
       ada.slice(0, 5).forEach(c => { const i = buat('i'); i.style.background = KAT_CATATAN[c.kat] || '#64748b'; titik.appendChild(i); });
       sel.appendChild(titik);
-      ada.slice(0, 2).forEach(c => {
+      if (lib) { const ch = buat('div', 'kal-chip nasional', lib); ch.title = lib; sel.appendChild(ch); }
+      const muat = lib ? 1 : 2;
+      ada.slice(0, muat).forEach(c => {
         const w = KAT_CATATAN[c.kat] || '#64748b', ch = buat('div', 'kal-chip', c.judul);
         ch.style.borderLeftColor = w; ch.style.background = w + '1f'; ch.style.color = w; ch.title = c.judul;
         sel.appendChild(ch);
       });
-      if (ada.length > 2) sel.appendChild(buat('div', 'kal-lagi', `+${ada.length - 2} lagi`));
+      if (ada.length > muat) sel.appendChild(buat('div', 'kal-lagi', `+${ada.length - muat} lagi`));
     }
     sel.onclick = () => { kalPilih = tgl; renderKalender(); };
     grid.appendChild(sel);
   }
   const leg = document.getElementById('kalLegenda'); leg.innerHTML = '';
   Object.entries(KAT_CATATAN).forEach(([n, w]) => { const e = buat('span'); const i = buat('i'); i.style.background = w; e.append(i, n); leg.appendChild(e); });
+  const eN = buat('span'); const iN = buat('i'); iN.style.background = '#dc2626'; eN.append(iN, 'Tanggal merah (libur nasional)'); leg.appendChild(eN);
   const det = document.getElementById('kalDetail'); det.innerHTML = '';
   if (!kalPilih) return;
   const kotak = buat('div', 'kal-detail'); det.appendChild(kotak);
   kotak.appendChild(buat('b', '', '📌 ' + new Date(kalPilih + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })));
   const hari = (peta.get(kalPilih) || []).sort(urutCatatan);
-  if (!hari.length) kotak.appendChild(buat('div', 'empty-hint', 'Tidak ada catatan pada tanggal ini.'));
+  if (LIBUR_NASIONAL[kalPilih]) {
+    const it = buat('div', 'kal-item nasional'); it.style.borderLeftColor = '#dc2626';
+    const kiri = buat('div'); kiri.appendChild(buat('b', '', LIBUR_NASIONAL[kalPilih] + ' ')); kiri.appendChild(buat('span', 'cap', 'Libur nasional'));
+    it.appendChild(kiri); kotak.appendChild(it);
+  }
+  if (!hari.length && !LIBUR_NASIONAL[kalPilih]) kotak.appendChild(buat('div', 'empty-hint', 'Tidak ada catatan pada tanggal ini.'));
   hari.forEach(c => {
     const it = buat('div', 'kal-item'); it.style.borderLeftColor = KAT_CATATAN[c.kat] || '#64748b';
     const kiri = buat('div'); kiri.appendChild(buat('b', '', `${c.judul} `)); kiri.appendChild(buat('span', 'cap', c.kat));
@@ -3967,6 +3990,8 @@ function renderAgenda() {
   const kotak = document.getElementById('agendaKartu'); if (!kotak) return;
   const hariIni = hariWIB(), besok = geserTgl(hariIni, 1);
   const ada = catatanAll().filter(c => c.tgl === hariIni || c.tgl === besok).sort(urutCatatan);
+  [hariIni, besok].forEach(t => { if (LIBUR_NASIONAL[t]) ada.unshift({ tgl: t, judul: LIBUR_NASIONAL[t], kat: 'Libur nasional', ket: '' }); });
+  ada.sort((a, b) => a.tgl.localeCompare(b.tgl));
   kotak.hidden = !ada.length; kotak.innerHTML = '';
   if (!ada.length) return;
   kotak.appendChild(buat('b', 'ag-judul', '📅 Agenda hari ini dan besok'));
