@@ -478,6 +478,30 @@ body.anggota .logo-kotak.kosong { display: none; }
 .inv-bar i { display: block; height: 100%; border-radius: 3px; }
 .f-chip { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-family: inherit; cursor: pointer; color: #475569; }
 .f-chip.aktif { background: var(--p1); color: #fff; border-color: var(--p1); }
+.sk-banner { background: linear-gradient(135deg, var(--p1), var(--p2)); color: #fff; border-radius: 14px; padding: 16px 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.sk-banner h2 { font-size: 18px; } .sk-banner p { font-size: 12px; opacity: .9; margin-top: 4px; }
+.sk-darurat { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.sk-darurat a { display: flex; align-items: center; gap: 10px; background: #fff; border-left: 5px solid #dc2626; border-radius: 12px; padding: 10px 12px; text-decoration: none; color: #1e293b; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+.sk-darurat a i { font-style: normal; font-size: 26px; } .sk-darurat a b { display: block; font-size: 20px; color: #dc2626; line-height: 1.1; } .sk-darurat a small { font-size: 11px; color: #475569; }
+.sk-alat input { width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 14px; font-family: inherit; background: #fff; }
+.sk-kategori { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+.sk-kategori button { display: flex; align-items: center; gap: 6px; border: 2px solid transparent; background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-family: inherit; cursor: pointer; color: #334155; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.sk-kategori button.aktif { color: #fff; font-weight: 800; }
+.sk-kategori button em { font-style: normal; font-size: 11px; opacity: .75; }
+.sk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.sk-kartu { background: #fff; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.07); overflow: hidden; display: flex; flex-direction: column; border-top: 5px solid var(--w, #64748b); position: relative; }
+.sk-kartu .isi { padding: 12px 14px; display: flex; gap: 12px; }
+.sk-ikon { width: 52px; height: 52px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 28px; background: color-mix(in srgb, var(--w, #64748b) 14%, #fff); }
+.sk-kartu h3 { font-size: 14.5px; line-height: 1.25; margin-bottom: 3px; color: #1e293b; }
+.sk-kartu .kat { padding-right: 62px; font-size: 10.5px; font-weight: 800; color: var(--w, #64748b); text-transform: uppercase; letter-spacing: .4px; }
+.sk-kartu .baris { font-size: 12px; color: #475569; margin-top: 4px; line-height: 1.4; }
+.sk-utama { position: absolute; top: 8px; right: 10px; background: #fef3c7; color: #92400e; font-size: 10px; font-weight: 800; border-radius: 999px; padding: 2px 8px; }
+.sk-lencana { display: inline-block; font-size: 10.5px; font-weight: 700; border-radius: 999px; padding: 2px 8px; margin: 4px 4px 0 0; background: #f1f5f9; color: #475569; }
+.sk-lencana.hijau { background: #dcfce7; color: #15803d; } .sk-lencana.abu { background: #f1f5f9; color: #64748b; }
+.sk-tombol { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 14px 12px; margin-top: auto; }
+.sk-tombol a, .sk-tombol button { font-size: 12px; font-weight: 700; border: 0; border-radius: 9px; padding: 7px 11px; text-decoration: none; cursor: pointer; font-family: inherit; }
+.sk-tombol .tel { background: #dcfce7; color: #166534; } .sk-tombol .wa { background: #d1fae5; color: #065f46; } .sk-tombol .peta { background: #dbeafe; color: #1e40af; } .sk-tombol .ubah { background: #f1f5f9; color: #475569; margin-left: auto; }
+.sk-catatan { font-size: 11.5px; color: #64748b; margin: 14px 2px; line-height: 1.5; }
 .akhir-ka { color: #c8500f; font-weight: 700; }
 .ka-off { margin-top: 10px; font-size: 12px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 8px 10px; }
 .ka-off summary { cursor: pointer; font-weight: 700; color: #475569; }
@@ -633,6 +657,7 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
     <button data-page="jalur" onclick="switchPage('jalur')">🛤️ Data Jalur</button>
     <button data-page="sop" onclick="switchPage('sop')">📋 SOP</button>
     <button data-page="dinamis" onclick="switchPage('dinamis')">➕ Dinamis</button>
+    <button data-page="sekitar" onclick="switchPage('sekitar')">📍 Sekitar Stasiun</button>
     <button type="button" onclick="bukaKontak()">📞 Nomor Penting</button>
   </div>
 </nav>
@@ -794,6 +819,19 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
     <button class="upload-btn" onclick="openLinkModal('sop')">➕ Tambah SOP/Instruksi</button>
     <div class="link-list" id="sopList"></div>
   </div>
+</div>
+
+<!-- ============ SEKITAR STASIUN ============ -->
+<div class="tab-page" id="page-sekitar">
+  <div class="sk-banner">
+    <div><h2>📍 Fasilitas di Sekitar Stasiun Ketapang</h2><p>Kesehatan, penginapan, ATM, keamanan, dan layanan umum terdekat. Ketuk nomor untuk menelepon.</p></div>
+    <div class="sk-aksi hanya-admin"><button type="button" class="edit-btn" onclick="bukaEditFasilitas()">➕ Tambah</button> <button type="button" class="edit-btn" onclick="kembalikanFasilitas()">↩️ Data awal</button></div>
+  </div>
+  <div class="sk-darurat" id="skDarurat"></div>
+  <div class="sk-alat"><input type="search" id="skCari" placeholder="🔎 Cari nama, alamat, atau layanan…" oninput="skCari = this.value; renderSekitar()"></div>
+  <div class="sk-kategori" id="skKategori"></div>
+  <div class="sk-grid" id="skDaftar"></div>
+  <p class="sk-catatan">ℹ️ Data awal berasal dari direktori publik dan belum seluruhnya diverifikasi. Nomor, jam buka, dan jarak sebaiknya dikonfirmasi sebelum dipakai. Tanda <b>✔ Dicek</b> muncul setelah admin menandai data sudah diperiksa.</p>
 </div>
 
 <!-- ============ DINAMIS ============ -->
@@ -1238,6 +1276,7 @@ function switchPage(page) {
   if (page === 'struktur') renderOrg();
   if (page === 'emplasemen') renderEmplasemen();
   if (page === 'sop') renderSOP();
+  if (page === 'sekitar') renderSekitar();
   if (page === 'dinamis') renderDinamis();
   window.scrollTo({top:0, behavior:'smooth'});
 }
@@ -3869,11 +3908,11 @@ function tutupUbah() { document.getElementById('ubahModal').classList.remove('ac
 function kirimUbah(event) {
   event.preventDefault();
   if (!isAdmin() || !simpanUbah || simpanUbah() === false) return;
-  tutupUbah(); saveBerandaData(); renderJadwal(); renderJalur(); renderKalender(); renderInventaris(); toast('✅ Tersimpan');
+  tutupUbah(); saveBerandaData(); renderJadwal(); renderJalur(); renderKalender(); renderInventaris(); renderSekitar(); toast('✅ Tersimpan');
 }
 function klikHapusUbah() {
   if (!isAdmin() || !hapusUbah || !confirm('Hapus data ini?')) return;
-  hapusUbah(); tutupUbah(); saveBerandaData(); renderJadwal(); renderJalur(); renderKalender(); renderInventaris();
+  hapusUbah(); tutupUbah(); saveBerandaData(); renderJadwal(); renderJalur(); renderKalender(); renderInventaris(); renderSekitar();
 }
 function bukaEditKA(id) {
   const lama = (BERANDA.jadwal || []).find(k => k.id === id);
@@ -4241,6 +4280,530 @@ function gambarTV(ulang) {
   TV_SLIDE.forEach((_, i) => { const e = document.createElement('i'); if (i === tvSlide) e.className = 'aktif'; titik.appendChild(e); });
   const info = tvInfoTampil ? daftarInfo().map(i => i.teks).join('     •     ') : '', box = document.getElementById('tvInfo');
   if (ulang || box.dataset.teks !== info) { box.dataset.teks = info; box.innerHTML = ''; if (info) { const sp = document.createElement('span'); sp.textContent = 'INFO: ' + info; box.appendChild(sp); } }
+}
+// ============================================================
+// SEKITAR STASIUN: direktori fasilitas umum (bisa diedit admin kapan saja)
+// ============================================================
+const FASILITAS_AWAL = [
+{
+"id": "fs1",
+"kat": "Darurat Nasional",
+"nama": "Polisi",
+"alamat": "Nomor darurat nasional",
+"jarak": "",
+"telp": "110",
+"jam": "24 jam",
+"ket": "Gangguan keamanan / kriminalitas",
+"utama": "Ya",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs2",
+"kat": "Darurat Nasional",
+"nama": "Pemadam Kebakaran",
+"alamat": "Nomor darurat nasional",
+"jarak": "",
+"telp": "113",
+"jam": "24 jam",
+"ket": "Kebakaran dan penyelamatan",
+"utama": "Ya",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs3",
+"kat": "Darurat Nasional",
+"nama": "Darurat Medis (PSC)",
+"alamat": "Nomor darurat nasional",
+"jarak": "",
+"telp": "119",
+"jam": "24 jam",
+"ket": "Kegawatdaruratan medis",
+"utama": "Ya",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs4",
+"kat": "Darurat Nasional",
+"nama": "ASDP (Call Center)",
+"alamat": "Informasi penyeberangan",
+"jarak": "",
+"telp": "021-191",
+"jam": "",
+"ket": "Informasi penyeberangan Ketapang–Gilimanuk",
+"utama": "Ya",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs5",
+"kat": "Transportasi",
+"nama": "Pelabuhan Penyeberangan Ketapang",
+"alamat": "Bulusan, Kalipuro, Banyuwangi",
+"jarak": "±0,3–0,7 km",
+"telp": "021-191",
+"jam": "Layanan penyeberangan",
+"ket": "Lintasan Ketapang–Gilimanuk. Nomor adalah call center ASDP.",
+"utama": "Ya",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs6",
+"kat": "Transportasi",
+"nama": "Kantor ASDP Ketapang",
+"alamat": "Jl. Gatot Subroto, Bulusan, Kalipuro",
+"jarak": "±0,5–1 km",
+"telp": "021-42882233",
+"jam": "",
+"ket": "Informasi operasional pelabuhan",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs7",
+"kat": "Transportasi",
+"nama": "Terminal Sritanjung",
+"alamat": "Bulusan, Kalipuro, Banyuwangi",
+"jarak": "±2–3 km",
+"telp": "",
+"jam": "",
+"ket": "Terminal bus / angkutan antarkota",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs8",
+"kat": "Kesehatan",
+"nama": "Klinik Mediska Ketapang",
+"alamat": "Jl. Dipo No. 28, Ketapang",
+"jarak": "±0,5–1 km",
+"telp": "0823-1385-9331",
+"jam": "Senin–Kamis 08.00–16.00; Jumat–Sabtu 08.00–15.00",
+"ket": "Pelayanan kesehatan tingkat pertama",
+"utama": "Ya",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs9",
+"kat": "Kesehatan",
+"nama": "Klinik Anugerah Banyuwangi",
+"alamat": "Jl. Lingkar, Bulusan, Kalipuro",
+"jarak": "±1–2 km",
+"telp": "0811-3624-888",
+"jam": "24 jam (konfirmasi dulu)",
+"ket": "Klinik / pemeriksaan kesehatan",
+"utama": "Ya",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs10",
+"kat": "Kesehatan",
+"nama": "Klinik TNI AL Banyuwangi",
+"alamat": "Jl. Raya Situbondo No. 54, Bulusan",
+"jarak": "±1–2 km",
+"telp": "0821-3401-7950",
+"jam": "24 jam (konfirmasi dulu)",
+"ket": "Penerimaan pasien umum perlu ditanyakan",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs11",
+"kat": "Kesehatan",
+"nama": "Puskesmas Klatak",
+"alamat": "Jl. Yos Sudarso No. 175, Klatak",
+"jarak": "±3–5 km",
+"telp": "0821-3910-1793",
+"jam": "Mengikuti jadwal puskesmas",
+"ket": "Pelayanan kesehatan dasar",
+"utama": "Ya",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs12",
+"kat": "Kesehatan",
+"nama": "RSUD Blambangan",
+"alamat": "Jl. Letkol Istiqlah No. 49, Banyuwangi",
+"jarak": "±9–11 km",
+"telp": "(0333) 421118; WA 0811-3535-858",
+"jam": "IGD 24 jam",
+"ket": "Rumah sakit umum / IGD, rujukan kota",
+"utama": "Ya",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs13",
+"kat": "Kesehatan",
+"nama": "RS Yasmin Banyuwangi",
+"alamat": "Jl. Letkol Istiqlah No. 80–84, Banyuwangi",
+"jarak": "±9–11 km",
+"telp": "0333-424671; 0852-5935-3001",
+"jam": "IGD 24 jam",
+"ket": "Rumah sakit / IGD. Pastikan nomor IGD yang aktif.",
+"utama": "Ya",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs14",
+"kat": "Hotel & Penginapan",
+"nama": "Ketapang Indah Hotel",
+"alamat": "Jl. Gatot Subroto No. 6, Klatak",
+"jarak": "Cek rute",
+"telp": "(0333) 422280",
+"jam": "",
+"ket": "Hotel / resort, restoran, kolam renang",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs15",
+"kat": "Hotel & Penginapan",
+"nama": "Hotel Manyar Resort Banyuwangi",
+"alamat": "Jl. Gatot Subroto No. 110, Bulusan",
+"jarak": "Cek rute",
+"telp": "0823-3885-2851",
+"jam": "Resepsionis 24 jam (konfirmasi)",
+"ket": "Hotel / resort, kolam renang",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs16",
+"kat": "Hotel & Penginapan",
+"nama": "Hotel Berlian Abadi",
+"alamat": "Jl. Yos Sudarso No. 165, Klatak",
+"jarak": "Cek rute",
+"telp": "0878-4031-1995",
+"jam": "",
+"ket": "Hotel transit",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs17",
+"kat": "Hotel & Penginapan",
+"nama": "Hotel Tanjung Wangi",
+"alamat": "Jl. Situbondo–Banyuwangi No. 64, Ketapang",
+"jarak": "Cek rute",
+"telp": "(0333) 511073",
+"jam": "",
+"ket": "Hotel transit",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs18",
+"kat": "Hotel & Penginapan",
+"nama": "Rengganis Homestay",
+"alamat": "Sekitar pintu keluar Stasiun Ketapang",
+"jarak": "Cek rute",
+"telp": "0813-3551-3504",
+"jam": "",
+"ket": "Homestay",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs19",
+"kat": "Hotel & Penginapan",
+"nama": "Ijen Transito Guesthouse",
+"alamat": "Jl. Situbondo–Banyuwangi No. 175, Bulusan",
+"jarak": "Cek rute",
+"telp": "0812-3234-848",
+"jam": "",
+"ket": "Guesthouse / penginapan transit",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs20",
+"kat": "Hotel & Penginapan",
+"nama": "Penginapan G'FAM Syariah",
+"alamat": "Dusun Krajan, Ketapang",
+"jarak": "Cek rute",
+"telp": "0895-3951-62148",
+"jam": "",
+"ket": "Penginapan harian",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs21",
+"kat": "Hotel & Penginapan",
+"nama": "Latansa Homestay",
+"alamat": "Jl. Situbondo, Kampung Baru, Bulusan",
+"jarak": "Cek rute",
+"telp": "0857-2561-9968",
+"jam": "",
+"ket": "Homestay",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs22",
+"kat": "Hotel & Penginapan",
+"nama": "Puri Amalia Guest House",
+"alamat": "Kampung Baru, Bulusan",
+"jarak": "Cek rute",
+"telp": "0822-4503-7649",
+"jam": "",
+"ket": "Guest house",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs23",
+"kat": "Hotel & Penginapan",
+"nama": "Ayudia Homestay",
+"alamat": "Jl. Stasiun II, Kampung Baru, Bulusan",
+"jarak": "Cek rute",
+"telp": "0821-1115-1063",
+"jam": "",
+"ket": "Homestay",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs24",
+"kat": "Perbankan / ATM",
+"nama": "ATM BCA Alfamart Gatsu",
+"alamat": "Jl. Gatot Subroto No. 120",
+"jarak": "Cek rute",
+"telp": "1500888",
+"jam": "Mesin 24 jam (cek ketersediaan)",
+"ket": "Tarik tunai. Nomor adalah Halo BCA, bukan nomor mesin.",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs25",
+"kat": "Perbankan / ATM",
+"nama": "ATM BCA SPBU Ketapang",
+"alamat": "Area SPBU Ketapang",
+"jarak": "Cek rute",
+"telp": "1500888",
+"jam": "Cek ketersediaan mesin",
+"ket": "Tarik tunai. Nomor adalah Halo BCA.",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs26",
+"kat": "Perbankan / ATM",
+"nama": "ATM BNI Ketapang",
+"alamat": "Jl. Gatot Subroto No. 169",
+"jarak": "Cek rute",
+"telp": "1500046",
+"jam": "Cek ketersediaan mesin",
+"ket": "Tarik tunai. Nomor adalah call center BNI.",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs27",
+"kat": "Perbankan / ATM",
+"nama": "BRI Unit Ketapang (kantor, ATM/CRM)",
+"alamat": "Jl. Gatot Subroto No. 119",
+"jarak": "Cek rute",
+"telp": "(0333) 411492; 1500017",
+"jam": "Kantor jam kerja; ATM/CRM cek ketersediaan",
+"ket": "Tarik/setor tunai sesuai mesin",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs28",
+"kat": "Keamanan",
+"nama": "Polsek KP3 Tanjung Wangi",
+"alamat": "Kawasan Bulusan / Ketapang",
+"jarak": "Kawasan pelabuhan",
+"telp": "(0333) 510306",
+"jam": "",
+"ket": "Keamanan kawasan pelabuhan",
+"utama": "Ya",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs29",
+"kat": "Keamanan",
+"nama": "Polsek Kalipuro",
+"alamat": "Jl. Situbondo–Banyuwangi, Klatak",
+"jarak": "Cek rute",
+"telp": "0333 417780",
+"jam": "",
+"ket": "Kepolisian sektor",
+"utama": "Ya",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs30",
+"kat": "Keamanan",
+"nama": "Pos Polisi Ketapang",
+"alamat": "Bulusan, dekat akses pelabuhan",
+"jarak": "Kawasan pelabuhan",
+"telp": "0857-0726-2437",
+"jam": "",
+"ket": "Pos polisi",
+"utama": "Ya",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs31",
+"kat": "Pemadam & Penyelamatan",
+"nama": "Damkar Kabupaten Banyuwangi",
+"alamat": "Jl. Tiga Berlian, Kepatihan, Banyuwangi",
+"jarak": "Pusat kota",
+"telp": "(0333) 422113",
+"jam": "Layanan darurat",
+"ket": "Kebakaran, evakuasi, penyelamatan. Darurat: 113.",
+"utama": "Ya",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs32",
+"kat": "Layanan umum",
+"nama": "SPBU Pertamina Ketapang",
+"alamat": "Jl. Gatot Subroto No. 70",
+"jarak": "Cek rute",
+"telp": "(0333) 416704",
+"jam": "24 jam (konfirmasi)",
+"ket": "BBM dan fasilitas perjalanan",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+},
+{
+"id": "fs33",
+"kat": "Layanan umum",
+"nama": "WC Umum G'FAM",
+"alamat": "Jl. Gatot Subroto No. 03 Utara",
+"jarak": "Cek rute",
+"telp": "0895-3967-08421",
+"jam": "24 jam (konfirmasi)",
+"ket": "Toilet umum",
+"utama": "Tidak",
+"ikon": "",
+"cek": ""
+}
+];
+const KAT_FAS = { 'Transportasi': ['🚉', '#2563eb'], 'Kesehatan': ['🏥', '#dc2626'], 'Hotel & Penginapan': ['🏨', '#7c3aed'], 'Perbankan / ATM': ['🏧', '#0d9488'], 'Keamanan': ['👮', '#475569'], 'Pemadam & Penyelamatan': ['🚒', '#ea580c'], 'Layanan umum': ['📌', '#65a30d'], 'Darurat Nasional': ['🚨', '#dc2626'] };
+const fasilitasAll = () => BERANDA.fasilitas || FASILITAS_AWAL;
+let skKat = 'semua', skCari = '';
+function ikonFasilitas(f) {
+  if (f.ikon) return f.ikon;
+  const n = f.nama.toLowerCase();
+  const peta = [[/rsud|\brs\b|rumah sakit|puskesmas/, '🏥'], [/klinik/, '🩺'], [/hotel|resort/, '🏨'], [/homestay|guest|penginapan/, '🏠'], [/atm|crm/, '🏧'], [/\bbank\b|bri unit/, '🏦'], [/polsek|pos polisi|polisi/, '👮'], [/damkar|pemadam/, '🚒'], [/spbu/, '⛽'], [/\bwc\b|toilet/, '🚻'], [/terminal/, '🚌'], [/pelabuhan/, '⛴️'], [/asdp/, '⚓'], [/medis|psc/, '🚑']];
+  const h = peta.find(([r]) => r.test(n)); return h ? h[1] : (KAT_FAS[f.kat] || ['📍'])[0];
+}
+function nomorFasilitas(teks) {
+  // ambil nomor dari teks bebas, misalnya "(0333) 421118; WA 0811-3535-858"
+  return (String(teks || '').match(/\+?\(?\d[\d\s().-]*\d/g) || []).map(x => ({ tampil: x.trim(), digit: x.replace(/[^\d+]/g, '') })).filter(x => x.digit.length >= 3);
+}
+const jarakAngka = j => { const m = /(\d+(?:[.,]\d+)?)/.exec(j || ''); return m ? parseFloat(m[1].replace(',', '.')) : Infinity; };
+function renderSekitar() {
+  const daftarEl = document.getElementById('skDaftar'); if (!daftarEl) return;
+  const semua = fasilitasAll(), admin = isAdmin();
+  // nomor darurat nasional di bagian atas
+  const dr = document.getElementById('skDarurat'); dr.innerHTML = '';
+  semua.filter(f => f.kat === 'Darurat Nasional').forEach(f => {
+    const n = nomorFasilitas(f.telp)[0]; if (!n) return;
+    const a = buat('a'); a.href = 'tel:' + n.digit; a.setAttribute('aria-label', 'Telepon ' + f.nama);
+    const ik = buat('i', '', ikonFasilitas(f)), t = buat('div'); t.appendChild(buat('b', '', n.tampil)); t.appendChild(buat('small', '', f.nama));
+    a.append(ik, t); dr.appendChild(a);
+  });
+  // tombol kategori
+  const biasa = semua.filter(f => f.kat !== 'Darurat Nasional'), kats = [...new Set(biasa.map(f => f.kat))];
+  const kt = document.getElementById('skKategori'); kt.innerHTML = '';
+  const tambahChip = (id, label, ik, w, jml) => {
+    const b = buat('button', skKat === id ? 'aktif' : ''); b.type = 'button'; if (skKat === id) b.style.background = w;
+    b.append(ik + ' ' + label + ' ', buat('em', '', '(' + jml + ')')); b.onclick = () => { skKat = id; renderSekitar(); }; kt.appendChild(b);
+  };
+  tambahChip('semua', 'Semua', '🗂️', '#2d2a70', biasa.length);
+  Object.keys(KAT_FAS).filter(k => kats.includes(k)).concat(kats.filter(k => !KAT_FAS[k])).forEach(k => tambahChip(k, k, (KAT_FAS[k] || ['📍'])[0], (KAT_FAS[k] || [0, '#64748b'])[1], biasa.filter(f => f.kat === k).length));
+  // daftar
+  const q = skCari.trim().toLowerCase();
+  const tampil = biasa.filter(f => (skKat === 'semua' || f.kat === skKat) && (!q || [f.nama, f.alamat, f.ket, f.kat, f.telp].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => (b.utama === 'Ya') - (a.utama === 'Ya') || jarakAngka(a.jarak) - jarakAngka(b.jarak) || a.nama.localeCompare(b.nama));
+  daftarEl.innerHTML = '';
+  if (!tampil.length) daftarEl.appendChild(buat('div', 'empty-hint', 'Tidak ada fasilitas yang cocok.'));
+  tampil.forEach(f => {
+    const w = (KAT_FAS[f.kat] || [0, '#64748b'])[1], k = buat('div', 'sk-kartu'); k.style.setProperty('--w', w);
+    if (f.utama === 'Ya') k.appendChild(buat('span', 'sk-utama', '⭐ Utama'));
+    const isi = buat('div', 'isi'), ik = buat('div', 'sk-ikon', ikonFasilitas(f)), tx = buat('div');
+    tx.appendChild(buat('div', 'kat', f.kat)); tx.appendChild(buat('h3', '', f.nama));
+    if (f.alamat) tx.appendChild(buat('div', 'baris', '📍 ' + f.alamat));
+    if (f.jarak) tx.appendChild(buat('div', 'baris', '📏 ' + f.jarak + (/km|m$/i.test(f.jarak) ? ' dari stasiun' : '')));
+    if (f.jam) tx.appendChild(buat('div', 'baris', '🕒 ' + f.jam));
+    if (f.telp) tx.appendChild(buat('div', 'baris', '📞 ' + f.telp));
+    if (f.ket) tx.appendChild(buat('div', 'baris', f.ket));
+    const l = buat('div'); if (/24 ?jam/i.test(f.jam || '')) l.appendChild(buat('span', 'sk-lencana hijau', '24 jam'));
+    l.appendChild(f.cek ? buat('span', 'sk-lencana hijau', '✔ Dicek ' + tampilTanggal(f.cek)) : buat('span', 'sk-lencana abu', 'Belum dicek'));
+    tx.appendChild(l); isi.append(ik, tx); k.appendChild(isi);
+    const tb = buat('div', 'sk-tombol');
+    nomorFasilitas(f.telp).slice(0, 2).forEach((n, i) => {
+      const a = buat('a', 'tel', '📞 Telepon' + (i ? ' ' + (i + 1) : '')); a.href = 'tel:' + n.digit; tb.appendChild(a);
+      if (/^0?8\d{8,}/.test(n.digit.replace(/^\+?62/, '0'))) { const wa = buat('a', 'wa', '💬 WhatsApp'); wa.href = 'https://wa.me/' + n.digit.replace(/^\+/, '').replace(/^0/, '62'); wa.target = '_blank'; wa.rel = 'noopener'; tb.appendChild(wa); }
+    });
+    const pt = buat('a', 'peta', '🗺️ Peta'); pt.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(f.nama + ' ' + (f.alamat || '') + ' Banyuwangi'); pt.target = '_blank'; pt.rel = 'noopener'; tb.appendChild(pt);
+    if (admin) { const e = buat('button', 'ubah', '✏️ Ubah'); e.type = 'button'; e.onclick = () => bukaEditFasilitas(f.id); tb.appendChild(e); }
+    k.appendChild(tb); daftarEl.appendChild(k);
+  });
+}
+function bukaEditFasilitas(id) {
+  if (!isAdmin()) return;
+  const lama = fasilitasAll().find(f => f.id === id);
+  const f = lama || { nama: '', kat: skKat !== 'semua' && KAT_FAS[skKat] ? skKat : 'Layanan umum', alamat: '', jarak: '', telp: '', jam: '', ket: '', utama: 'Tidak', ikon: '', cek: '' };
+  bukaUbah(lama ? 'Ubah fasilitas' : 'Tambah fasilitas', [
+    { id: 'nama', label: 'Nama fasilitas', nilai: f.nama },
+    { id: 'kat', label: 'Kategori', pilihan: Object.keys(KAT_FAS), nilai: f.kat },
+    { id: 'alamat', label: 'Alamat / kawasan', nilai: f.alamat },
+    { id: 'jarak', label: 'Jarak dari stasiun (contoh: ±1–2 km)', nilai: f.jarak },
+    { id: 'telp', label: 'Telepon / WhatsApp (boleh lebih dari satu, pisahkan dengan titik koma)', nilai: f.telp },
+    { id: 'jam', label: 'Jam operasional', nilai: f.jam },
+    { id: 'ket', label: 'Keterangan layanan', nilai: f.ket },
+    { id: 'utama', label: 'Tampilkan paling atas (Utama)?', pilihan: ['Ya', 'Tidak'], nilai: f.utama || 'Tidak' },
+    { id: 'ikon', label: 'Ikon (satu emoji, kosongkan agar otomatis)', nilai: f.ikon },
+    { id: 'cek', label: 'Terakhir dicek (tanggal, kosong = belum dicek)', jenis: 'date', nilai: f.cek }
+  ], v => {
+    if (!v.nama) { alert('Isi nama fasilitas.'); return false; }
+    const baru = { id: lama ? lama.id : 'fs' + Date.now(), ...v };
+    const dasar = fasilitasAll(), ada = dasar.some(x => x.id === baru.id);
+    BERANDA.fasilitas = ada ? dasar.map(x => x.id === baru.id ? baru : x) : [...dasar, baru];
+  }, lama ? () => { BERANDA.fasilitas = fasilitasAll().filter(x => x.id !== lama.id); } : null);
+}
+function kembalikanFasilitas() {
+  if (!isAdmin()) return;
+  if (!confirm('Kembalikan daftar fasilitas ke data awal? Semua perubahan Anda pada daftar ini akan hilang.')) return;
+  delete BERANDA.fasilitas; saveBerandaData(); renderSekitar(); toast('✅ Data awal dikembalikan');
 }
 // ============================================================
 // PERINGATAN DOKUMEN (smartcard + tanda kecakapan) dan INVENTARIS
