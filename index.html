@@ -31,7 +31,7 @@ html[data-tema="abu"] { --p1: #1e293b; --p2: #475569; --p3: #334155; }
 html.gelap { filter: invert(1) hue-rotate(180deg); background: #fff; }
 html.gelap body { background: #fff; }
 html.gelap .box, html.gelap .beranda-card, html.gelap .kpi, html.gelap .main-nav, html.gelap .modal, html.gelap .modal-header, html.gelap .kal-sel, html.gelap .kal-box, html.gelap .kal-detail, html.gelap .ka-off, html.gelap .login-box .panel { background: #dfe4ea; }
-html.gelap header, html.gelap .hero, html.gelap .sedang, html.gelap .kal-hari, html.gelap .kal-kartu-libur, html.gelap .main-nav button.active, html.gelap .btn-save, html.gelap .toast, html.gelap .kal-chip.nasional, html.gelap #tvMode { filter: invert(1) hue-rotate(180deg); }
+html.gelap header, html.gelap .hero, html.gelap .sedang, html.gelap .kal-hari, html.gelap .kal-kartu-libur, html.gelap .main-nav button.active, html.gelap .btn-save, html.gelap .toast, html.gelap .kal-chip.nasional, html.gelap .qr-kotak, html.gelap .fab-menu, html.gelap #tvMode { filter: invert(1) hue-rotate(180deg); }
 html.gelap img:not(header img):not(.sedang img):not(.hero img):not(#tvMode img), html.gelap video, html.gelap iframe, html.gelap .foto:not(.sedang .foto):not(#tvMode .foto) { filter: invert(1) hue-rotate(180deg); }
 /* MODE TV */
 #tvMode { position: fixed; inset: 0; z-index: 9999; background: #0b1020; color: #fff; display: none; flex-direction: column; font-family: inherit; overflow: hidden; }
@@ -538,7 +538,15 @@ body.anggota .logo-kotak.kosong { display: none; }
 #rosterModal .hapus-baris { border: none; border-radius: 6px; padding: 6px 9px; font-size: 11px; font-weight: 600; cursor: pointer; background: #fee2e2; color: #991b1b; }
 #rosterPratinjau .status-note { line-height: 1.5; }
 #cariKontak, #formKontak input { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-family: inherit; margin-bottom: 6px; }
-#kartuNataru[hidden], #kartuCuaca[hidden], #btnPasang[hidden] { display: none; }
+#kartuNataru[hidden], #kartuCuaca[hidden], #btnPasang[hidden], #kartuQR[hidden] { display: none; }
+.qr-strip { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 14px; padding: 10px 14px; margin-top: 14px; box-shadow: 0 1px 6px rgba(0,0,0,.06); border: 1px dashed #cbd5e1; }
+.qr-kotak { width: 78px; height: 78px; flex: none; padding: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; display: block; }
+button.qr-kotak { cursor: zoom-in; }
+.qr-kotak svg { width: 100%; height: 100%; display: block; }
+.qr-kotak.qr-besar { width: 220px; height: 220px; margin: 0 auto; border-radius: 14px; }
+.qr-teks { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; color: #475569; line-height: 1.45; }
+.qr-teks b { font-size: 13.5px; color: var(--p1); }
+.qr-link { align-self: flex-start; margin-top: 2px; border: 0; background: none; padding: 0; color: var(--p1); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: underline; }
 .cu-waspada { border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 700; margin-bottom: 10px; line-height: 1.45; }
 .cu-waspada.kuning { background: #fef3c7; color: #92400e; } .cu-waspada.merah { background: #fee2e2; color: #b91c1c; }
 .cu-utama { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -658,8 +666,13 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
 
 /* ===== MENU: melebar di desktop, sidebar di HP ===== */
 .main-nav { position: sticky; top: 8px; z-index: 50; }
-.menu-latar, .menu-kepala { display: none; }
+.menu-latar, .menu-kepala, .menu-sekat { display: none; }
+.main-nav .menu-list button .mi { margin-right: 5px; }
+.fab-menu { display: none; min-width: 0; padding: 0; position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 80; width: 64px; height: 64px; border-radius: 50%; border: 0; flex-direction: column; align-items: center; justify-content: center; gap: 1px; background: linear-gradient(135deg, var(--p1), var(--p2)); color: #fff; font-size: 24px; line-height: 1; box-shadow: 0 6px 18px rgba(45,42,112,.5); cursor: pointer; }
+.fab-menu span { font-size: 10.5px; font-weight: 800; letter-spacing: .3px; }
+body.menu-terbuka .fab-menu, body.tv-aktif .fab-menu { display: none !important; }
 @media (min-width: 901px) {
+  .menu-ekstra, .menu-sekat { display: none !important; }
   .main-nav #btnMenu, #judulHalaman { display: none; }
   .main-nav .menu-list { display: flex; flex-wrap: wrap; gap: 4px; position: static; width: 100%; background: none; border: none; box-shadow: none; padding: 0; min-width: 0; max-height: none; overflow: visible; }
   .main-nav .menu-list button { display: block; width: auto; flex: 1 1 auto; text-align: center; white-space: nowrap; }
@@ -669,12 +682,23 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
   body.di-lain header#heroBox { min-height: 100px; }
   header#heroBox h1 { font-size: 19px; }
   .main-nav #btnMenu { display: block; min-width: 0; padding: 9px 14px; }
-  .main-nav .menu-list { display: flex; flex-direction: column; gap: 2px; position: fixed; top: 0; bottom: 0; left: 0; width: 280px; max-width: 84vw; max-height: none; border-radius: 0 16px 16px 0; border-top: 5px solid #ed6b23; padding: 0 10px 16px; z-index: 200; transform: translateX(-105%); visibility: hidden; transition: transform .25s ease, visibility .25s; overflow-y: auto; }
+  .main-nav .menu-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; top: auto; max-height: 86vh; border-radius: 24px 24px 0 0; border-top: 5px solid #ed6b23; padding: 0 14px calc(18px + env(safe-area-inset-bottom)); z-index: 200; transform: translateY(105%); visibility: hidden; transition: transform .28s ease, visibility .28s; overflow-y: auto; box-shadow: 0 -10px 40px rgba(15,23,42,.35); }
   .main-nav .menu-list.active { transform: none; visibility: visible; }
-  .main-nav .menu-list button { flex: none; padding: 12px 12px; font-size: 13px; min-width: 0; }
-  .menu-kepala { display: flex; align-items: center; justify-content: space-between; padding: 14px 4px 10px; color: var(--p1); font-size: 15px; border-bottom: 1px solid #e2e8f0; margin-bottom: 6px; }
-  .menu-kepala span { font-size: 20px; padding: 2px 10px; cursor: pointer; color: #64748b; }
-  .menu-latar.active { display: block; position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 190; }
+  .main-nav .menu-list button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 92px; padding: 10px 4px; font-size: 13px; overflow-wrap: anywhere; white-space: normal; font-weight: 700; line-height: 1.25; text-align: center; background: #f1f5f9; color: #334155; border-radius: 18px; min-width: 0; width: auto; }
+  .main-nav .menu-list button .mi { font-size: 32px; line-height: 1; margin: 0; }
+  .main-nav .menu-list button.active { background: #ed6b23; color: #fff; }
+  .main-nav .menu-list button.menu-merah { background: #fee2e2; color: #b91c1c; }
+  .main-nav .menu-list button.kelola { border-top: none; }
+  .menu-kepala { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 16px 4px 10px; color: var(--p1); font-size: 18px; position: sticky; top: 0; background: #fff; z-index: 2; }
+  .menu-kepala::before { content: ""; position: absolute; top: 6px; left: 50%; width: 44px; height: 5px; margin-left: -22px; border-radius: 3px; background: #cbd5e1; }
+  .menu-kepala span { font-size: 22px; padding: 6px 14px; cursor: pointer; color: #64748b; }
+  .menu-sekat { display: block; grid-column: 1 / -1; font-size: 11.5px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #94a3b8; margin: 6px 2px 0; }
+  .menu-latar.active { display: block; position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 190; }
+  .main-nav #btnMenu { padding: 13px 20px; font-size: 15px; border-radius: 14px; }
+  #judulHalaman { font-size: 15px; font-weight: 700; }
+  .fab-menu { display: flex; }
+  body { padding-bottom: 84px; }
+  #btnTampilan, #btnAkses, #btnKeluar { display: none !important; }
   body.menu-terbuka { overflow: hidden; }
 }
 </style>
@@ -712,8 +736,14 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
     <button data-page="sekitar" onclick="switchPage('sekitar')">📍 Sekitar Stasiun</button>
     <button type="button" onclick="bukaKontak()">📞 Nomor Penting</button>
     <button type="button" id="btnPasang" onclick="pasangAplikasi()" hidden>📲 Pasang di HP</button>
+    <div class="menu-sekat">Pengaturan</div>
+    <button type="button" class="menu-ekstra" id="mxTampilan" onclick="bukaTampilan()">🎨 Tampilan</button>
+    <button type="button" class="menu-ekstra" id="mxAkses" onclick="bukaAkses()" hidden>🔐 Kelola Akses</button>
+    <button type="button" class="menu-ekstra" id="mxTV" onclick="mulaiTV()">📺 Mode TV</button>
+    <button type="button" class="menu-ekstra menu-merah" id="mxKeluar" onclick="keluar()" hidden>🚪 Keluar</button>
   </div>
 </nav>
+<button type="button" class="fab-menu" id="fabMenu" onclick="bukaMenu()" aria-label="Buka menu utama">☰<span>MENU</span></button>
 
 <!-- ============ BERANDA ============ -->
 <div class="tab-page active" id="page-beranda">
@@ -815,6 +845,11 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
   <div class="beranda-card">
     <h2><span>🔗 Akses Cepat</span><button class="edit-btn" onclick="openBerandaEditor('aksesCepat')">✏️ Kelola</button></h2>
     <div class="akses-grid" id="aksesGrid"></div>
+  </div>
+
+  <div class="qr-strip" id="kartuQR">
+    <button type="button" class="qr-kotak qr-slot" onclick="pasangAplikasi()" aria-label="Perbesar kode QR untuk memasang aplikasi"></button>
+    <div class="qr-teks"><b>📲 Pasang di HP</b><span>Scan kode ini dengan kamera HP untuk membuka dashboard, lalu pilih <i>Pasang / Tambah ke layar utama</i>.</span><button type="button" class="qr-link" onclick="pasangAplikasi()">Lihat langkah</button></div>
   </div>
 </div>
 
@@ -1107,7 +1142,8 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
 <div class="modal-backdrop" id="pasangModal">
   <div class="modal">
     <div class="modal-header"><h3>📲 Pasang di layar HP / komputer</h3><button class="close" onclick="tutupPasang()">✕</button></div>
-    <div style="padding:16px 20px;font-size:13.5px;line-height:1.6;color:#334155;" id="pasangIsi"></div>
+    <div style="text-align:center;padding:16px 20px 0;"><div class="qr-kotak qr-slot qr-besar"></div><div style="font-size:11.5px;color:#64748b;margin-top:6px;word-break:break-all;">https://staketapang-cloud.github.io/Dashboard-Stasiun-Ketapang-/</div></div>
+    <div style="padding:10px 20px 18px;font-size:13.5px;line-height:1.6;color:#334155;" id="pasangIsi"></div>
   </div>
 </div>
 <div class="modal-backdrop" id="nataruModal">
@@ -3214,7 +3250,20 @@ function detak() {
 const tautanSah = u => /^https?:\/\//i.test(String(u || '').trim());
 
 // ---------- menu ----------
+function rapikanMenu() {
+  document.querySelectorAll('#menuList button').forEach(b => {
+    if (b.querySelector('.mi')) return;
+    const m = /^(\S+)\s+([\s\S]*)$/.exec(b.textContent.trim()); if (!m) return;
+    b.textContent = ''; b.appendChild(buat('span', 'mi', m[1])); b.appendChild(document.createTextNode(' ')); b.appendChild(buat('span', 'mt', m[2]));
+    if (!b.dataset.page) b.addEventListener('click', () => bukaMenu(false));
+  });
+}
+function segarkanMenuEkstra() {
+  const dlm = document.getElementById('btnKeluar').style.display === 'inline-block', adm = document.getElementById('btnAkses').style.display === 'inline-block';
+  document.getElementById('mxKeluar').hidden = !dlm; document.getElementById('mxAkses').hidden = !adm;
+}
 function bukaMenu(paksa) {
+  segarkanMenuEkstra();
   const daftar = document.getElementById('menuList');
   const buka = paksa !== undefined ? paksa : !daftar.classList.contains('active');
   daftar.classList.toggle('active', buka);
@@ -4534,7 +4583,9 @@ setTimeout(() => muatCuaca(), 1200); setInterval(() => muatCuaca(), 30 * 60 * 10
 // ============================================================
 let promptPasang = null;
 const sudahTerpasang = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-function tombolPasang() { const b = document.getElementById('btnPasang'); if (b) b.hidden = sudahTerpasang(); }
+const QR_SVG = '<svg viewBox="0 0 41 41" class="qr-svg"><path fill="#fff" d="M0 0h41v41h-41z"/><path stroke="#1e1b4b" d="M2 2.5h7m2 0h1m1 0h1m2 0h1m1 0h3m1 0h3m1 0h1m1 0h1m1 0h1m1 0h7m-37 1h1m5 0h1m2 0h2m1 0h1m3 0h1m1 0h2m1 0h2m4 0h2m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h3m2 0h3m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m4 0h5m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m2 0h3m2 0h1m4 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m1 0h5m1 0h1m3 0h1m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m4 0h1m1 0h1m2 0h2m6 0h1m-28 1h1m1 0h5m4 0h2m1 0h2m2 0h5m1 0h4m2 0h5m-34 1h2m1 0h2m1 0h1m2 0h2m1 0h1m1 0h3m10 0h2m1 0h1m3 0h1m-36 1h4m2 0h2m6 0h1m2 0h1m2 0h1m1 0h3m2 0h1m2 0h2m1 0h1m1 0h2m-33 1h1m2 0h1m1 0h2m1 0h2m2 0h1m4 0h1m1 0h1m2 0h4m2 0h2m2 0h1m-37 1h3m1 0h4m1 0h1m1 0h2m4 0h2m3 0h2m1 0h3m1 0h8m-36 1h3m1 0h1m2 0h5m1 0h1m1 0h4m1 0h1m1 0h1m4 0h2m1 0h1m-32 1h2m1 0h2m1 0h1m3 0h2m3 0h1m1 0h1m3 0h1m5 0h1m1 0h5m1 0h2m-37 1h2m1 0h1m4 0h1m1 0h1m1 0h2m3 0h3m1 0h3m2 0h7m-32 1h2m1 0h1m1 0h6m3 0h2m4 0h1m1 0h8m1 0h1m1 0h1m1 0h1m-37 1h3m2 0h1m2 0h3m1 0h1m1 0h2m1 0h2m1 0h3m1 0h2m2 0h1m2 0h1m2 0h2m-36 1h1m4 0h2m4 0h1m2 0h4m1 0h1m2 0h1m1 0h9m2 0h2m-37 1h2m1 0h1m3 0h1m5 0h3m3 0h4m1 0h1m2 0h2m1 0h1m5 0h1m-34 1h2m1 0h1m2 0h2m2 0h1m1 0h1m3 0h1m2 0h1m1 0h7m1 0h1m-32 1h2m2 0h1m3 0h1m2 0h3m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m4 0h1m1 0h1m-35 1h2m3 0h2m1 0h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h6m1 0h3m1 0h2m-36 1h2m1 0h2m1 0h2m4 0h1m1 0h1m4 0h1m6 0h2m2 0h2m2 0h2m-37 1h2m1 0h1m1 0h5m4 0h1m3 0h1m1 0h8m2 0h3m1 0h1m1 0h1m-37 1h1m1 0h1m1 0h1m4 0h2m2 0h1m1 0h2m7 0h1m3 0h1m2 0h1m1 0h1m-34 1h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m5 0h2m3 0h4m1 0h2m2 0h3m-37 1h1m2 0h1m6 0h4m2 0h1m1 0h1m2 0h3m2 0h1m2 0h2m5 0h1m-37 1h1m5 0h1m3 0h5m2 0h1m2 0h1m1 0h4m2 0h5m1 0h1m1 0h1m-29 1h2m3 0h1m2 0h8m3 0h2m3 0h2m-34 1h7m2 0h1m1 0h1m1 0h1m1 0h3m3 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h2m1 0h1m1 0h2m2 0h2m2 0h4m1 0h1m1 0h1m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h4m2 0h3m2 0h1m1 0h1m2 0h2m1 0h6m1 0h2m-36 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1m2 0h1m1 0h6m2 0h3m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h2m1 0h2m1 0h2m3 0h3m4 0h1m1 0h2m-37 1h1m5 0h1m3 0h2m3 0h1m3 0h3m4 0h2m1 0h1m2 0h1m3 0h1m-37 1h7m1 0h1m6 0h3m1 0h1m2 0h5m2 0h2m1 0h5"/></svg>';
+function tombolPasang() { const b = document.getElementById('btnPasang'), k = document.getElementById('kartuQR'); if (b) b.hidden = sudahTerpasang(); if (k) k.hidden = sudahTerpasang(); }
+document.querySelectorAll('.qr-slot').forEach(e => { e.innerHTML = QR_SVG; });
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptPasang = e; tombolPasang(); });
 window.addEventListener('appinstalled', () => { promptPasang = null; tombolPasang(); toast('✅ Aplikasi terpasang'); });
 function tutupPasang() { document.getElementById('pasangModal').classList.remove('active'); }
@@ -4547,7 +4598,7 @@ function pasangAplikasi() {
   el.innerHTML = '<p>Setelah dipasang, ikon <b>Stasiun Ketapang</b> muncul di layar utama dan dashboard terbuka seperti aplikasi, tanpa mengetik alamat.</p><ol style="margin:10px 0 0 20px;">' + langkah.map(x => '<li>' + x + '</li>').join('') + '</ol>';
   document.getElementById('pasangModal').classList.add('active');
 }
-tombolPasang();
+tombolPasang(); rapikanMenu();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
 // ============================================================
@@ -5738,7 +5789,7 @@ document.getElementById('nataruManualModal').addEventListener('click', e => { if
 document.getElementById('pasangModal').addEventListener('click', e => { if (e.target.id === 'pasangModal') tutupPasang(); });
 document.getElementById('nataruModal').addEventListener('click', e => { if (e.target.id === 'nataruModal') tutupNataru(); });
 document.getElementById('kontakModal').addEventListener('click', e => { if (e.target.id === 'kontakModal') tutupKontak(); });
-document.addEventListener('click', e => { if (!e.target.closest('#mainNav')) bukaMenu(false); });
+document.addEventListener('click', e => { if (!e.target.closest('#mainNav, #fabMenu')) bukaMenu(false); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (document.getElementById('lightbox').classList.contains('active')) { tutupPenampil(); return; } tutupGaleri(); tutupRingkasan(); tutupAkses(); tutupDaftar(); tutupAturDinas(); tutupRoster(); tutupKontak(); tutupImpor(); tutupUbah(); bukaMenu(false); cancelLinking(); closeDeleteModal(); closeModal(); closeBerandaEditor(); closeLinkModal(); }
 });
