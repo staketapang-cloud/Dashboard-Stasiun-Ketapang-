@@ -351,6 +351,8 @@ body.anggota .logo-kotak.kosong { display: none; }
 .kal-box { border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; background: #fff; }
 .kal-box h4 { margin: 0 0 6px; font-size: 13px; color: #2d2a70; }
 .kal-detail > b { font-size: 14px; display: block; margin-bottom: 4px; }
+.kal-dinas-kep { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+.kal-dinas-kep b { font-size: 13.5px; color: #2d2a70; }
 .kal-dinas { display: grid; gap: 4px; font-size: 12.5px; margin-top: 6px; }
 .kal-dinas div { background: #f8fafc; border-radius: 8px; padding: 5px 9px; }
 .kal-dinas b { color: #2d2a70; }
@@ -590,7 +592,7 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
   </div>
 
   <div class="beranda-card" id="kartuKalender">
-    <h2><span>📅 Kalender &amp; Catatan Penting</span><span><button type="button" class="btn-ukuran" id="btnKalUkuran" onclick="ubahUkuranKalender()"></button> <span class="hanya-admin"><button class="edit-btn" onclick="bukaEditCatatan()">➕ Catatan</button></span></span></h2>
+    <h2><span>📅 Kalender &amp; Catatan Penting</span><span><button type="button" class="btn-ukuran" id="btnKalUkuran" onclick="ubahUkuranKalender()"></button> <span class="hanya-admin"><button class="edit-btn" onclick="bukaEditCatatan()">➕ Catatan</button> <button class="edit-btn" onclick="bukaLibur()">🔴 Libur nasional</button></span></span></h2>
     <div id="kalenderIsi">
       <div class="kal-layout">
         <div class="kal-utama">
@@ -930,6 +932,22 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
       <div id="ubahIsian"></div>
       <div class="input-baris" style="justify-content:flex-end;"><button type="button" class="pil hapus-merah" id="ubahHapus" onclick="klikHapusUbah()">🗑 Hapus</button><button type="button" class="btn-cancel pil" onclick="tutupUbah()">Batal</button><button class="btn-save pil">💾 Simpan</button></div>
     </form>
+  </div>
+</div>
+
+<!-- ============ MODAL LIBUR NASIONAL ============ -->
+<div class="modal-backdrop" id="liburModal">
+  <div class="modal" style="max-width:620px;">
+    <div class="modal-header"><h3>🔴 Tambah Libur Nasional</h3><button class="close" onclick="tutupLibur()">✕</button></div>
+    <div style="padding:16px 20px;">
+      <small style="display:block;color:#64748b;font-size:11px;margin-bottom:8px;">Salin tabel libur nasional (kolom No, Tanggal, Hari, Keterangan) dari Word, Excel, atau halaman web, lalu tempel di kotak ini. Boleh juga satu baris per libur, misalnya <i>1 Januari Tahun Baru</i>.</small>
+      <div class="input-baris"><label>Tahun <input type="number" id="liburTahun" min="2020" max="2100" style="width:90px;" oninput="bacaLibur()"></label></div>
+      <textarea id="liburTempel" rows="7" placeholder="Tempel tabel libur nasional di sini…" style="width:100%;box-sizing:border-box;font-size:11.5px;font-family:monospace;margin:6px 0;white-space:pre;overflow:auto;" onpaste="setTimeout(bacaLibur,0)" oninput="bacaLibur()"></textarea>
+      <div id="liburPratinjau" style="font-size:12px;"></div>
+      <div class="input-baris" style="justify-content:flex-end;"><button type="button" class="btn-save pil" id="liburSimpan" onclick="simpanLibur()" disabled>💾 Simpan libur</button></div>
+      <h4 class="judul-kecil" style="margin-top:14px;">Libur tambahan yang sudah tersimpan</h4>
+      <div id="liburTersimpan" style="max-height:200px;overflow-y:auto;font-size:12px;"></div>
+    </div>
   </div>
 </div>
 
@@ -3919,7 +3937,7 @@ function simpanImpor() {
 const KAT_CATATAN = { Penting: '#dc2626', Rapat: '#2563eb', Perawatan: '#d97706', Libur: '#16a34a' };
 const NAMA_BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 // hari libur nasional 2027 (tetap, tidak bisa diubah atau dihapus dari dashboard)
-const LIBUR_NASIONAL = {
+const LIBUR_BAWAAN = {
   '2027-01-01': 'Tahun Baru 2027 Masehi', '2027-01-05': 'Isra Mikraj Nabi Muhammad S.A.W. 1448 Hijriah',
   '2027-02-06': 'Tahun Baru Imlek 2578 Kongzili', '2027-03-08': 'Hari Suci Nyepi (Tahun Baru Saka 1949)',
   '2027-03-10': 'Idul Fitri 1448 Hijriah', '2027-03-11': 'Idul Fitri 1448 Hijriah',
@@ -3930,9 +3948,17 @@ const LIBUR_NASIONAL = {
   '2027-08-15': 'Maulid Nabi Muhammad S.A.W.', '2027-08-17': 'Proklamasi Kemerdekaan',
   '2027-12-25': 'Kelahiran Yesus Kristus', '2027-12-26': 'Isra Mikraj Nabi Muhammad S.A.W. 1449 Hijriah'
 };
+// libur yang dipakai = bawaan di atas + tambahan admin (BERANDA.libur), tambahan admin menang bila tanggalnya sama
+const LIBUR_NASIONAL = {};
+function sinkronLibur() {
+  Object.keys(LIBUR_NASIONAL).forEach(k => delete LIBUR_NASIONAL[k]);
+  Object.assign(LIBUR_NASIONAL, LIBUR_BAWAAN, BERANDA.libur || {});
+}
+sinkronLibur();
 const catatanAll = () => BERANDA.catatan || [];
 const urutCatatan = (a, b) => a.tgl.localeCompare(b.tgl) || a.judul.localeCompare(b.judul);
-let kalBulan = null, kalPilih = null, kalRingkas = false;
+let kalBulan = null, kalPilih = null, kalRingkas = false, kalDinasRingkas = false;
+try { kalDinasRingkas = localStorage.getItem('kal_dinas_ringkas') === '1'; } catch (e) {}
 try { kalRingkas = localStorage.getItem('kalender_ringkas') === '1'; } catch (e) {}
 function ubahUkuranKalender() {
   kalRingkas = !kalRingkas;
@@ -3947,6 +3973,7 @@ function geserBulanKal(n) {
 }
 function renderKalender() {
   const isi = document.getElementById('kalenderIsi'); if (!isi) return;
+  sinkronLibur();
   isi.hidden = kalRingkas;
   document.getElementById('btnKalUkuran').textContent = kalRingkas ? '🔼 Maximize' : '🔽 Minimize';
   renderAgenda();
@@ -4036,9 +4063,12 @@ function renderSamping(peta, hariIni) {
       if (!l.length) return; adaDinas = true;
       const b = buat('div'); b.appendChild(buat('b', '', label + ': ')); b.append(l.map(namaPetugas).join(', ')); dn.appendChild(b);
     });
-    kotak.appendChild(buat('div', '', '')).style.height = '6px';
-    kotak.appendChild(buat('b', '', '👥 Yang berdinas'));
-    if (adaDinas) kotak.appendChild(dn); else kotak.appendChild(buat('div', 'empty-hint', 'Roster tanggal ini belum diisi.'));
+    const kep = buat('div', 'kal-dinas-kep');
+    kep.appendChild(buat('b', '', '👥 Yang berdinas'));
+    const tm = buat('button', 'btn-ukuran', kalDinasRingkas ? '🔼 Maximize' : '🔽 Minimize'); tm.type = 'button'; tm.id = 'btnKalDinas';
+    tm.onclick = () => { kalDinasRingkas = !kalDinasRingkas; try { localStorage.setItem('kal_dinas_ringkas', kalDinasRingkas ? '1' : '0'); } catch (e) {} renderKalender(); };
+    kep.appendChild(tm); kotak.appendChild(kep);
+    if (!kalDinasRingkas) { if (adaDinas) kotak.appendChild(dn); else kotak.appendChild(buat('div', 'empty-hint', 'Roster tanggal ini belum diisi.')); }
   } else {
     det.appendChild(buat('div', 'kal-ringkas', '👆 Klik sebuah tanggal untuk melihat catatan dan petugas dinasnya.'));
   }
@@ -4064,6 +4094,7 @@ function renderSamping(peta, hariIni) {
 // agenda hari ini dan besok, tampil di bagian atas beranda
 function renderAgenda() {
   const kotak = document.getElementById('agendaKartu'); if (!kotak) return;
+  sinkronLibur();
   const hariIni = hariWIB(), besok = geserTgl(hariIni, 1);
   const ada = catatanAll().filter(c => c.tgl === hariIni || c.tgl === besok).sort(urutCatatan);
   [hariIni, besok].forEach(t => { if (LIBUR_NASIONAL[t]) ada.unshift({ tgl: t, judul: LIBUR_NASIONAL[t], kat: 'Libur nasional', ket: '' }); });
@@ -4072,6 +4103,90 @@ function renderAgenda() {
   if (!ada.length) return;
   kotak.appendChild(buat('b', 'ag-judul', '📅 Agenda hari ini dan besok'));
   ada.forEach(c => kotak.appendChild(buat('div', 'ag-baris', `${c.tgl === hariIni ? 'Hari ini' : 'Besok'} · ${c.judul}${c.ket ? ' — ' + c.ket.split('\n')[0] : ''} (${c.kat})`)));
+}
+// ---------- tambah libur nasional dengan menempel tabel ----------
+const BULAN_ID = { januari: 1, jan: 1, februari: 2, feb: 2, pebruari: 2, maret: 3, mar: 3, april: 4, apr: 4, mei: 5, juni: 6, jun: 6, juli: 7, jul: 7, agustus: 8, agu: 8, agt: 8, ags: 8, september: 9, sep: 9, sept: 9, oktober: 10, okt: 10, november: 11, nov: 11, nopember: 11, desember: 12, des: 12 };
+const HARI_ID = ['minggu', 'senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu'];
+const RE_TGL = /^(\d{1,2})(?:\s*(?:-|–|—|s\.?d\.?|sampai|dan|&)\s*(\d{1,2}))?\s+([A-Za-z]+)\.?(?:\s+(\d{4}))?$/i;
+const RE_HARI = '(?:senin|selasa|rabu|kamis|jum\'?at|sabtu|minggu)';
+let liburBaru = null;
+function uraiLibur(teks, tahun) {
+  const hasil = new Map(), peringatan = [], gagal = [];
+  const ambil = (cell, ket, hariCell) => {
+    const m = RE_TGL.exec(cell.trim()); if (!m) return false;
+    const bln = BULAN_ID[m[3].toLowerCase()]; if (!bln) return false;
+    const th = m[4] ? +m[4] : tahun, a = +m[1], b = m[2] ? +m[2] : a;
+    if (b < a || b - a > 10) return false;
+    for (let d = a; d <= b; d++) {
+      const dt = new Date(Date.UTC(th, bln - 1, d));
+      if (dt.getUTCMonth() !== bln - 1) return false;
+      const iso = `${th}-${String(bln).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      hasil.set(iso, ket.trim().replace(/\s+/g, ' ').slice(0, 120));
+      // cocokkan nama hari di tabel (hanya untuk satu tanggal) untuk mendeteksi salah tahun
+      const h = (hariCell || '').toLowerCase().replace(/[^a-z]/g, '');
+      if (a === b && h && HARI_ID.includes(h) && HARI_ID[dt.getUTCDay()] !== h) peringatan.push(`${d} ${m[3]} ${th}: di tabel tertulis ${hariCell.trim()}, padahal kalender tahun ${th} jatuh pada ${HARI_ID[dt.getUTCDay()]}`);
+    }
+    return true;
+  };
+  teks.split(/\r?\n/).forEach(baris => {
+    const b = baris.trim(); if (!b) return;
+    let ok = false;
+    if (b.includes('\t')) {
+      let c = b.split('\t').map(x => x.trim()).filter(x => x !== '');
+      if (c.length >= 3 && /^\d+$/.test(c[0])) c = c.slice(1);
+      const i = c.findIndex(x => RE_TGL.test(x));
+      if (i >= 0 && c.length >= i + 2) { const ket = c[c.length - 1]; ok = ambil(c[i], ket, c.length >= i + 3 ? c[i + 1] : ''); }
+    } else {
+      const m = new RegExp('^(?:\\d+[.)]?\\s+)?(\\d{1,2}(?:\\s*(?:-|–|—|s\\.?d\\.?|sampai|dan|&)\\s*\\d{1,2})?\\s+[A-Za-z]+\\.?(?:\\s+\\d{4})?)\\s+(?:(' + RE_HARI + '(?:\\s*(?:-|–|—)\\s*' + RE_HARI + ')?)\\s+)?(.+)$', 'i').exec(b);
+      if (m) ok = ambil(m[1], m[3], m[2] && !/[-–—]/.test(m[2]) ? m[2] : '');
+    }
+    if (!ok && /^\d/.test(b) && Object.keys(BULAN_ID).some(k => new RegExp('\\b' + k + '\\b', 'i').test(b))) gagal.push(b.slice(0, 70));
+  });
+  return { hasil, peringatan, gagal };
+}
+function bukaLibur() {
+  if (!isAdmin()) return;
+  liburBaru = null;
+  document.getElementById('liburTempel').value = '';
+  document.getElementById('liburTahun').value = (kalBulan || hariWIB()).slice(0, 4);
+  document.getElementById('liburModal').classList.add('active');
+  bacaLibur(); gambarLiburTersimpan();
+}
+function tutupLibur() { document.getElementById('liburModal').classList.remove('active'); liburBaru = null; }
+function bacaLibur() {
+  const teks = document.getElementById('liburTempel').value, th = +document.getElementById('liburTahun').value;
+  const kotak = document.getElementById('liburPratinjau'), tombol = document.getElementById('liburSimpan');
+  kotak.innerHTML = ''; liburBaru = null; tombol.disabled = true;
+  if (!teks.trim()) return;
+  if (!(th >= 2020 && th <= 2100)) { kotak.appendChild(buat('div', 'empty-hint', '❌ Isi tahun dulu (2020 sampai 2100).')); return; }
+  const r = uraiLibur(teks, th);
+  if (!r.hasil.size) { kotak.appendChild(buat('div', 'empty-hint', '❌ Tidak ada tanggal yang terbaca. Pastikan ada kolom tanggal seperti "1 Januari" dan keterangannya.')); return; }
+  liburBaru = r.hasil; tombol.disabled = false;
+  kotak.appendChild(buat('b', '', `✅ Terbaca ${r.hasil.size} tanggal libur:`));
+  const daftar = buat('div'); daftar.style.cssText = 'max-height:170px;overflow-y:auto;margin:4px 0;background:#f8fafc;border-radius:8px;padding:6px 10px;';
+  [...r.hasil.entries()].sort().forEach(([t, n]) => daftar.appendChild(buat('div', '', new Date(t + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' + n + (LIBUR_NASIONAL[t] && LIBUR_NASIONAL[t] !== n ? '  (menggantikan: ' + LIBUR_NASIONAL[t] + ')' : ''))));
+  kotak.appendChild(daftar);
+  if (r.peringatan.length) { const w = buat('div', '', '⚠️ Nama hari tidak cocok, kemungkinan tahunnya salah:\n' + r.peringatan.join('\n')); w.style.cssText = 'color:#b45309;white-space:pre-line;margin-top:4px;'; kotak.appendChild(w); }
+  if (r.gagal.length) { const w = buat('div', '', '⚠️ Baris ini tidak terbaca dan dilewati:\n' + r.gagal.join('\n')); w.style.cssText = 'color:#b45309;white-space:pre-line;margin-top:4px;'; kotak.appendChild(w); }
+}
+function simpanLibur() {
+  if (!isAdmin() || !liburBaru) return;
+  BERANDA.libur = { ...(BERANDA.libur || {}), ...Object.fromEntries(liburBaru) };
+  saveBerandaData(); liburBaru = null;
+  document.getElementById('liburTempel').value = ''; bacaLibur(); gambarLiburTersimpan(); renderKalender();
+  toast('✅ Libur nasional disimpan');
+}
+function gambarLiburTersimpan() {
+  const kotak = document.getElementById('liburTersimpan'); kotak.innerHTML = '';
+  const e = Object.entries(BERANDA.libur || {}).sort();
+  if (!e.length) { kotak.appendChild(buat('div', 'empty-hint', 'Belum ada libur tambahan. Libur 2027 sudah bawaan dashboard.')); return; }
+  e.forEach(([t, n]) => {
+    const b = buat('div', 'ka-off-baris');
+    b.appendChild(buat('span', '', new Date(t + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' + n));
+    const x = buat('button', 'edit-btn', '🗑'); x.type = 'button'; x.setAttribute('aria-label', 'Hapus libur ' + t);
+    x.onclick = () => { delete BERANDA.libur[t]; saveBerandaData(); gambarLiburTersimpan(); renderKalender(); bacaLibur(); };
+    b.appendChild(x); kotak.appendChild(b);
+  });
 }
 function bukaEditCatatan(id, tglAwal) {
   if (!isAdmin()) return;
