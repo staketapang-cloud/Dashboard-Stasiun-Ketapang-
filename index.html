@@ -389,6 +389,30 @@ body.anggota .logo-kotak.kosong { display: none; }
 .kal-item { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; background: #f8fafc; border-left: 5px solid #64748b; border-radius: 8px; padding: 10px 12px; margin-top: 8px; font-size: 14px; }
 .kal-item b { font-size: 14.5px; }
 .kal-item small { display: block; color: #475569; margin-top: 4px; font-size: 13px; line-height: 1.5; white-space: pre-line; }
+.per-ringkas { font-size: 12.5px; color: #475569; margin: 4px 0 8px; }
+.per-baris { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: #f8fafc; border-left: 5px solid #94a3b8; border-radius: 8px; padding: 8px 10px; margin-top: 6px; text-align: left; font-family: inherit; cursor: pointer; }
+.per-baris:hover { background: #f1f5f9; }
+.per-baris .siapa { flex: 1; min-width: 0; font-size: 13px; line-height: 1.3; }
+.per-baris .siapa small { display: block; color: #64748b; font-size: 11.5px; }
+.per-baris .kanan { text-align: right; font-size: 11.5px; color: #475569; white-space: nowrap; }
+.per-baris .kanan b { display: block; font-size: 12.5px; }
+.st-merah { border-left-color: #dc2626 !important; } .st-oranye { border-left-color: #ea580c !important; } .st-kuning { border-left-color: #eab308 !important; } .st-hijau { border-left-color: #16a34a !important; }
+.t-merah { color: #dc2626; } .t-oranye { color: #ea580c; } .t-kuning { color: #a16207; } .t-hijau { color: #15803d; }
+.inv-angka { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 8px; }
+.inv-angka button { border: 0; border-radius: 10px; padding: 8px 6px; font-family: inherit; cursor: pointer; text-align: center; background: #f1f5f9; }
+.inv-angka button b { display: block; font-size: 22px; line-height: 1.1; }
+.inv-angka button span { font-size: 11px; color: #475569; }
+.inv-angka .merah { background: #fee2e2; } .inv-angka .merah b { color: #dc2626; }
+.inv-angka .oranye { background: #ffedd5; } .inv-angka .oranye b { color: #ea580c; }
+.inv-angka .hijau { background: #dcfce7; } .inv-angka .hijau b { color: #15803d; }
+.inv-angka button.aktif { outline: 2px solid #4a3fa0; }
+.inv-baris { background: #f8fafc; border-left: 5px solid #94a3b8; border-radius: 8px; padding: 8px 10px; margin-top: 6px; }
+.inv-atas { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; font-size: 13px; }
+.inv-atas small { display: block; color: #64748b; font-size: 11.5px; }
+.inv-bar { height: 5px; background: #e2e8f0; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.inv-bar i { display: block; height: 100%; border-radius: 3px; }
+.f-chip { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-family: inherit; cursor: pointer; color: #475569; }
+.f-chip.aktif { background: #2d2a70; color: #fff; border-color: #2d2a70; }
 .akhir-ka { color: #c8500f; font-weight: 700; }
 .ka-off { margin-top: 10px; font-size: 12px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 8px 10px; }
 .ka-off summary { cursor: pointer; font-weight: 700; color: #475569; }
@@ -616,6 +640,24 @@ header#heroBox p { font-size: 13px; opacity: .95; text-shadow: 0 1px 6px rgba(0,
   </div>
 
   <div class="kpi-grid" id="kpiBeranda"></div>
+
+  <div class="beranda-card" id="kartuPeringatan">
+    <h2><span>⚠️ Peringatan Dokumen</span><span><button type="button" class="btn-ukuran" id="btnPerUkuran" onclick="ubahUkuranPeringatan()"></button></span></h2>
+    <div id="peringatanIsi">
+      <div class="per-ringkas" id="perRingkas"></div>
+      <div class="dinas-geser" id="perFilter" style="justify-content:flex-start;"></div>
+      <div id="perDaftar"></div>
+    </div>
+  </div>
+
+  <div class="beranda-card" id="kartuInventaris">
+    <h2><span>📦 Inventaris &amp; Masa Berlaku</span><span><button type="button" class="btn-ukuran" id="btnInvUkuran" onclick="ubahUkuranInventaris()"></button> <span class="hanya-admin"><button class="edit-btn" onclick="bukaEditBarang()">➕ Barang</button></span></span></h2>
+    <div id="inventarisIsi">
+      <div class="inv-angka" id="invAngka"></div>
+      <div class="dinas-geser" id="invFilter" style="justify-content:flex-start;"></div>
+      <div id="invDaftar"></div>
+    </div>
+  </div>
 
   <div class="beranda-card">
     <h2><span>🔗 Akses Cepat</span><button class="edit-btn" onclick="openBerandaEditor('aksesCepat')">✏️ Kelola</button></h2>
@@ -1119,7 +1161,7 @@ function renderBeranda() {
   bg.style.backgroundImage = BERANDA.hero.gambar ? `url("${BERANDA.hero.gambar}")` : '';
   aturLatar(bg, BERANDA.hero);
 
-  renderInfo(); renderLogo(); renderDinas(); renderJadwal(); renderJalur(); renderKalender();
+  renderInfo(); renderLogo(); renderDinas(); renderJadwal(); renderJalur(); renderKalender(); renderInventaris();
 
 
   const grid = document.getElementById('aksesGrid');
@@ -2630,6 +2672,7 @@ function ringkasan() {
   };
 }
 function renderKPI() {
+  renderPeringatan();
   const r = ringkasan();
   const dekat = r.pensiun.daftar[0]?.p.pensiun;
   const kartu = (jenis, cls, nilai) => `<button type="button" class="kpi ${cls}" onclick="bukaRingkasan('${jenis}')">
@@ -2929,7 +2972,7 @@ function detak() {
   document.getElementById('jamTanggal').textContent = kini.toLocaleDateString('id-ID', { ...z, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   if (tanggalTampil && (tanggalTampil !== hariDinas() || sifTampil !== sifSekarang())) renderDinas();
   if (tanggalTampil) renderSedang();
-  if (tanggalTampil && tandaAgenda !== hariWIB()) { tandaAgenda = hariWIB(); renderKalender(); }
+  if (tanggalTampil && tandaAgenda !== hariWIB()) { tandaAgenda = hariWIB(); renderKalender(); renderInventaris(); renderPeringatan(); }
   if (tandaJadwal && tandaJadwal !== jamWIB()) renderJadwal();
 }
 const tautanSah = u => /^https?:\/\//i.test(String(u || '').trim());
@@ -3733,11 +3776,11 @@ function tutupUbah() { document.getElementById('ubahModal').classList.remove('ac
 function kirimUbah(event) {
   event.preventDefault();
   if (!isAdmin() || !simpanUbah || simpanUbah() === false) return;
-  tutupUbah(); saveBerandaData(); renderJadwal(); renderJalur(); renderKalender(); toast('✅ Tersimpan');
+  tutupUbah(); saveBerandaData(); renderJadwal(); renderJalur(); renderKalender(); renderInventaris(); toast('✅ Tersimpan');
 }
 function klikHapusUbah() {
   if (!isAdmin() || !hapusUbah || !confirm('Hapus data ini?')) return;
-  hapusUbah(); tutupUbah(); saveBerandaData(); renderJadwal(); renderJalur(); renderKalender();
+  hapusUbah(); tutupUbah(); saveBerandaData(); renderJadwal(); renderJalur(); renderKalender(); renderInventaris();
 }
 function bukaEditKA(id) {
   const lama = (BERANDA.jadwal || []).find(k => k.id === id);
@@ -3931,6 +3974,103 @@ function simpanImpor() {
   saveBerandaData(); tutupImpor(); renderJadwal(); renderJalur(); toast('✅ Disimpan');
 }
 
+// ============================================================
+// PERINGATAN DOKUMEN (smartcard + tanda kecakapan) dan INVENTARIS
+// ============================================================
+const selisihHari = tgl => Math.round((new Date(tgl + 'T00:00:00') - new Date(hariWIB() + 'T00:00:00')) / 86400000);
+// tingkat: merah = sudah lewat, oranye = 90 hari ke depan, kuning = sampai 12 bulan, hijau = aman
+const tingkatSisa = n => n < 0 ? 'merah' : n <= 90 ? 'oranye' : n <= 365 ? 'kuning' : 'hijau';
+const teksSisa = n => n < 0 ? 'Lewat ' + (-n) + ' hari' : n === 0 ? 'Berakhir hari ini' : n + ' hari lagi';
+let perFilter = 'semua', perSemua = false, perRingkas = false, invFilter = 'semua', invKat = 'semua', invRingkas = false;
+try { perRingkas = localStorage.getItem('per_ringkas') === '1'; invRingkas = localStorage.getItem('inv_ringkas') === '1'; } catch (e) {}
+function ubahUkuranPeringatan() { perRingkas = !perRingkas; try { localStorage.setItem('per_ringkas', perRingkas ? '1' : '0'); } catch (e) {} renderPeringatan(); }
+function ubahUkuranInventaris() { invRingkas = !invRingkas; try { localStorage.setItem('inv_ringkas', invRingkas ? '1' : '0'); } catch (e) {} renderInventaris(); }
+function dokPeringatan() {
+  const hasil = [];
+  DATA.forEach(p => {
+    if (p.sertifikasiTgl && selisihHari(p.sertifikasiTgl) <= 365) hasil.push({ p, jenis: 'Smartcard', tgl: p.sertifikasiTgl });
+    if (p.kecakapanTgl && selisihHari(p.kecakapanTgl) <= 365) hasil.push({ p, jenis: 'Tanda kecakapan', tgl: p.kecakapanTgl });
+  });
+  return hasil.map(x => ({ ...x, sisa: selisihHari(x.tgl) })).sort((a, b) => a.tgl.localeCompare(b.tgl) || a.p.nama.localeCompare(b.p.nama));
+}
+function renderPeringatan() {
+  const kartu = document.getElementById('kartuPeringatan'); if (!kartu) return;
+  document.getElementById('peringatanIsi').hidden = perRingkas;
+  document.getElementById('btnPerUkuran').textContent = perRingkas ? '🔼 Maximize' : '🔽 Minimize';
+  const semua = dokPeringatan(), lewat = semua.filter(x => x.sisa < 0).length;
+  const dekat = semua.filter(x => x.sisa >= 0 && x.sisa <= 90).length, setahun = semua.length - lewat - dekat;
+  if (perRingkas) return;
+  document.getElementById('perRingkas').textContent = semua.length
+    ? `🔴 ${lewat} sudah lewat · 🟠 ${dekat} habis dalam 90 hari · 🟡 ${setahun} habis dalam 12 bulan`
+    : '✅ Tidak ada smartcard atau tanda kecakapan yang lewat atau habis dalam 12 bulan ke depan.';
+  const f = document.getElementById('perFilter'); f.innerHTML = '';
+  [['semua', 'Semua'], ['Smartcard', 'Smartcard'], ['Tanda kecakapan', 'Tanda kecakapan']].forEach(([k, n]) => {
+    const b = buat('button', 'f-chip' + (perFilter === k ? ' aktif' : ''), n + ' (' + (k === 'semua' ? semua.length : semua.filter(x => x.jenis === k).length) + ')'); b.type = 'button';
+    b.onclick = () => { perFilter = k; perSemua = false; renderPeringatan(); }; f.appendChild(b);
+  });
+  const daftar = semua.filter(x => perFilter === 'semua' || x.jenis === perFilter), isi = document.getElementById('perDaftar'); isi.innerHTML = '';
+  daftar.slice(0, perSemua ? 500 : 6).forEach(x => {
+    const t = tingkatSisa(x.sisa), b = buat('button', 'per-baris st-' + t); b.type = 'button';
+    const kiri = buat('div', 'siapa'); kiri.appendChild(buat('b', '', x.p.nama)); kiri.appendChild(buat('small', '', x.jenis + ' · ' + x.p.jabatan));
+    const kanan = buat('div', 'kanan'); kanan.appendChild(buat('b', 't-' + t, teksSisa(x.sisa))); kanan.appendChild(buat('span', '', tampilTanggal(x.tgl)));
+    b.append(kiri, kanan); b.onclick = () => bukaGaleri(x.p.id); isi.appendChild(b);
+  });
+  if (daftar.length > 6) { const m = buat('button', 'f-chip', perSemua ? 'Tampilkan lebih sedikit' : `Tampilkan semua (${daftar.length})`); m.type = 'button'; m.style.marginTop = '8px'; m.onclick = () => { perSemua = !perSemua; renderPeringatan(); }; isi.appendChild(m); }
+}
+// ---------- inventaris ----------
+const KAT_INV = ['APAR / Pemadam', 'Komunikasi', 'Peralatan sinyal & wesel', 'Perlengkapan petugas', 'Lainnya'];
+const inventarisAll = () => BERANDA.inventaris || [];
+function renderInventaris() {
+  const kartu = document.getElementById('kartuInventaris'); if (!kartu) return;
+  document.getElementById('inventarisIsi').hidden = invRingkas;
+  document.getElementById('btnInvUkuran').textContent = invRingkas ? '🔼 Maximize' : '🔽 Minimize';
+  if (invRingkas) return;
+  const semua = inventarisAll().map(b => ({ ...b, sisa: b.berlaku ? selisihHari(b.berlaku) : null }));
+  const gol = b => b.sisa === null ? 'hijau' : b.sisa < 0 ? 'merah' : b.sisa <= 90 ? 'oranye' : 'hijau';
+  const hit = g => semua.filter(b => gol(b) === g).length;
+  const angka = document.getElementById('invAngka'); angka.innerHTML = '';
+  [['merah', '🔴', 'Sudah lewat'], ['oranye', '🟠', 'Habis ≤ 90 hari'], ['hijau', '🟢', 'Aman']].forEach(([g, ik, n]) => {
+    const b = buat('button', g + (invFilter === g ? ' aktif' : '')); b.type = 'button';
+    b.appendChild(buat('b', '', String(hit(g)))); b.appendChild(buat('span', '', ik + ' ' + n));
+    b.onclick = () => { invFilter = invFilter === g ? 'semua' : g; renderInventaris(); }; angka.appendChild(b);
+  });
+  const f = document.getElementById('invFilter'); f.innerHTML = '';
+  const kats = ['semua', ...new Set([...KAT_INV, ...semua.map(b => b.kat).filter(Boolean)])].filter(k => k === 'semua' || semua.some(b => b.kat === k));
+  kats.forEach(k => { const c = buat('button', 'f-chip' + (invKat === k ? ' aktif' : ''), k === 'semua' ? 'Semua kategori' : k); c.type = 'button'; c.onclick = () => { invKat = k; renderInventaris(); }; f.appendChild(c); });
+  const daftar = semua.filter(b => (invFilter === 'semua' || gol(b) === invFilter) && (invKat === 'semua' || b.kat === invKat))
+    .sort((a, b) => (a.sisa === null) - (b.sisa === null) || (a.sisa ?? 0) - (b.sisa ?? 0) || a.nama.localeCompare(b.nama));
+  const isi = document.getElementById('invDaftar'); isi.innerHTML = '';
+  if (!daftar.length) isi.appendChild(buat('div', 'empty-hint', semua.length ? 'Tidak ada barang pada pilihan ini.' : 'Belum ada barang. Admin bisa menambahkannya lewat tombol ➕ Barang.'));
+  daftar.forEach(b => {
+    const t = b.sisa === null ? '' : gol(b), baris = buat('div', 'inv-baris' + (t ? ' st-' + t : ''));
+    const atas = buat('div', 'inv-atas'), kiri = buat('div');
+    kiri.appendChild(buat('b', '', b.nama));
+    kiri.appendChild(buat('small', '', [b.kat, b.lokasi, b.seri ? 'No. ' + b.seri : ''].filter(Boolean).join(' · ') + (b.ket ? ' — ' + b.ket : '')));
+    const kanan = buat('div', 'kanan'); kanan.style.cssText = 'text-align:right;white-space:nowrap;font-size:11.5px;color:#475569;';
+    if (b.sisa === null) kanan.appendChild(buat('span', '', 'Tanpa masa berlaku'));
+    else { kanan.appendChild(buat('b', 't-' + t, teksSisa(b.sisa))); kanan.appendChild(buat('div', '', tampilTanggal(b.berlaku))); }
+    if (isAdmin()) { const e = buat('button', 'edit-btn', '✏️'); e.type = 'button'; e.setAttribute('aria-label', 'Ubah ' + b.nama); e.onclick = () => bukaEditBarang(b.id); kanan.appendChild(e); }
+    atas.append(kiri, kanan); baris.appendChild(atas);
+    if (b.sisa !== null) { const bar = buat('div', 'inv-bar'), i = buat('i'); i.style.width = Math.max(3, Math.min(100, b.sisa / 365 * 100)) + '%'; i.style.background = { merah: '#dc2626', oranye: '#ea580c', kuning: '#eab308', hijau: '#16a34a' }[t]; bar.appendChild(i); baris.appendChild(bar); }
+    isi.appendChild(baris);
+  });
+}
+function bukaEditBarang(id) {
+  if (!isAdmin()) return;
+  const lama = inventarisAll().find(b => b.id === id), b = lama || { nama: '', kat: KAT_INV[0], lokasi: '', seri: '', berlaku: '', ket: '' };
+  bukaUbah(lama ? 'Ubah barang' : 'Tambah barang', [
+    { id: 'nama', label: 'Nama barang', nilai: b.nama },
+    { id: 'kat', label: 'Kategori', pilihan: KAT_INV, nilai: b.kat },
+    { id: 'lokasi', label: 'Lokasi (boleh kosong)', nilai: b.lokasi },
+    { id: 'seri', label: 'Nomor seri (boleh kosong)', nilai: b.seri },
+    { id: 'berlaku', label: 'Berlaku sampai (tanggal, kosong = tanpa masa berlaku)', jenis: 'date', nilai: b.berlaku },
+    { id: 'ket', label: 'Keterangan (boleh kosong)', nilai: b.ket }
+  ], v => {
+    if (!v.nama) { alert('Isi nama barang.'); return false; }
+    const baru = { id: lama ? lama.id : 'brg' + Date.now(), ...v };
+    BERANDA.inventaris = [...inventarisAll().filter(x => x.id !== baru.id), baru];
+  }, lama ? () => { BERANDA.inventaris = inventarisAll().filter(x => x.id !== lama.id); } : null);
+}
 // ============================================================
 // KALENDER & CATATAN PENTING (diisi admin)
 // ============================================================
