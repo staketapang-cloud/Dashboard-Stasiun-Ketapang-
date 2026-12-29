@@ -805,6 +805,22 @@ html.gelap #bottomNav { filter: invert(1) hue-rotate(180deg); }
   .lp-grid { grid-template-columns: 1fr; }
 }
 body.tv-aktif .bottom-nav { display: none !important; }
+
+/* ===== TAHAP 2B: kartu Halaman Awal dipindah ke menu (khusus HP) ===== */
+.cuaca-mini { display: none; }
+@media (max-width: 900px) {
+  .cuaca-mini { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: #fff; border: 1px solid var(--garis); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(20,43,69,.04), 0 6px 16px rgba(20,43,69,.06); cursor: pointer; color: var(--teks); min-height: 58px; }
+  .cuaca-mini[hidden] { display: none; }
+  .cuaca-mini .ik { font-size: 30px; line-height: 1; }
+  .cuaca-mini .tx { flex: 1; min-width: 0; }
+  .cuaca-mini .tx b { font-size: 20px; color: var(--p1); }
+  .cuaca-mini .tx small { display: block; font-size: 11.5px; color: var(--teks2); margin-top: 2px; }
+  .cuaca-mini .panah { color: var(--teks2); font-size: 20px; }
+  .cuaca-mini.kuning { border-color: var(--amber); background: #FFF8EA; }
+  .cuaca-mini.merah { border-color: var(--merah); background: #FDECEC; }
+  .cuaca-mini .wsp { display: block; font-size: 11.5px; font-weight: 700; margin-top: 2px; color: #b9770e; }
+  .cuaca-mini.merah .wsp { color: var(--merah); }
+}
 </style>
 </head>
 <body>
@@ -878,6 +894,8 @@ body.tv-aktif .bottom-nav { display: none !important; }
     <h2><span>🚦 Status Keberangkatan dari Ketapang</span></h2>
     <div id="statusKA" aria-live="polite"></div>
   </div>
+
+  <button type="button" class="cuaca-mini" id="cuacaMini" hidden onclick="keKartu('kartuCuaca')" aria-label="Buka cuaca lengkap"></button>
 
   <div class="beranda-card" id="kartuJadwal">
     <h2><span>🕒 Jadwal Kedatangan &amp; Keberangkatan KA</span><span><button type="button" class="btn-ukuran" id="btnUkuran" onclick="ubahUkuranJadwal()"></button> <span class="hanya-admin"><button class="edit-btn" onclick="bukaImpor()">📥 Impor Excel</button> <button class="edit-btn" onclick="bukaEditKA()">➕ Tambah KA</button></span></span></h2>
@@ -1051,18 +1069,26 @@ body.tv-aktif .bottom-nav { display: none !important; }
 <div class="tab-page" id="page-operasional">
   <div class="hal-judul"><h2>Operasional</h2><p>Jadwal KA, petugas, jalur, dan pemantauan harian.</p></div>
   <div id="operasionalIsi"></div>
+  <div class="grup-judul">Jadwal dan pemantauan</div>
+  <div id="operasionalKartu"></div>
 </div>
 <div class="tab-page" id="page-notifikasi">
   <div class="hal-judul"><h2>Notifikasi</h2><p>Pengingat otomatis dari data yang tersimpan di dashboard.</p></div>
   <div id="notifIsi"></div>
+  <div class="grup-judul">Dokumen dan inventaris</div>
+  <div id="notifKartu"></div>
 </div>
 <div class="tab-page" id="page-laporan">
   <div class="hal-judul"><h2>Laporan</h2><p>Ringkasan dari data yang benar-benar ada di dashboard.</p></div>
+  <div id="laporanKpi" style="margin-bottom:14px"></div>
   <div id="laporanIsi"></div>
+  <div class="grup-judul">Kalender dan catatan</div>
+  <div id="laporanKartu"></div>
 </div>
 <div class="tab-page" id="page-lainnya">
   <div class="hal-judul"><h2>Lainnya</h2><p>Semua menu tambahan dan pengaturan.</p></div>
   <div id="lainnyaIsi"></div>
+  <div id="lainnyaKartu"></div>
 </div>
 <div class="tab-page" id="page-dinamis">
   <div class="box">
@@ -1417,7 +1443,7 @@ body.tv-aktif .bottom-nav { display: none !important; }
   </div>
 </div>
 
-<footer class="tanda-air">© 2026 · Dirancang &amp; dikembangkan oleh <b>BURCU56549</b> · Stasiun Ketapang · <span id="versiAplikasi">Versi 45 (27 Des 2026)</span></footer>
+<footer class="tanda-air">© 2026 · Dirancang &amp; dikembangkan oleh <b>BURCU56549</b> · Stasiun Ketapang · <span id="versiAplikasi">Versi 46 (27 Des 2026)</span></footer>
 
 <div class="login-box" id="loginBox">
   <div class="panel">
@@ -3426,13 +3452,42 @@ function ikonSvg(nama, u) {
   };
   return `<svg viewBox="0 0 24 24" width="${u || 22}" height="${u || 22}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${D[nama] || ''}</svg>`;
 }
+
+// ---------- letak kartu: di HP kartu Halaman Awal dipindah ke menu masing-masing ----------
+const PINDAH_HP = { operasionalKartu: ['kartuJadwal', 'kartuDinas', 'kartuCuaca', 'kartuNataru'], notifKartu: ['kartuPeringatan', 'kartuInventaris'], laporanKartu: ['kartuKalender'], laporanKpi: ['kpiBeranda'], lainnyaKartu: ['kartuQR'] };
+const jejakKartu = {};
+function aturLetakKartu() {
+  const hp = window.matchMedia('(max-width: 900px)').matches;
+  Object.entries(PINDAH_HP).forEach(([tujuan, ids]) => ids.forEach(id => {
+    const el = document.getElementById(id), box = document.getElementById(tujuan); if (!el || !box) return;
+    if (hp && el.parentNode !== box) {
+      if (!jejakKartu[id]) { const m = document.createComment('kartu:' + id); el.parentNode.insertBefore(m, el); jejakKartu[id] = m; }
+      box.appendChild(el);
+    } else if (!hp && jejakKartu[id] && el.parentNode === box) jejakKartu[id].parentNode.insertBefore(el, jejakKartu[id]);
+  }));
+}
+aturLetakKartu();
+try { window.matchMedia('(max-width: 900px)').addEventListener('change', aturLetakKartu); } catch (e) {}
+function renderCuacaMini(o) {
+  const m = document.getElementById('cuacaMini'); if (!m) return;
+  if (!o) { m.hidden = true; return; }
+  m.hidden = false; m.innerHTML = '';
+  const [ik, ket] = kodeCuaca(o.c.weather_code), w = o.waspada.length;
+  m.className = 'cuaca-mini' + (w ? (o.waspada.some(x => x[0] === 'merah') ? ' merah' : ' kuning') : '');
+  m.appendChild(buat('span', 'ik', ik));
+  const tx = buat('span', 'tx'); tx.appendChild(buat('b', '', Math.round(o.c.temperature_2m) + '°C'));
+  tx.appendChild(buat('small', '', 'Ketapang · ' + ket + (o.tinggi ? ' · 🌊 ' + o.gel.toFixed(1) + ' m (' + o.tinggi[0] + ')' : '')));
+  if (w) tx.appendChild(buat('span', 'wsp', '⚠️ ' + w + ' peringatan 12 jam ke depan'));
+  m.appendChild(tx); m.appendChild(buat('span', 'panah', '›'));
+}
 function tandaiBottomNav(page) {
   const peta = { beranda: 'beranda', operasional: 'operasional', jalur: 'operasional', emplasemen: 'operasional', notifikasi: 'notifikasi', laporan: 'laporan' };
   const aktif = peta[page] || 'lainnya';
   document.querySelectorAll('#bottomNav button').forEach(b => { const on = b.dataset.bn === aktif; b.classList.toggle('active', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
 function keKartu(id) {
-  switchPage('beranda');
+  const asal = document.getElementById(id), hal = asal && asal.closest('.tab-page');
+  switchPage(hal ? hal.id.replace('page-', '') : 'beranda');
   setTimeout(() => {
     const el = document.getElementById(id);
     if (!el || el.hidden) { toast('Kartu ini belum tersedia atau belum diisi'); return; }
@@ -3458,22 +3513,9 @@ function gambarUbin(wadah, grup, dua) {
 const sudahMasuk = () => document.getElementById('btnKeluar').style.display === 'inline-block';
 function renderOperasional() {
   gambarUbin(document.getElementById('operasionalIsi'), [
-    { judul: 'Kereta api dan petugas', isi: [
-      { ik: 'train', t: 'Jadwal KA', s: 'Datang dan berangkat', f: () => keKartu('kartuJadwal') },
-      { ik: 'signal', t: 'Status Keberangkatan', s: 'KA berikutnya dari Ketapang', f: () => keKartu('kartuStatusKA') },
-      { ik: 'users', t: 'Berdinas Hari Ini', s: 'Roster pagi, siang, malam', f: () => keKartu('kartuDinas') },
-      { ik: 'clock', t: 'Sedang Dinas', s: 'Petugas saat ini', f: () => keKartu('sedangDinas') }
-    ] },
     { judul: 'Sarana dan prasarana', isi: [
       { ik: 'map', t: 'Emplasemen', s: 'Denah dan jalur', f: () => switchPage('emplasemen') },
-      { ik: 'route', t: 'Data Jalur', s: 'Jalur dan wesel', f: () => switchPage('jalur') },
-      { ik: 'box', t: 'Inventaris', s: 'Masa berlaku barang', f: () => keKartu('kartuInventaris') }
-    ] },
-    { judul: 'Pemantauan', isi: [
-      { ik: 'cloud', t: 'Cuaca dan Gelombang', s: 'Prakiraan Ketapang', f: () => keKartu('kartuCuaca') },
-      { ik: 'trend', t: 'Program dan Realisasi', s: 'Volume penumpang KTG', f: () => keKartu('kartuNataru') },
-      { ik: 'calendar', t: 'Kalender dan Catatan', s: 'Agenda dan libur', f: () => keKartu('kartuKalender') },
-      { ik: 'alert', t: 'Peringatan Dokumen', s: 'Smartcard dan kecakapan', f: () => keKartu('kartuPeringatan') }
+      { ik: 'route', t: 'Data Jalur', s: 'Jalur dan wesel', f: () => switchPage('jalur') }
     ] }
   ], true);
 }
@@ -4902,6 +4944,7 @@ function renderCuaca() {
   const kartu = document.getElementById('kartuCuaca'); if (!kartu) return;
   const isi = document.getElementById('cuacaIsi'), o = olahCuaca();
   kartu.hidden = !o && !cuacaMuat && !cuacaGalat;
+  renderCuacaMini(o);
   document.getElementById('btnCuacaUkuran').textContent = cuacaRingkas ? '🔼 Maximize' : '🔽 Minimize';
   document.getElementById('btnCuacaMuat').disabled = cuacaMuat;
   isi.hidden = cuacaRingkas; if (cuacaRingkas) return;
