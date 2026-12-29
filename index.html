@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Dashboard Stasiun Ketapang</title>
+<script>try{var sp=localStorage.getItem("sidebar_pilihan");if(sp==="kecil"||(sp!=="buka"&&window.innerWidth<1100))document.documentElement.classList.add("side-kecil")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -831,6 +832,50 @@ body.tv-aktif .bottom-nav { display: none !important; }
 #operasionalKartu > .beranda-card { display: none; }
 #operasionalKartu > .beranda-card.sub-aktif { display: block; }
 #operasionalKartu > .beranda-card.sub-aktif[hidden] { display: none; }
+
+/* ===== TAHAP 3: SIDEBAR KOMPUTER, HEADER, TABEL ===== */
+:root { --sidew: 248px; }
+html.side-kecil { --sidew: 76px; }
+.side-merek, .side-grup, .side-ukuran, .btn-lonceng { display: none; }
+@media (min-width: 901px) {
+  body { padding-left: calc(var(--sidew) + 24px); padding-right: 24px; transition: padding-left .2s; }
+  .main-nav { position: fixed; left: 0; top: 0; bottom: 0; width: var(--sidew); margin: 0; border-radius: 0; padding: 14px 12px; gap: 4px; flex-direction: column; align-items: stretch; background: linear-gradient(180deg, #142B45, #1b3552); box-shadow: 4px 0 18px rgba(20,43,69,.18); z-index: 70; overflow: hidden; transition: width .2s; }
+  .side-merek { display: flex; align-items: center; gap: 10px; padding: 4px 6px 14px; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: 8px; color: #fff; }
+  .sm-logo { width: 38px; height: 38px; border-radius: 10px; background: var(--aksen); color: var(--aksen-teks); display: flex; align-items: center; justify-content: center; flex: none; }
+  .sm-teks { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; white-space: nowrap; }
+  .sm-teks b { font-size: 14px; font-weight: 800; } .sm-teks small { font-size: 11px; color: #b8c7d9; }
+  .main-nav .menu-list { flex: 1; min-height: 0; flex-direction: column; flex-wrap: nowrap; gap: 1px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+  .main-nav .menu-list button, .main-nav .menu-list .menu-ekstra { display: flex !important; align-items: center; gap: 12px; width: 100%; flex: none; text-align: left; padding: 8px 10px; min-height: 38px; border-radius: 10px; background: transparent; color: #d3deea; font-size: 13.5px; font-weight: 600; box-shadow: none; position: relative; overflow: hidden; }
+  .main-nav .menu-list button[hidden], .main-nav .menu-list .menu-ekstra[hidden], .main-nav .menu-list .hanya-hp { display: none !important; }
+  .main-nav .menu-list button .mi { margin: 0; flex: none; display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; }
+  .main-nav .menu-list button .mi svg { width: 20px; height: 20px; }
+  .main-nav .menu-list button .mt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .main-nav .menu-list button:hover { background: rgba(255,255,255,.09); color: #fff; }
+  .main-nav .menu-list button:focus-visible, .side-ukuran:focus-visible { outline: 3px solid var(--aksen); outline-offset: -2px; }
+  .main-nav .menu-list button.active { background: rgba(255,255,255,.13); color: var(--aksen); }
+  .main-nav .menu-list button.active::before { content: ''; position: absolute; left: 0; top: 9px; bottom: 9px; width: 4px; border-radius: 0 4px 4px 0; background: var(--aksen); }
+  .main-nav .menu-list .menu-merah { color: #ffb4b4; }
+  .side-grup { display: block; font-size: 10.5px; letter-spacing: .8px; font-weight: 700; color: #8fa5bd; padding: 11px 10px 3px; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+  .side-ukuran { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); color: #fff; border-radius: 10px; padding: 10px; cursor: pointer; font-weight: 600; font-size: 12.5px; min-height: 44px; min-width: 0; flex: none; }
+  .side-ukuran:hover { background: rgba(255,255,255,.14); }
+  html.side-kecil .sm-teks, html.side-kecil .main-nav .menu-list button .mt { display: none; }
+  html.side-kecil .side-merek { justify-content: center; padding-left: 0; padding-right: 0; }
+  html.side-kecil .main-nav .menu-list button { justify-content: center; padding: 10px 0; }
+  html.side-kecil .side-grup { font-size: 0; padding: 8px 0 0; margin: 6px 14px 4px; border-top: 1px solid rgba(255,255,255,.14); }
+  html.side-kecil .side-ukuran { padding: 10px 0; }
+  html.side-kecil .side-ukuran .sm-teks { display: none; }
+  header#heroBox { min-height: 190px; }
+  body.di-lain header#heroBox { min-height: 96px; }
+  .btn-lonceng { display: inline-flex; position: relative; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.14); color: #fff; cursor: pointer; vertical-align: middle; margin-right: 6px; }
+  .btn-lonceng:hover { background: rgba(255,255,255,.24); }
+  .btn-lonceng i { position: absolute; top: -6px; right: -6px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: var(--merah); color: #fff; font-style: normal; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; box-sizing: content-box; line-height: 1; }
+  .btn-lonceng i[hidden] { display: none; }
+  .tabel-ka th { font-size: 11px; letter-spacing: .4px; text-transform: uppercase; padding: 10px 10px; }
+  .tabel-ka td { padding: 11px 10px; }
+  .tabel-ka tbody tr:hover td { background: #F7F9FC; }
+}
+html.gelap .main-nav, html.gelap .btn-lonceng i { filter: invert(1) hue-rotate(180deg); }
+.tema-pilih button.aktif { outline: 2px solid var(--p1); }
 </style>
 </head>
 <body>
@@ -846,36 +891,42 @@ body.tv-aktif .bottom-nav { display: none !important; }
     <button type="button" class="logo-kotak kosong" id="logoKotak" onclick="pilihLogo()" title="Logo (klik untuk mengganti, khusus admin)"><img id="logoImg" alt="Logo PT KAI" style="display:none"><span id="logoKosong">＋ Pasang logo KAI</span></button>
     <input type="file" id="logoBerkas" accept="image/png,image/jpeg" style="display:none" onchange="handleLogoUpload(event)">
     <div><div class="jam-digital" id="jamDigital">--:--:--</div><div class="jam-tanggal" id="jamTanggal"></div></div>
-    <div><span class="chip-user" id="chipUser" hidden><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="cu-email"></span><b class="cu-peran"></b></span><span class="saved" id="lastSaved">💾 Tersimpan otomatis</span><button id="btnTampilan" type="button" onclick="bukaTampilan()">🎨 Tampilan</button><button id="btnAkses" onclick="bukaAkses()">🔐 Kelola Akses</button><button id="btnKeluar" onclick="keluar()">Keluar</button></div>
+    <div><button type="button" class="btn-lonceng" id="btnLonceng" onclick="switchPage('notifikasi')" aria-label="Notifikasi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i id="lencanaHeader" hidden></i></button><span class="chip-user" id="chipUser" hidden><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="cu-email"></span><b class="cu-peran"></b></span><span class="saved" id="lastSaved">💾 Tersimpan otomatis</span><button id="btnTampilan" type="button" onclick="bukaTampilan()">🎨 Tampilan</button><button id="btnAkses" onclick="bukaAkses()">🔐 Kelola Akses</button><button id="btnKeluar" onclick="keluar()">Keluar</button></div>
   </div>
 </header>
 
 <!-- NAV UTAMA -->
-<nav class="main-nav" id="mainNav">
+<nav class="main-nav" id="mainNav" aria-label="Menu utama">
+  <div class="side-merek"><span class="sm-logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM5 11h14M9 14h.01M15 14h.01M8 21l2-3M16 21l-2-3"/></svg></span><span class="sm-teks"><b>Stasiun Ketapang</b><small>PT KAI (Persero)</small></span></div>
   <button type="button" id="btnMenu" aria-expanded="false" aria-controls="menuList" onclick="bukaMenu()">☰ Menu</button>
   <span id="judulHalaman">Halaman Awal</span>
   <div class="menu-latar" id="menuLatar" onclick="bukaMenu(false)"></div>
   <div class="menu-list" id="menuList">
     <div class="menu-kepala"><b>🚆 Menu</b><span role="button" tabindex="0" aria-label="Tutup menu" onclick="bukaMenu(false)">✕</span></div>
     <button class="active" data-page="beranda" onclick="switchPage('beranda')">🏠 Halaman Awal</button>
-    <button data-page="struktur" onclick="switchPage('struktur')">🏢 Struktur Organisasi</button>
-    <button data-page="emplasemen" onclick="switchPage('emplasemen')">🗺️ Emplasemen</button>
-    <button data-page="jalur" onclick="switchPage('jalur')">🛤️ Data Jalur</button>
-    <button data-page="sop" onclick="switchPage('sop')">📋 SOP</button>
-    <button data-page="dinamis" onclick="switchPage('dinamis')">➕ Dinamis</button>
-    <button data-page="sekitar" onclick="switchPage('sekitar')">📍 Sekitar Stasiun</button>
     <button data-page="notifikasi" onclick="switchPage('notifikasi')">🔔 Notifikasi</button>
     <button data-page="laporan" onclick="switchPage('laporan')">📊 Laporan</button>
     <button data-page="operasional" class="hanya-hp" onclick="switchPage('operasional')">🚆 Operasional</button>
     <button data-page="lainnya" class="hanya-hp" onclick="switchPage('lainnya')">☰ Lainnya</button>
-    <button type="button" onclick="bukaKontak()">📞 Nomor Penting</button>
+    <div class="side-grup">Kepegawaian</div>
+    <button data-page="struktur" onclick="switchPage('struktur')">🏢 Struktur Organisasi</button>
+    <div class="side-grup">Sarana dan prasarana</div>
+    <button data-page="emplasemen" onclick="switchPage('emplasemen')">🗺️ Emplasemen</button>
+    <button data-page="jalur" onclick="switchPage('jalur')">🛤️ Data Jalur</button>
+    <div class="side-grup">Dokumen</div>
+    <button data-page="sop" onclick="switchPage('sop')">📋 SOP</button>
+    <div class="side-grup">Informasi</div>
+    <button data-page="sekitar" onclick="switchPage('sekitar')">📍 Sekitar Stasiun</button>
+    <button type="button" id="mxKontak" onclick="bukaKontak()">📞 Nomor Penting</button>
+    <button data-page="dinamis" onclick="switchPage('dinamis')">➕ Dinamis</button>
     <button type="button" id="btnPasang" onclick="pasangAplikasi()" hidden>📲 Pasang di HP</button>
-    <div class="menu-sekat">Pengaturan</div>
+    <div class="side-grup">Pengaturan</div>
     <button type="button" class="menu-ekstra" id="mxTampilan" onclick="bukaTampilan()">🎨 Tampilan</button>
     <button type="button" class="menu-ekstra" id="mxAkses" onclick="bukaAkses()" hidden>🔐 Kelola Akses</button>
     <button type="button" class="menu-ekstra" id="mxTV" onclick="mulaiTV()">📺 Mode TV</button>
     <button type="button" class="menu-ekstra menu-merah" id="mxKeluar" onclick="keluar()" hidden>🚪 Keluar</button>
   </div>
+  <button type="button" class="side-ukuran" id="btnSideUkuran" onclick="ubahSidebar()" aria-label="Perkecil menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="sideAnak" d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg><span class="sm-teks" id="sideTeks">Perkecil menu</span></button>
 </nav>
 <button type="button" class="fab-menu" id="fabMenu" onclick="bukaMenu()" aria-label="Buka menu utama">☰<span>MENU</span></button>
 <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi utama">
@@ -1399,7 +1450,9 @@ body.tv-aktif .bottom-nav { display: none !important; }
       <div class="tema-pilih" id="temaPilih"></div>
       <b style="font-size:13px;">Mode</b>
       <div class="tema-pilih" id="modePilih"></div>
-      <small style="display:block;color:#64748b;font-size:11px;margin-bottom:12px;">Pilihan ini hanya berlaku di perangkat Anda sendiri.</small>
+      <b style="font-size:13px;">Menu samping (komputer)</b>
+      <div class="tema-pilih" id="sidePilih"></div>
+      <small style="display:block;color:#64748b;font-size:11px;margin-bottom:12px;">Pilihan ini hanya berlaku di perangkat Anda sendiri. Di HP, menu memakai navigasi bawah.</small>
       <b style="font-size:13px;">📺 Mode Layar TV: kartu yang ditampilkan</b>
       <div id="tvPilihKartu" style="display:grid;gap:6px;margin:8px 0;"></div>
       <div class="input-baris"><label>Ganti kartu tiap <select id="tvDurasi" onchange="simpanPilihanTV()"><option value="8">8 detik</option><option value="15">15 detik</option><option value="30">30 detik</option><option value="60">60 detik</option></select></label></div>
@@ -1456,7 +1509,7 @@ body.tv-aktif .bottom-nav { display: none !important; }
   </div>
 </div>
 
-<footer class="tanda-air">© 2026 · Dirancang &amp; dikembangkan oleh <b>BURCU56549</b> · Stasiun Ketapang · <span id="versiAplikasi">Versi 47 (29 Des 2026)</span></footer>
+<footer class="tanda-air">© 2026 · Dirancang &amp; dikembangkan oleh <b>BURCU56549</b> · Stasiun Ketapang · <span id="versiAplikasi">Versi 48 (29 Des 2026)</span></footer>
 
 <div class="login-box" id="loginBox">
   <div class="panel">
@@ -1579,7 +1632,7 @@ function switchPage(page) {
   document.querySelectorAll('#mainNav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
   document.querySelectorAll('.tab-page').forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
   const pilihan = document.querySelector(`#mainNav [data-page="${page}"]`);
-  if (pilihan) document.getElementById('judulHalaman').textContent = pilihan.textContent;
+  if (pilihan) document.getElementById('judulHalaman').textContent = pilihan.textContent.trim();
   bukaMenu(false);
   document.body.classList.toggle('di-lain', page !== 'beranda');
   tandaiBottomNav(page);
@@ -3460,6 +3513,10 @@ function ikonSvg(nama, u) {
     clip: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
     upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+    chart: '<path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-4"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     train: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14"/><path d="M9 14h.01M15 14h.01"/><path d="m8 21 2-4M16 21l-2-4"/>',
     signal: '<rect x="3" y="3" width="18" height="12" rx="2"/><path d="M7 20l2-5M17 20l-2-5M3 10h18"/>'
   };
@@ -3613,6 +3670,7 @@ function segarkanLencana() {
   let n = 0; try { const k = kumpulPengingat(); n = k.dok.length + k.inv.length; } catch (e) {}
   el.hidden = !n; el.textContent = n > 99 ? '99+' : String(n);
   el.setAttribute('aria-label', n + ' pengingat');
+  const h = document.getElementById('lencanaHeader'); if (h) { h.hidden = !n; h.textContent = el.textContent; }
 }
 let notifSemua = { dok: false, inv: false };
 function renderNotifikasi() {
@@ -3684,11 +3742,15 @@ function segarkanHalamanBaru() {
 }
 
 // ---------- menu ----------
+const IKON_MENU = { beranda: 'home', struktur: 'users', emplasemen: 'map', jalur: 'route', sop: 'file', dinamis: 'grid', sekitar: 'pin', notifikasi: 'bell', laporan: 'chart', operasional: 'train', lainnya: 'menu' };
+const IKON_MENU_ID = { mxKontak: 'phone', btnPasang: 'phoneapp', mxTampilan: 'palette', mxAkses: 'shield', mxTV: 'tv', mxKeluar: 'logout' };
 function rapikanMenu() {
   document.querySelectorAll('#menuList button').forEach(b => {
     if (b.querySelector('.mi')) return;
     const m = /^(\S+)\s+([\s\S]*)$/.exec(b.textContent.trim()); if (!m) return;
-    b.textContent = ''; b.appendChild(buat('span', 'mi', m[1])); b.appendChild(document.createTextNode(' ')); b.appendChild(buat('span', 'mt', m[2]));
+    b.textContent = ''; const mi = buat('span', 'mi', m[1]); b.appendChild(mi); b.appendChild(document.createTextNode(' ')); b.appendChild(buat('span', 'mt', m[2]));
+    const ik = IKON_MENU[b.dataset.page] || IKON_MENU_ID[b.id]; if (ik) mi.innerHTML = ikonSvg(ik, 20);
+    b.title = m[2];
     if (!b.dataset.page) b.addEventListener('click', () => bukaMenu(false));
   });
 }
@@ -4747,7 +4809,31 @@ function gambarTampilan() {
   const mp = document.getElementById('modePilih'); mp.innerHTML = '';
   Object.entries(MODE).forEach(([k, n]) => { const b = buat('button', t.mode === k ? 'aktif' : '', n); b.type = 'button'; b.onclick = () => ubahTampilan('mode', k); mp.appendChild(b); });
 }
-function bukaTampilan() { gambarTampilan(); gambarPilihanTV(); document.getElementById('tampilanModal').classList.add('active'); }
+
+// ---------- sidebar komputer: otomatis menurut lebar layar, atau pilihan pengguna ----------
+const pilihanSidebar = () => { try { return localStorage.getItem('sidebar_pilihan') || 'auto'; } catch (e) { return 'auto'; } };
+const sidebarKecil = () => { const p = pilihanSidebar(); return p === 'kecil' || (p !== 'buka' && window.innerWidth < 1100); };
+function terapkanSidebar() {
+  const kecil = sidebarKecil();
+  document.documentElement.classList.toggle('side-kecil', kecil);
+  const b = document.getElementById('btnSideUkuran'); if (!b) return;
+  b.setAttribute('aria-label', kecil ? 'Perluas menu' : 'Perkecil menu'); b.title = kecil ? 'Perluas menu' : 'Perkecil menu';
+  document.getElementById('sideTeks').textContent = kecil ? 'Perluas menu' : 'Perkecil menu';
+  document.getElementById('sideAnak').setAttribute('d', kecil ? 'm13 17 5-5-5-5M6 17l5-5-5-5' : 'm11 17-5-5 5-5M18 17l-5-5 5-5');
+}
+function aturSidebar(v) {
+  try { if (v === 'auto') localStorage.removeItem('sidebar_pilihan'); else localStorage.setItem('sidebar_pilihan', v); } catch (e) {}
+  terapkanSidebar(); gambarPilihanSidebar();
+}
+function ubahSidebar() { aturSidebar(sidebarKecil() ? 'buka' : 'kecil'); }
+function gambarPilihanSidebar() {
+  const w = document.getElementById('sidePilih'); if (!w) return; w.innerHTML = '';
+  const p = pilihanSidebar();
+  [['auto', 'Otomatis'], ['buka', 'Selalu terbuka'], ['kecil', 'Selalu kecil']].forEach(([k, n]) => { const b = buat('button', p === k ? 'aktif' : '', n); b.type = 'button'; b.onclick = () => aturSidebar(k); w.appendChild(b); });
+}
+window.addEventListener('resize', terapkanSidebar);
+terapkanSidebar();
+function bukaTampilan() { gambarTampilan(); gambarPilihanSidebar(); gambarPilihanTV(); document.getElementById('tampilanModal').classList.add('active'); }
 function tutupTampilan() { document.getElementById('tampilanModal').classList.remove('active'); }
 try { if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => pakaiTampilan(bacaTampilan())); } catch (e) {}
 
