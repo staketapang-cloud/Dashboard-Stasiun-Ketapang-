@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Dashboard Stasiun Ketapang</title>
-<script>try{var sp=localStorage.getItem("sidebar_pilihan");if(sp==="kecil"||(sp!=="buka"&&window.innerWidth<1100))document.documentElement.classList.add("side-kecil")}catch(e){}</script>
+<script>document.documentElement.classList.add("side-kecil")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -838,14 +838,15 @@ body.tv-aktif .bottom-nav { display: none !important; }
 html.side-kecil { --sidew: 76px; }
 .side-merek, .side-grup, .side-ukuran, .btn-lonceng { display: none; }
 @media (min-width: 901px) {
-  body { padding-left: calc(var(--sidew) + 24px); padding-right: 24px; transition: padding-left .2s; }
-  .main-nav { position: fixed; left: 0; top: 0; bottom: 0; width: var(--sidew); margin: 0; border-radius: 0; padding: 14px 12px; gap: 4px; flex-direction: column; align-items: stretch; background: linear-gradient(180deg, #142B45, #1b3552); box-shadow: 4px 0 18px rgba(20,43,69,.18); z-index: 70; overflow: hidden; transition: width .2s; }
-  .side-merek { display: flex; align-items: center; gap: 10px; padding: 4px 6px 14px; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: 8px; color: #fff; }
+  body { padding-left: 100px; padding-right: 24px; transition: padding-left .2s; }
+  html:not(.side-kecil) body { padding-left: 272px; }
+  .main-nav { position: fixed; left: 0; top: 0; bottom: 0; width: var(--sidew); margin: 0; border-radius: 0; padding: 14px 12px; gap: 4px; flex-direction: column; align-items: stretch; background: linear-gradient(180deg, #142B45, #1b3552); box-shadow: 4px 0 18px rgba(20,43,69,.18); z-index: 70; overflow: hidden; transition: width .2s, box-shadow .2s; }
+  .side-merek { display: flex; flex: none; align-items: center; gap: 10px; padding: 4px 7px 14px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: 8px; color: #fff; }
   .sm-logo { width: 38px; height: 38px; border-radius: 10px; background: var(--aksen); color: var(--aksen-teks); display: flex; align-items: center; justify-content: center; flex: none; }
   .sm-teks { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; white-space: nowrap; }
   .sm-teks b { font-size: 14px; font-weight: 800; } .sm-teks small { font-size: 11px; color: #b8c7d9; }
   .main-nav .menu-list { flex: 1; min-height: 0; flex-direction: column; flex-wrap: nowrap; gap: 1px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
-  .main-nav .menu-list button, .main-nav .menu-list .menu-ekstra { display: flex !important; align-items: center; gap: 12px; width: 100%; flex: none; text-align: left; padding: 8px 10px; min-height: 38px; border-radius: 10px; background: transparent; color: #d3deea; font-size: 13.5px; font-weight: 600; box-shadow: none; position: relative; overflow: hidden; }
+  .main-nav .menu-list button, .main-nav .menu-list .menu-ekstra { display: flex !important; align-items: center; gap: 12px; width: 100%; flex: none; text-align: left; padding: 9px 16px; min-height: 38px; border-radius: 10px; background: transparent; color: #d3deea; font-size: 13.5px; font-weight: 600; box-shadow: none; position: relative; overflow: hidden; }
   .main-nav .menu-list button[hidden], .main-nav .menu-list .menu-ekstra[hidden], .main-nav .menu-list .hanya-hp { display: none !important; }
   .main-nav .menu-list button .mi { margin: 0; flex: none; display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; }
   .main-nav .menu-list button .mi svg { width: 20px; height: 20px; }
@@ -855,15 +856,15 @@ html.side-kecil { --sidew: 76px; }
   .main-nav .menu-list button.active { background: rgba(255,255,255,.13); color: var(--aksen); }
   .main-nav .menu-list button.active::before { content: ''; position: absolute; left: 0; top: 9px; bottom: 9px; width: 4px; border-radius: 0 4px 4px 0; background: var(--aksen); }
   .main-nav .menu-list .menu-merah { color: #ffb4b4; }
-  .side-grup { display: block; font-size: 10.5px; letter-spacing: .8px; font-weight: 700; color: #8fa5bd; padding: 11px 10px 3px; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
-  .side-ukuran { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); color: #fff; border-radius: 10px; padding: 10px; cursor: pointer; font-weight: 600; font-size: 12.5px; min-height: 44px; min-width: 0; flex: none; }
-  .side-ukuran:hover { background: rgba(255,255,255,.14); }
+  .side-grup { display: block; flex: none; position: relative; height: 30px; box-sizing: border-box; font-size: 10.5px; letter-spacing: .8px; font-weight: 700; color: #8fa5bd; padding: 11px 10px 3px; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+  .main-nav .side-ukuran { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); color: #fff; border-radius: 10px; padding: 10px; cursor: pointer; font-weight: 600; font-size: 12.5px; min-height: 44px; min-width: 0; flex: none; }
+  .main-nav .side-ukuran:hover { background: rgba(255,255,255,.14); color: #fff; }
   html.side-kecil .sm-teks, html.side-kecil .main-nav .menu-list button .mt { display: none; }
-  html.side-kecil .side-merek { justify-content: center; padding-left: 0; padding-right: 0; }
-  html.side-kecil .main-nav .menu-list button { justify-content: center; padding: 10px 0; }
-  html.side-kecil .side-grup { font-size: 0; padding: 8px 0 0; margin: 6px 14px 4px; border-top: 1px solid rgba(255,255,255,.14); }
-  html.side-kecil .side-ukuran { padding: 10px 0; }
+  html.side-kecil .side-grup { color: transparent; }
+  html.side-kecil .side-grup::after { content: ''; position: absolute; left: 14px; right: 14px; top: 50%; border-top: 1px solid rgba(255,255,255,.18); }
+  html.side-kecil .main-nav .side-ukuran { padding: 10px 0; }
   html.side-kecil .side-ukuran .sm-teks { display: none; }
+  @media (prefers-reduced-motion: reduce) { body, .main-nav { transition: none; } }
   header#heroBox { min-height: 190px; }
   body.di-lain header#heroBox { min-height: 96px; }
   .btn-lonceng { display: inline-flex; position: relative; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.14); color: #fff; cursor: pointer; vertical-align: middle; margin-right: 6px; }
@@ -1450,8 +1451,6 @@ html.gelap .main-nav, html.gelap .btn-lonceng i { filter: invert(1) hue-rotate(1
       <div class="tema-pilih" id="temaPilih"></div>
       <b style="font-size:13px;">Mode</b>
       <div class="tema-pilih" id="modePilih"></div>
-      <b style="font-size:13px;">Menu samping (komputer)</b>
-      <div class="tema-pilih" id="sidePilih"></div>
       <small style="display:block;color:#64748b;font-size:11px;margin-bottom:12px;">Pilihan ini hanya berlaku di perangkat Anda sendiri. Di HP, menu memakai navigasi bawah.</small>
       <b style="font-size:13px;">📺 Mode Layar TV: kartu yang ditampilkan</b>
       <div id="tvPilihKartu" style="display:grid;gap:6px;margin:8px 0;"></div>
@@ -4810,30 +4809,36 @@ function gambarTampilan() {
   Object.entries(MODE).forEach(([k, n]) => { const b = buat('button', t.mode === k ? 'aktif' : '', n); b.type = 'button'; b.onclick = () => ubahTampilan('mode', k); mp.appendChild(b); });
 }
 
-// ---------- sidebar komputer: otomatis menurut lebar layar, atau pilihan pengguna ----------
-const pilihanSidebar = () => { try { return localStorage.getItem('sidebar_pilihan') || 'auto'; } catch (e) { return 'auto'; } };
-const sidebarKecil = () => { const p = pilihanSidebar(); return p === 'kecil' || (p !== 'buka' && window.innerWidth < 1100); };
+// ---------- sidebar komputer: ikon saja, melebar saat disorot, terkunci terbuka setelah diklik ----------
+let sidePin = false, sideSorot = false;
 function terapkanSidebar() {
-  const kecil = sidebarKecil();
-  document.documentElement.classList.toggle('side-kecil', kecil);
+  const h = document.documentElement;
+  h.classList.toggle('side-pin', sidePin);
+  h.classList.toggle('side-kecil', !(sidePin || sideSorot));
   const b = document.getElementById('btnSideUkuran'); if (!b) return;
-  b.setAttribute('aria-label', kecil ? 'Perluas menu' : 'Perkecil menu'); b.title = kecil ? 'Perluas menu' : 'Perkecil menu';
-  document.getElementById('sideTeks').textContent = kecil ? 'Perluas menu' : 'Perkecil menu';
-  document.getElementById('sideAnak').setAttribute('d', kecil ? 'm13 17 5-5-5-5M6 17l5-5-5-5' : 'm11 17-5-5 5-5M18 17l-5-5 5-5');
+  const teks = sidePin ? 'Tutup menu' : 'Tetap terbuka';
+  b.setAttribute('aria-label', teks); b.title = teks;
+  document.getElementById('sideTeks').textContent = teks;
+  document.getElementById('sideAnak').setAttribute('d', sidePin ? 'm11 17-5-5 5-5M18 17l-5-5 5-5' : 'm13 17 5-5-5-5M6 17l5-5-5-5');
 }
-function aturSidebar(v) {
-  try { if (v === 'auto') localStorage.removeItem('sidebar_pilihan'); else localStorage.setItem('sidebar_pilihan', v); } catch (e) {}
-  terapkanSidebar(); gambarPilihanSidebar();
+function ubahSidebar() {
+  sidePin = !sidePin;
+  if (!sidePin) sideSorot = false; // langsung menciut walau kursor masih di atasnya
+  terapkanSidebar();
 }
-function ubahSidebar() { aturSidebar(sidebarKecil() ? 'buka' : 'kecil'); }
-function gambarPilihanSidebar() {
-  const w = document.getElementById('sidePilih'); if (!w) return; w.innerHTML = '';
-  const p = pilihanSidebar();
-  [['auto', 'Otomatis'], ['buka', 'Selalu terbuka'], ['kecil', 'Selalu kecil']].forEach(([k, n]) => { const b = buat('button', p === k ? 'aktif' : '', n); b.type = 'button'; b.onclick = () => aturSidebar(k); w.appendChild(b); });
-}
-window.addEventListener('resize', terapkanSidebar);
+(function () {
+  const nav = document.getElementById('mainNav');
+  const sorot = v => { sideSorot = v; terapkanSidebar(); };
+  nav.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') sorot(true); });
+  nav.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') sorot(false); });
+  nav.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) sorot(true); });
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget) && !nav.matches(':hover')) sorot(false); });
+  nav.addEventListener('click', e => {
+    if (window.innerWidth > 900 && e.target.closest('.menu-list button, .side-merek')) { sidePin = true; terapkanSidebar(); }
+  });
+})();
 terapkanSidebar();
-function bukaTampilan() { gambarTampilan(); gambarPilihanSidebar(); gambarPilihanTV(); document.getElementById('tampilanModal').classList.add('active'); }
+function bukaTampilan() { gambarTampilan(); gambarPilihanTV(); document.getElementById('tampilanModal').classList.add('active'); }
 function tutupTampilan() { document.getElementById('tampilanModal').classList.remove('active'); }
 try { if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => pakaiTampilan(bacaTampilan())); } catch (e) {}
 
