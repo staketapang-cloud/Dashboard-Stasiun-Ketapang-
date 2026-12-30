@@ -26,14 +26,21 @@
   if (t.mode === 'gelap' || (t.mode === 'otomatis' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) h.classList.add('gelap'); } catch (e) {} })();
 </script>
 <style>
-:root { --p1: #142B45; --p2: #203D5C; --p3: #203D5C; --aksen: #D9A441; --aksen-tua: #8f6618; --aksen-teks: #142B45; --aksen-muda: #FBF3E0; --aksen-muda-teks: #5b4410; --ag1: #D9A441; --ag2: #E9BE6C; --latar: #F3F6FA; --teks: #243247; --teks2: #6B7788; --garis: #E2E8F0; --hijau: #16866B; --amber: #E6A23C; --merah: #D94A4A; }
-html[data-tema="ungu"] { --p1: #2d2a70; --p2: #4a46a8; --p3: #4a3fa0; }
-html[data-tema="biru"] { --p1: #1e3a8a; --p2: #2563eb; --p3: #1d4ed8; }
-html[data-tema="hijau"] { --p1: #065f46; --p2: #059669; --p3: #047857; }
-html[data-tema="oranye"] { --p1: #9a3412; --p2: #ea580c; --p3: #c2410c; }
-html[data-tema="merah"] { --p1: #7f1d1d; --p2: #dc2626; --p3: #b91c1c; }
-html[data-tema="abu"] { --p1: #1e293b; --p2: #475569; --p3: #334155; }
-html[data-tema] { --aksen: #ed6b23; --aksen-tua: #c8500f; --aksen-teks: #fff; --aksen-muda: #fff3ea; --aksen-muda-teks: #7c2d12; --ag1: #c8500f; --ag2: #ed6b23; }
+:root { --ovrgb: 20,43,69; --p1: #142B45; --p2: #203D5C; --p3: #203D5C; --aksen: #D9A441; --aksen-tua: #8f6618; --aksen-teks: #142B45; --aksen-muda: #FBF3E0; --aksen-muda-teks: #5b4410; --ag1: #D9A441; --ag2: #E9BE6C; --latar: #F3F6FA; --teks: #243247; --teks2: #6B7788; --garis: #E2E8F0; --hijau: #16866B; --amber: #E6A23C; --merah: #D94A4A; }
+[data-tema="ungu"] { --p1: #2d2a70; --p2: #4a46a8; --p3: #4a3fa0; }
+[data-tema="biru"] { --p1: #1e3a8a; --p2: #2563eb; --p3: #1d4ed8; }
+[data-tema="hijau"] { --p1: #065f46; --p2: #059669; --p3: #047857; }
+[data-tema="oranye"] { --p1: #9a3412; --p2: #ea580c; --p3: #c2410c; }
+[data-tema="merah"] { --p1: #7f1d1d; --p2: #dc2626; --p3: #b91c1c; }
+[data-tema="abu"] { --p1: #1e293b; --p2: #475569; --p3: #334155; }
+[data-tema] { --aksen: #ed6b23; --aksen-tua: #c8500f; --aksen-teks: #fff; --aksen-muda: #fff3ea; --aksen-muda-teks: #7c2d12; --ag1: #c8500f; --ag2: #ed6b23; }
+[data-tema="premium"] { --p1: #142B45; --p2: #203D5C; --p3: #203D5C; --aksen: #D9A441; --aksen-tua: #8f6618; --aksen-teks: #142B45; --aksen-muda: #FBF3E0; --aksen-muda-teks: #5b4410; --ag1: #D9A441; --ag2: #E9BE6C; --latar: #F3F6FA; --teks: #243247; --teks2: #6B7788; --garis: #E2E8F0; --ovrgb: 20,43,69; }
+[data-tema="modern"] { --p1: #0E4A5E; --p2: #17748A; --p3: #17748A; --aksen: #E8832A; --aksen-tua: #b8621a; --aksen-teks: #ffffff; --aksen-muda: #FDEFE0; --aksen-muda-teks: #7a3d0b; --ag1: #E8832A; --ag2: #F2A55E; --latar: #F2F8FA; --teks: #1f3440; --teks2: #5f7783; --garis: #DCE8ED; --ovrgb: 14,74,94; }
+[data-tema="sinema"] { --p1: #0A0E17; --p2: #172033; --p3: #172033; --aksen: #F0B94A; --aksen-tua: #9a6e12; --aksen-teks: #0A0E17; --aksen-muda: #FBF1DA; --aksen-muda-teks: #5b4410; --ag1: #F0B94A; --ag2: #F7D07F; --latar: #EDEFF3; --teks: #1b2230; --teks2: #667085; --garis: #DDE1E8; --ovrgb: 8,11,20; }
+[data-tema="klasik"] { --p1: #4A1A1F; --p2: #6E2A31; --p3: #6E2A31; --aksen: #C9A24B; --aksen-tua: #86671f; --aksen-teks: #3a1216; --aksen-muda: #F7EEDA; --aksen-muda-teks: #5a4313; --ag1: #C9A24B; --ag2: #DDBB72; --latar: #F6F1E7; --teks: #2d2423; --teks2: #7a6c68; --garis: #E6DCCB; --ovrgb: 74,26,31; }
+[data-tema="modern"] .bawaan { filter: hue-rotate(-25deg) saturate(1.15) brightness(1.2); }
+[data-tema="sinema"] .bawaan { filter: brightness(.72) contrast(1.2) saturate(1.1); }
+[data-tema="klasik"] .bawaan { filter: sepia(.9) hue-rotate(-28deg) saturate(2) brightness(.9); }
 /* MODE GELAP: halaman dibalik warnanya; blok berwarna merek dan foto dikembalikan agar tampil seperti aslinya */
 html.gelap { filter: invert(1) hue-rotate(180deg); background: #fff; }
 html.gelap body { background: #fff; }
@@ -732,7 +739,7 @@ header#heroBox h1 { font-size: 28px; letter-spacing: .4px; }
 header#heroBox h1::after { content: ''; display: block; width: 56px; height: 3px; border-radius: 2px; background: var(--aksen); margin-top: 9px; }
 header#heroBox p { margin-top: 8px; letter-spacing: .3px; }
 header#heroBox .jam-digital { font-size: 24px; }
-#heroBg.bawaan { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%201600%20420%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22sk%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%230c1f35%22/%3E%3Cstop%20offset=%22.6%22%20stop-color=%22%231e3a58%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%233b628a%22/%3E%3C/linearGradient%3E%3CradialGradient%20id=%22gl%22%20cx=%22.8%22%20cy=%22.72%22%20r=%22.5%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23d9a441%22%20stop-opacity=%22.55%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d9a441%22%20stop-opacity=%220%22/%3E%3C/radialGradient%3E%3ClinearGradient%20id=%22bd%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23e7edf4%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23b9c7d8%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22pl%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%232a4766%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%230f2740%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%221600%22%20height=%22420%22%20fill=%22url(%23sk)%22/%3E%3Crect%20width=%221600%22%20height=%22420%22%20fill=%22url(%23gl)%22/%3E%3Cpath%20d=%22M0%20262%20L120%20236%20L240%20252%20L380%20220%20L520%20248%20L660%20228%20L820%20250%20L980%20222%20L1140%20246%20L1300%20226%20L1460%20244%20L1600%20230%20L1600%20300%20L0%20300Z%22%20fill=%22%23183049%22%20opacity=%22.9%22/%3E%3Cg%20fill=%22%23132a44%22%3E%3Crect%20x=%221010%22%20y=%22206%22%20width=%22330%22%20height=%2294%22/%3E%3Cpath%20d=%22M996%20206%20L1175%20168%20L1354%20206Z%22/%3E%3Crect%20x=%221150%22%20y=%22120%22%20width=%2250%22%20height=%2286%22/%3E%3Cpath%20d=%22M1144%20120%20L1175%2092%20L1206%20120Z%22/%3E%3C/g%3E%3Ccircle%20cx=%221175%22%20cy=%22146%22%20r=%2214%22%20fill=%22%23e7edf4%22/%3E%3Cpath%20d=%22M1175%20146%20V137%20M1175%20146%20L1182%20150%22%20stroke=%22%23142b45%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3Cg%20fill=%22%23d9a441%22%20opacity=%22.55%22%3E%3Crect%20x=%221030%22%20y=%22226%22%20width=%2224%22%20height=%2234%22%20rx=%222%22/%3E%3Crect%20x=%221070%22%20y=%22226%22%20width=%2224%22%20height=%2234%22%20rx=%222%22/%3E%3Crect%20x=%221110%22%20y=%22226%22%20width=%2224%22%20height=%2234%22%20rx=%222%22/%3E%3Crect%20x=%221216%22%20y=%22226%22%20width=%2224%22%20height=%2234%22%20rx=%222%22/%3E%3Crect%20x=%221256%22%20y=%22226%22%20width=%2224%22%20height=%2234%22%20rx=%222%22/%3E%3Crect%20x=%221296%22%20y=%22226%22%20width=%2224%22%20height=%2234%22%20rx=%222%22/%3E%3C/g%3E%3Crect%20x=%220%22%20y=%2262%22%20width=%221600%22%20height=%2214%22%20fill=%22%230b1c30%22/%3E%3Crect%20x=%220%22%20y=%2276%22%20width=%221600%22%20height=%224%22%20fill=%22%23d9a441%22%20opacity=%22.85%22/%3E%3Cg%20fill=%22%230b1c30%22%3E%3Crect%20x=%2270%22%20y=%2276%22%20width=%2210%22%20height=%22226%22/%3E%3Crect%20x=%22430%22%20y=%2276%22%20width=%2210%22%20height=%22226%22/%3E%3Crect%20x=%22790%22%20y=%2276%22%20width=%2210%22%20height=%22226%22/%3E%3Crect%20x=%221150%22%20y=%2276%22%20width=%2210%22%20height=%22226%22/%3E%3Crect%20x=%221510%22%20y=%2276%22%20width=%2210%22%20height=%22226%22/%3E%3C/g%3E%3Crect%20x=%220%22%20y=%22300%22%20width=%221600%22%20height=%22120%22%20fill=%22url(%23pl)%22/%3E%3Crect%20x=%220%22%20y=%22300%22%20width=%221600%22%20height=%228%22%20fill=%22%235d7a99%22%20opacity=%22.7%22/%3E%3Crect%20x=%220%22%20y=%22350%22%20width=%221600%22%20height=%225%22%20fill=%22%238fa5bd%22/%3E%3Crect%20x=%220%22%20y=%22388%22%20width=%221600%22%20height=%225%22%20fill=%22%238fa5bd%22/%3E%3Cg%3E%3Crect%20x=%22-40%22%20y=%22238%22%20width=%22360%22%20height=%2278%22%20rx=%2210%22%20fill=%22url(%23bd)%22/%3E%3Crect%20x=%22330%22%20y=%22238%22%20width=%22360%22%20height=%2278%22%20rx=%2210%22%20fill=%22url(%23bd)%22/%3E%3Crect%20x=%22700%22%20y=%22238%22%20width=%22360%22%20height=%2278%22%20rx=%2210%22%20fill=%22url(%23bd)%22/%3E%3Cpath%20d=%22M1070%20316%20V252%20Q1070%20238%201086%20238%20H1290%20Q1350%20240%201388%20286%20L1400%20316Z%22%20fill=%22url(%23bd)%22/%3E%3Cg%20fill=%22%23142b45%22%3E%3Crect%20x=%22-10%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%2262%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22134%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22206%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22360%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22432%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22504%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22576%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22730%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22802%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22874%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22946%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%221100%22%20y=%22254%22%20width=%2250%22%20height=%2232%22%20rx=%225%22/%3E%3Cpath%20d=%22M1260%20254%20H1296%20Q1330%20258%201352%20284%20H1260Z%22/%3E%3C/g%3E%3Cg%20fill=%22%23d9a441%22%3E%3Crect%20x=%22-40%22%20y=%22296%22%20width=%22360%22%20height=%227%22/%3E%3Crect%20x=%22330%22%20y=%22296%22%20width=%22360%22%20height=%227%22/%3E%3Crect%20x=%22700%22%20y=%22296%22%20width=%22360%22%20height=%227%22/%3E%3Crect%20x=%221070%22%20y=%22296%22%20width=%22326%22%20height=%227%22/%3E%3C/g%3E%3Crect%20x=%22-40%22%20y=%22316%22%20width=%221440%22%20height=%2214%22%20rx=%223%22%20fill=%22%230b1c30%22/%3E%3Cg%20fill=%22%230b1c30%22%3E%3Ccircle%20cx=%2260%22%20cy=%22338%22%20r=%2214%22/%3E%3Ccircle%20cx=%22240%22%20cy=%22338%22%20r=%2214%22/%3E%3Ccircle%20cx=%22430%22%20cy=%22338%22%20r=%2214%22/%3E%3Ccircle%20cx=%22610%22%20cy=%22338%22%20r=%2214%22/%3E%3Ccircle%20cx=%22800%22%20cy=%22338%22%20r=%2214%22/%3E%3Ccircle%20cx=%22980%22%20cy=%22338%22%20r=%2214%22/%3E%3Ccircle%20cx=%221150%22%20cy=%22338%22%20r=%2214%22/%3E%3Ccircle%20cx=%221320%22%20cy=%22338%22%20r=%2214%22/%3E%3C/g%3E%3Ccircle%20cx=%221392%22%20cy=%22296%22%20r=%226%22%20fill=%22%23fff4cf%22/%3E%3C/g%3E%3Cpath%20d=%22M1392%20296%20L1600%20270%20L1600%20330Z%22%20fill=%22%23fff4cf%22%20opacity=%22.18%22/%3E%3C/svg%3E"); background-size: cover !important; background-position: center 80% !important; opacity: 1 !important; transform: none !important; }
+#heroBg.bawaan, .pv-bg.bawaan { background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%201600%20420%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22sk%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%230c1f35%22/%3E%3Cstop%20offset=%22.6%22%20stop-color=%22%231e3a58%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%233b628a%22/%3E%3C/linearGradient%3E%3CradialGradient%20id=%22gl%22%20cx=%22.8%22%20cy=%22.72%22%20r=%22.5%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23d9a441%22%20stop-opacity=%22.55%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d9a441%22%20stop-opacity=%220%22/%3E%3C/radialGradient%3E%3ClinearGradient%20id=%22bd%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23e7edf4%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23b9c7d8%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22pl%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%232a4766%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%230f2740%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%221600%22%20height=%22420%22%20fill=%22url(%23sk)%22/%3E%3Crect%20width=%221600%22%20height=%22420%22%20fill=%22url(%23gl)%22/%3E%3Cpath%20d=%22M0%20262%20L120%20236%20L240%20252%20L380%20220%20L520%20248%20L660%20228%20L820%20250%20L980%20222%20L1140%20246%20L1300%20226%20L1460%20244%20L1600%20230%20L1600%20300%20L0%20300Z%22%20fill=%22%23183049%22%20opacity=%22.9%22/%3E%3Cg%20fill=%22%23132a44%22%3E%3Crect%20x=%221010%22%20y=%22206%22%20width=%22330%22%20height=%2294%22/%3E%3Cpath%20d=%22M996%20206%20L1175%20168%20L1354%20206Z%22/%3E%3Crect%20x=%221150%22%20y=%22120%22%20width=%2250%22%20height=%2286%22/%3E%3Cpath%20d=%22M1144%20120%20L1175%2092%20L1206%20120Z%22/%3E%3C/g%3E%3Ccircle%20cx=%221175%22%20cy=%22146%22%20r=%2214%22%20fill=%22%23e7edf4%22/%3E%3Cpath%20d=%22M1175%20146%20V137%20M1175%20146%20L1182%20150%22%20stroke=%22%23142b45%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3Cg%20fill=%22%23d9a441%22%20opacity=%22.55%22%3E%3Crect%20x=%221030%22%20y=%22226%22%20width=%2224%22%20height=%2234%22%20rx=%222%22/%3E%3Crect%20x=%221070%22%20y=%22226%22%20width=%2224%22%20height=%2234%22%20rx=%222%22/%3E%3Crect%20x=%221110%22%20y=%22226%22%20width=%2224%22%20height=%2234%22%20rx=%222%22/%3E%3Crect%20x=%221216%22%20y=%22226%22%20width=%2224%22%20height=%2234%22%20rx=%222%22/%3E%3Crect%20x=%221256%22%20y=%22226%22%20width=%2224%22%20height=%2234%22%20rx=%222%22/%3E%3Crect%20x=%221296%22%20y=%22226%22%20width=%2224%22%20height=%2234%22%20rx=%222%22/%3E%3C/g%3E%3Crect%20x=%220%22%20y=%2262%22%20width=%221600%22%20height=%2214%22%20fill=%22%230b1c30%22/%3E%3Crect%20x=%220%22%20y=%2276%22%20width=%221600%22%20height=%224%22%20fill=%22%23d9a441%22%20opacity=%22.85%22/%3E%3Cg%20fill=%22%230b1c30%22%3E%3Crect%20x=%2270%22%20y=%2276%22%20width=%2210%22%20height=%22226%22/%3E%3Crect%20x=%22430%22%20y=%2276%22%20width=%2210%22%20height=%22226%22/%3E%3Crect%20x=%22790%22%20y=%2276%22%20width=%2210%22%20height=%22226%22/%3E%3Crect%20x=%221150%22%20y=%2276%22%20width=%2210%22%20height=%22226%22/%3E%3Crect%20x=%221510%22%20y=%2276%22%20width=%2210%22%20height=%22226%22/%3E%3C/g%3E%3Crect%20x=%220%22%20y=%22300%22%20width=%221600%22%20height=%22120%22%20fill=%22url(%23pl)%22/%3E%3Crect%20x=%220%22%20y=%22300%22%20width=%221600%22%20height=%228%22%20fill=%22%235d7a99%22%20opacity=%22.7%22/%3E%3Crect%20x=%220%22%20y=%22350%22%20width=%221600%22%20height=%225%22%20fill=%22%238fa5bd%22/%3E%3Crect%20x=%220%22%20y=%22388%22%20width=%221600%22%20height=%225%22%20fill=%22%238fa5bd%22/%3E%3Cg%3E%3Crect%20x=%22-40%22%20y=%22238%22%20width=%22360%22%20height=%2278%22%20rx=%2210%22%20fill=%22url(%23bd)%22/%3E%3Crect%20x=%22330%22%20y=%22238%22%20width=%22360%22%20height=%2278%22%20rx=%2210%22%20fill=%22url(%23bd)%22/%3E%3Crect%20x=%22700%22%20y=%22238%22%20width=%22360%22%20height=%2278%22%20rx=%2210%22%20fill=%22url(%23bd)%22/%3E%3Cpath%20d=%22M1070%20316%20V252%20Q1070%20238%201086%20238%20H1290%20Q1350%20240%201388%20286%20L1400%20316Z%22%20fill=%22url(%23bd)%22/%3E%3Cg%20fill=%22%23142b45%22%3E%3Crect%20x=%22-10%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%2262%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22134%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22206%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22360%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22432%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22504%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22576%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22730%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22802%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22874%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%22946%22%20y=%22252%22%20width=%2256%22%20height=%2234%22%20rx=%225%22/%3E%3Crect%20x=%221100%22%20y=%22254%22%20width=%2250%22%20height=%2232%22%20rx=%225%22/%3E%3Cpath%20d=%22M1260%20254%20H1296%20Q1330%20258%201352%20284%20H1260Z%22/%3E%3C/g%3E%3Cg%20fill=%22%23d9a441%22%3E%3Crect%20x=%22-40%22%20y=%22296%22%20width=%22360%22%20height=%227%22/%3E%3Crect%20x=%22330%22%20y=%22296%22%20width=%22360%22%20height=%227%22/%3E%3Crect%20x=%22700%22%20y=%22296%22%20width=%22360%22%20height=%227%22/%3E%3Crect%20x=%221070%22%20y=%22296%22%20width=%22326%22%20height=%227%22/%3E%3C/g%3E%3Crect%20x=%22-40%22%20y=%22316%22%20width=%221440%22%20height=%2214%22%20rx=%223%22%20fill=%22%230b1c30%22/%3E%3Cg%20fill=%22%230b1c30%22%3E%3Ccircle%20cx=%2260%22%20cy=%22338%22%20r=%2214%22/%3E%3Ccircle%20cx=%22240%22%20cy=%22338%22%20r=%2214%22/%3E%3Ccircle%20cx=%22430%22%20cy=%22338%22%20r=%2214%22/%3E%3Ccircle%20cx=%22610%22%20cy=%22338%22%20r=%2214%22/%3E%3Ccircle%20cx=%22800%22%20cy=%22338%22%20r=%2214%22/%3E%3Ccircle%20cx=%22980%22%20cy=%22338%22%20r=%2214%22/%3E%3Ccircle%20cx=%221150%22%20cy=%22338%22%20r=%2214%22/%3E%3Ccircle%20cx=%221320%22%20cy=%22338%22%20r=%2214%22/%3E%3C/g%3E%3Ccircle%20cx=%221392%22%20cy=%22296%22%20r=%226%22%20fill=%22%23fff4cf%22/%3E%3C/g%3E%3Cpath%20d=%22M1392%20296%20L1600%20270%20L1600%20330Z%22%20fill=%22%23fff4cf%22%20opacity=%22.18%22/%3E%3C/svg%3E"); background-size: cover !important; background-position: center 80% !important; opacity: 1 !important; transform: none !important; }
 .chip-user { display: inline-flex; align-items: center; gap: 6px; max-width: 260px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 3px 10px; font-size: 11px; margin-right: 6px; vertical-align: middle; }
 .chip-user[hidden] { display: none; }
 .chip-user .cu-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
@@ -840,7 +847,7 @@ html.side-kecil { --sidew: 76px; }
 @media (min-width: 901px) {
   body { padding-left: 100px; padding-right: 24px; transition: padding-left .2s; }
   html:not(.side-kecil) body { padding-left: 272px; }
-  .main-nav { position: fixed; left: 0; top: 0; bottom: 0; width: var(--sidew); margin: 0; border-radius: 0; padding: 14px 12px; gap: 4px; flex-direction: column; align-items: stretch; background: linear-gradient(180deg, #142B45, #1b3552); box-shadow: 4px 0 18px rgba(20,43,69,.18); z-index: 70; overflow: hidden; transition: width .2s, box-shadow .2s; }
+  .main-nav { position: fixed; left: 0; top: 0; bottom: 0; width: var(--sidew); margin: 0; border-radius: 0; padding: 14px 12px; gap: 4px; flex-direction: column; align-items: stretch; background: linear-gradient(180deg, var(--p1), var(--p2)); box-shadow: 4px 0 18px rgba(var(--ovrgb),.18); z-index: 70; overflow: hidden; transition: width .2s, box-shadow .2s; }
   .side-merek { display: flex; flex: none; align-items: center; gap: 10px; padding: 4px 7px 14px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: 8px; color: #fff; }
   .sm-logo { width: 38px; height: 38px; border-radius: 10px; background: var(--aksen); color: var(--aksen-teks); display: flex; align-items: center; justify-content: center; flex: none; }
   .sm-teks { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; white-space: nowrap; }
@@ -877,6 +884,39 @@ html.side-kecil { --sidew: 76px; }
 }
 html.gelap .main-nav, html.gelap .btn-lonceng i { filter: invert(1) hue-rotate(180deg); }
 .tema-pilih button.aktif { outline: 2px solid var(--p1); }
+
+/* ---- Tahap 4: pengatur tema ---- */
+header#heroBox::before, .pv-hero::before { background: linear-gradient(90deg, rgba(var(--ovrgb),.92) 0%, rgba(var(--ovrgb),.6) 50%, rgba(var(--ovrgb),.1) 100%); }
+header#heroBox.ov-ringan::before, .pv-hero.ov-ringan::before { background: linear-gradient(90deg, rgba(var(--ovrgb),.78) 0%, rgba(var(--ovrgb),.3) 55%, rgba(var(--ovrgb),0) 100%); }
+header#heroBox.ov-gelap::before, .pv-hero.ov-gelap::before { background: linear-gradient(90deg, rgba(var(--ovrgb),.97) 0%, rgba(var(--ovrgb),.82) 55%, rgba(var(--ovrgb),.5) 100%); }
+@media (max-width: 900px) {
+  header#heroBox::before { background: linear-gradient(90deg, rgba(var(--ovrgb),.9), rgba(var(--ovrgb),.5)); }
+  header#heroBox.ov-ringan::before { background: linear-gradient(90deg, rgba(var(--ovrgb),.75), rgba(var(--ovrgb),.3)); }
+  header#heroBox.ov-gelap::before { background: linear-gradient(90deg, rgba(var(--ovrgb),.96), rgba(var(--ovrgb),.75)); }
+}
+#heroBg.fokus-atas.bawaan, .pv-bg.fokus-atas.bawaan { background-position: center 25% !important; }
+#heroBg.fokus-tengah.bawaan, .pv-bg.fokus-tengah.bawaan { background-position: center 60% !important; }
+.pv-hero { position: relative; overflow: hidden; border-radius: 12px; height: 118px; margin: 4px 0 12px; display: flex; align-items: center; padding: 14px 16px; color: #fff; background: linear-gradient(135deg, var(--p1), var(--p2)); border-bottom: 3px solid var(--aksen); }
+.pv-bg { position: absolute; inset: 0; background-size: cover; background-position: center 80%; z-index: 0; }
+.pv-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.pv-teks { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 4px; }
+.pv-teks b { font-size: 14px; letter-spacing: .3px; text-shadow: 0 2px 8px rgba(0,0,0,.45); }
+.pv-teks b::after { content: ''; display: block; width: 36px; height: 2px; background: var(--aksen); margin-top: 5px; }
+.pv-teks span { font-size: 10.5px; opacity: .9; }
+.pv-chip { position: absolute; right: 12px; bottom: 10px; z-index: 2; background: var(--aksen); color: var(--aksen-teks); font-style: normal; font-weight: 800; font-size: 10px; padding: 4px 9px; border-radius: 6px; }
+.gaya-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 12px; }
+.gaya-kartu { display: flex; flex-direction: column; gap: 6px; text-align: left; border: 2px solid var(--garis, #cbd5e1); background: #fff; border-radius: 12px; padding: 9px; cursor: pointer; font-family: inherit; color: var(--teks); }
+.gaya-kartu .sw { display: flex; height: 22px; border-radius: 6px; overflow: hidden; }
+.gaya-kartu .sw i { flex: 1; display: block; }
+.gaya-kartu b { font-size: 12.5px; } .gaya-kartu small { font-size: 10.5px; color: var(--teks2); line-height: 1.3; }
+.gaya-kartu.aktif { border-color: var(--aksen); box-shadow: 0 0 0 2px var(--aksen); }
+.tm-sub { font-size: 12.5px; font-weight: 800; margin-top: 4px; display: block; }
+.tm-aksi { display: flex; gap: 8px; margin: 4px 0 16px; }
+.tm-aksi button { flex: 1; border-radius: 10px; padding: 9px 10px; font-size: 12.5px; font-weight: 700; font-family: inherit; cursor: pointer; }
+.tm-aksi .tm-terap { background: var(--p1); color: #fff; border: 0; }
+.tm-aksi .tm-reset { background: #fff; color: var(--p1); border: 2px solid var(--garis, #cbd5e1); }
+.tm-unggah { display: inline-block; font-size: 12px; font-weight: 700; padding: 5px 12px; border: 2px dashed #94a3b8; border-radius: 999px; cursor: pointer; margin: 0 0 8px; }
+.ik-j { display: inline-flex; vertical-align: -3px; margin-right: 7px; color: var(--aksen-tua, #8f6618); }
 </style>
 </head>
 <body>
@@ -1444,11 +1484,25 @@ html.gelap .main-nav, html.gelap .btn-lonceng i { filter: invert(1) hue-rotate(1
 
 <!-- ============ MODAL TAMPILAN ============ -->
 <div class="modal-backdrop" id="tampilanModal">
-  <div class="modal" style="max-width:460px;">
+  <div class="modal" style="max-width:520px;">
     <div class="modal-header"><h3>🎨 Tampilan</h3><button class="close" onclick="tutupTampilan()">✕</button></div>
     <div style="padding:16px 20px;">
-      <b style="font-size:13px;">Warna tema</b>
+      <span class="tm-sub">Pratinjau langsung</span>
+      <div class="pv-hero" id="tmPrev"><div class="pv-bg" id="tmPrevBg"></div><div class="pv-teks"><b>DASHBOARD STASIUN KETAPANG</b><span>PT Kereta Api Indonesia (Persero)</span></div><i class="pv-chip">Kelola Akses</i></div>
+      <span class="tm-sub">Gaya tema</span>
+      <div class="gaya-grid" id="gayaGrid"></div>
+      <span class="tm-sub">Spanduk atas</span>
+      <small style="display:block;color:#64748b;font-size:11px;margin:2px 0 4px;">Gambar yang dipakai</small>
+      <div class="tema-pilih" id="bnSumber" style="margin-bottom:6px;"></div>
+      <label class="tm-unggah" id="bnUnggahLabel">📷 Pilih foto dari perangkat ini<input type="file" accept="image/*" id="bnFile" style="display:none" onchange="unggahBanner(this)"></label>
+      <small style="display:block;color:#64748b;font-size:11px;margin:2px 0 4px;">Bagian gambar yang tampak</small>
+      <div class="tema-pilih" id="bnFokus" style="margin-bottom:6px;"></div>
+      <small style="display:block;color:#64748b;font-size:11px;margin:2px 0 4px;">Gelap-terang lapisan di atas gambar</small>
+      <div class="tema-pilih" id="bnOverlay"></div>
+      <span class="tm-sub">Warna lainnya</span>
       <div class="tema-pilih" id="temaPilih"></div>
+      <div class="tm-aksi"><button type="button" class="tm-terap" onclick="terapkanTema()">Terapkan</button><button type="button" class="tm-reset" onclick="resetTema()">Kembalikan ke bawaan</button></div>
+      <small id="tmPesan" style="display:block;color:#b45309;font-size:11.5px;min-height:14px;margin:-10px 0 10px;"></small>
       <b style="font-size:13px;">Mode</b>
       <div class="tema-pilih" id="modePilih"></div>
       <small style="display:block;color:#64748b;font-size:11px;margin-bottom:12px;">Pilihan ini hanya berlaku di perangkat Anda sendiri. Di HP, menu memakai navigasi bawah.</small>
@@ -1508,7 +1562,7 @@ html.gelap .main-nav, html.gelap .btn-lonceng i { filter: invert(1) hue-rotate(1
   </div>
 </div>
 
-<footer class="tanda-air">© 2026 · Dirancang &amp; dikembangkan oleh <b>BURCU56549</b> · Stasiun Ketapang · <span id="versiAplikasi">Versi 48 (29 Des 2026)</span></footer>
+<footer class="tanda-air">© 2026 · Dirancang &amp; dikembangkan oleh <b>BURCU56549</b> · Stasiun Ketapang · <span id="versiAplikasi">Versi 49 (29 Des 2026)</span></footer>
 
 <div class="login-box" id="loginBox">
   <div class="panel">
@@ -1660,6 +1714,7 @@ function renderBeranda() {
   bg.style.backgroundImage = BERANDA.hero.gambar ? `url("${BERANDA.hero.gambar}")` : '';
   bg.classList.toggle('bawaan', !BERANDA.hero.gambar);
   aturLatar(bg, BERANDA.hero);
+  terapkanBanner();
 
   renderInfo(); renderLogo(); renderDinas(); renderJadwal(); renderJalur(); renderKalender(); renderInventaris(); renderNataru(); renderCuaca(); segarkanHalamanBaru();
 
@@ -3517,6 +3572,17 @@ function ikonSvg(nama, u) {
     chart: '<path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-4"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     train: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14"/><path d="M9 14h.01M15 14h.01"/><path d="m8 21 2-4M16 21l-2-4"/>',
+    id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.5-2 6 0M15 10h3M15 14h3"/>',
+    lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    save: '<path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/>',
+    camera: '<path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    ruler: '<path d="m3 17 14-14 4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    tree: '<path d="M12 3 6 12h4l-4 6h12l-4-6h4z"/><path d="M12 18v3"/>',
+    list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+    dot: '<circle cx="12" cy="12" r="5"/>',
     signal: '<rect x="3" y="3" width="18" height="12" rx="2"/><path d="M7 20l2-5M17 20l-2-5M3 10h18"/>'
   };
   return `<svg viewBox="0 0 24 24" width="${u || 22}" height="${u || 22}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${D[nama] || ''}</svg>`;
@@ -4784,10 +4850,18 @@ function simpanImpor() {
 // ============================================================
 // TAMPILAN: tema warna, mode gelap, dan MODE TV
 // ============================================================
-const TEMA = { premium: ['Railway Premium', '#142B45'], ungu: ['Ungu (lama)', '#4a46a8'], biru: ['Biru', '#2563eb'], hijau: ['Hijau', '#059669'], oranye: ['Oranye', '#ea580c'], merah: ['Merah', '#dc2626'], abu: ['Abu-abu', '#475569'] };
+const TEMA = { ungu: ['Ungu (lama)', '#4a46a8'], biru: ['Biru', '#2563eb'], hijau: ['Hijau', '#059669'], oranye: ['Oranye', '#ea580c'], merah: ['Merah', '#dc2626'], abu: ['Abu-abu', '#475569'] };
+const GAYA = {
+  premium: ['Railway Premium', 'Biru malam dan emas. Resmi dan tegas.', ['#142B45', '#203D5C', '#D9A441', '#F3F6FA']],
+  modern: ['Modern Station', 'Biru hijau dan oranye. Terang dan bersih.', ['#0E4A5E', '#17748A', '#E8832A', '#F2F8FA']],
+  sinema: ['Cinematic Rail', 'Gelap pekat dengan sorot emas.', ['#0A0E17', '#172033', '#F0B94A', '#EDEFF3']],
+  klasik: ['Classic Railway', 'Merah marun dan krem. Gaya stasiun lama.', ['#4A1A1F', '#6E2A31', '#C9A24B', '#F6F1E7']]
+};
 const MODE = { terang: '☀️ Terang', gelap: '🌙 Gelap', otomatis: '🔄 Ikuti perangkat' };
+const BN_BAWAAN = { sumber: 'auto', fokus: 'bawah', overlay: 'sedang' };
 const bacaTampilan = () => { try { return JSON.parse(localStorage.getItem('tampilan') || '{}'); } catch (e) { return {}; } };
 const temaEfektif = t => (!t.tema || (t.tema === 'ungu' && !t.v2)) ? 'premium' : t.tema;
+const bacaFotoSaya = () => { try { return localStorage.getItem('banner_saya') || ''; } catch (e) { return ''; } };
 function pakaiTampilan(t) {
   const h = document.documentElement;
   const tm = temaEfektif(t);
@@ -4801,14 +4875,100 @@ function ubahTampilan(kunci, nilai) {
   try { localStorage.setItem('tampilan', JSON.stringify(t)); } catch (e) {}
   pakaiTampilan(t); gambarTampilan();
 }
+// ---------- spanduk atas menurut pilihan di perangkat ini ----------
+function pilihanBanner(t) { return { ...BN_BAWAAN, ...((t || bacaTampilan()).banner || {}) }; }
+function terapkanBanner() {
+  const hero = document.getElementById('heroBox'), bg = document.getElementById('heroBg'); if (!hero || !bg) return;
+  const o = pilihanBanner(), foto = bacaFotoSaya(), admin = (window.BERANDA && BERANDA.hero && BERANDA.hero.gambar) || '';
+  hero.classList.remove('ov-ringan', 'ov-gelap'); if (o.overlay !== 'sedang') hero.classList.add('ov-' + o.overlay);
+  bg.classList.remove('fokus-atas', 'fokus-tengah'); if (o.fokus !== 'bawah') bg.classList.add('fokus-' + o.fokus);
+  let sumber = o.sumber;
+  if (sumber === 'saya' && !foto) sumber = 'auto';
+  if (sumber === 'foto' && !admin) sumber = 'auto';
+  if (sumber === 'saya') {
+    bg.style.backgroundImage = `url("${foto}")`; bg.classList.remove('bawaan');
+    aturLatar(bg, { latarX: 50, latarY: o.fokus === 'atas' ? 25 : o.fokus === 'tengah' ? 55 : 80, latarZoom: 100, latarOpa: 100 });
+  } else if (sumber === 'bawaan') {
+    bg.style.backgroundImage = ''; bg.classList.add('bawaan'); aturLatar(bg, BERANDA.hero);
+  }
+}
+let tmTunda = null, fotoTunda = null;
+function gambarPratinjau() {
+  const pv = document.getElementById('tmPrev'); if (!pv || !tmTunda) return;
+  pv.setAttribute('data-tema', tmTunda.tema);
+  pv.className = 'pv-hero' + (tmTunda.banner.overlay !== 'sedang' ? ' ov-' + tmTunda.banner.overlay : '');
+  const bg = document.getElementById('tmPrevBg'), o = tmTunda.banner, admin = (BERANDA.hero && BERANDA.hero.gambar) || '';
+  const foto = fotoTunda || bacaFotoSaya();
+  let gambar = '';
+  if (o.sumber === 'saya' && foto) gambar = foto; else if (o.sumber === 'foto' || (o.sumber === 'auto' && admin)) gambar = admin;
+  bg.className = 'pv-bg fokus-' + o.fokus + (gambar ? '' : ' bawaan');
+  bg.style.backgroundImage = gambar ? `url("${gambar}")` : '';
+  bg.style.backgroundPosition = gambar ? `center ${o.fokus === 'atas' ? 25 : o.fokus === 'tengah' ? 55 : 80}%` : '';
+}
+function ubahTunda(bagian, kunci, nilai) {
+  if (bagian === 'tema') tmTunda.tema = nilai; else tmTunda.banner[kunci] = nilai;
+  gambarTampilan();
+}
+function unggahBanner(inp) {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  const psn = document.getElementById('tmPesan'); psn.textContent = '';
+  const r = new FileReader();
+  r.onload = () => { const im = new Image(); im.onload = () => {
+    const w = Math.min(1600, im.width), k = w / im.width, c = document.createElement('canvas'); c.width = w; c.height = Math.round(im.height * k);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    fotoTunda = c.toDataURL('image/jpeg', 0.82); tmTunda.banner.sumber = 'saya'; gambarTampilan();
+  }; im.onerror = () => { psn.textContent = 'Berkas ini bukan gambar yang bisa dibaca.'; }; im.src = r.result; };
+  r.readAsDataURL(f); inp.value = '';
+}
+function terapkanTema() {
+  const psn = document.getElementById('tmPesan'); psn.textContent = '';
+  if (fotoTunda) { try { localStorage.setItem('banner_saya', fotoTunda); } catch (e) { psn.textContent = 'Foto terlalu besar untuk disimpan di perangkat ini. Pilih foto yang lebih kecil.'; return; } fotoTunda = null; }
+  const t = { ...bacaTampilan(), tema: tmTunda.tema, v2: true, banner: { ...tmTunda.banner } };
+  try { localStorage.setItem('tampilan', JSON.stringify(t)); } catch (e) {}
+  pakaiTampilan(t); renderBeranda(); toast('✅ Tampilan diterapkan'); gambarTampilan();
+}
+function resetTema() {
+  const t = { ...bacaTampilan() }; delete t.banner; t.tema = 'premium'; t.v2 = true;
+  try { localStorage.setItem('tampilan', JSON.stringify(t)); localStorage.removeItem('banner_saya'); } catch (e) {}
+  fotoTunda = null; tmTunda = { tema: 'premium', banner: { ...BN_BAWAAN } };
+  pakaiTampilan(t); renderBeranda(); toast('Tampilan dikembalikan ke bawaan'); gambarTampilan();
+}
 function gambarTampilan() {
   const t = { mode: 'terang', ...bacaTampilan() }; t.tema = temaEfektif(t);
+  if (!tmTunda) tmTunda = { tema: t.tema, banner: pilihanBanner(t) };
+  const gg = document.getElementById('gayaGrid'); gg.innerHTML = '';
+  Object.entries(GAYA).forEach(([k, [n, ket, w]]) => {
+    const b = buat('button', 'gaya-kartu' + (tmTunda.tema === k ? ' aktif' : '')); b.type = 'button'; b.dataset.gaya = k;
+    const sw = buat('div', 'sw'); w.forEach(c => { const i = buat('i'); i.style.background = c; sw.appendChild(i); });
+    b.append(sw, buat('b', '', n), buat('small', '', ket)); b.onclick = () => ubahTunda('tema', null, k); gg.appendChild(b);
+  });
+  const chip = (wadah, daftar, nilai, kunci) => { const w = document.getElementById(wadah); w.innerHTML = ''; daftar.forEach(([k, n]) => { const b = buat('button', nilai === k ? 'aktif' : '', n); b.type = 'button'; b.dataset.nilai = k; b.onclick = () => ubahTunda('banner', kunci, k); w.appendChild(b); }); };
+  const adaAdmin = !!(BERANDA.hero && BERANDA.hero.gambar), adaSaya = !!(fotoTunda || bacaFotoSaya());
+  const sm = [['auto', 'Otomatis'], ['bawaan', 'Ilustrasi kereta']]; if (adaAdmin) sm.push(['foto', 'Foto stasiun']); if (adaSaya) sm.push(['saya', 'Foto saya']);
+  chip('bnSumber', sm, tmTunda.banner.sumber, 'sumber');
+  chip('bnFokus', [['atas', 'Atas'], ['tengah', 'Tengah'], ['bawah', 'Bawah']], tmTunda.banner.fokus, 'fokus');
+  chip('bnOverlay', [['ringan', 'Ringan'], ['sedang', 'Sedang'], ['gelap', 'Gelap']], tmTunda.banner.overlay, 'overlay');
   const tp = document.getElementById('temaPilih'); tp.innerHTML = '';
-  Object.entries(TEMA).forEach(([k, [n, w]]) => { const b = buat('button', t.tema === k ? 'aktif' : ''); b.type = 'button'; const i = buat('i'); i.style.background = w; b.append(i, n); b.onclick = () => ubahTampilan('tema', k); tp.appendChild(b); });
+  Object.entries(TEMA).forEach(([k, [n, w]]) => { const b = buat('button', tmTunda.tema === k ? 'aktif' : ''); b.type = 'button'; b.dataset.tema = k; const i = buat('i'); i.style.background = w; b.append(i, n); b.onclick = () => ubahTunda('tema', null, k); tp.appendChild(b); });
   const mp = document.getElementById('modePilih'); mp.innerHTML = '';
   Object.entries(MODE).forEach(([k, n]) => { const b = buat('button', t.mode === k ? 'aktif' : '', n); b.type = 'button'; b.onclick = () => ubahTampilan('mode', k); mp.appendChild(b); });
+  gambarPratinjau();
 }
 
+// ---------- emoji di judul kartu diganti ikon garis yang seragam ----------
+const EMOJI_IKON = { '📈': 'trend', '🪪': 'id', '🚦': 'signal', '🕒': 'clock', '🌤': 'cloud', '👥': 'users', '📅': 'calendar', '⚠': 'alert', '📦': 'box', '🔗': 'link', '🌳': 'tree', '🛤': 'route', '📏': 'ruler', '📝': 'clip', '🗺': 'map', '📋': 'list', '📍': 'pin', '➕': 'plus', '📜': 'file', '📷': 'camera', '💳': 'id', '🔐': 'lock', '📲': 'phoneapp', '✏': 'edit', '📞': 'phone', '🎨': 'palette', '🔴': 'dot', '🔒': 'lock', '💾': 'save' };
+function ikonJudul() {
+  document.querySelectorAll('h2, h3, h4').forEach(h => {
+    if (h.closest('#tvMode')) return;
+    const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let n = tw.nextNode(); while (n && !n.nodeValue.trim()) n = tw.nextNode();
+    if (!n) return;
+    const m = n.nodeValue.match(/^\s*(\p{Extended_Pictographic})\uFE0F?\s*/u); if (!m) return;
+    const nama = EMOJI_IKON[m[1]]; if (!nama) return;
+    const sp = buat('span', 'ik-j'); sp.innerHTML = ikonSvg(nama, 18);
+    n.nodeValue = n.nodeValue.slice(m[0].length); n.parentNode.insertBefore(sp, n);
+  });
+}
+ikonJudul();
 // ---------- sidebar komputer: ikon saja, melebar saat disorot, terkunci terbuka setelah diklik ----------
 let sidePin = false, sideSorot = false;
 function terapkanSidebar() {
@@ -4838,7 +4998,7 @@ function ubahSidebar() {
   });
 })();
 terapkanSidebar();
-function bukaTampilan() { gambarTampilan(); gambarPilihanTV(); document.getElementById('tampilanModal').classList.add('active'); }
+function bukaTampilan() { tmTunda = null; fotoTunda = null; gambarTampilan(); gambarPilihanTV(); document.getElementById('tampilanModal').classList.add('active'); }
 function tutupTampilan() { document.getElementById('tampilanModal').classList.remove('active'); }
 try { if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => pakaiTampilan(bacaTampilan())); } catch (e) {}
 
