@@ -986,6 +986,7 @@ setTimeout(tutupSplash, 15000);
     <div class="side-grup">Pengaturan</div>
     <button type="button" class="menu-ekstra" id="mxTampilan" onclick="bukaTampilan()">🎨 Tampilan</button>
     <button type="button" class="menu-ekstra" id="mxAkses" onclick="bukaAkses()" hidden>🔐 Kelola Akses</button>
+    <button type="button" data-page="konten" id="mxKonten" title="Pengaturan Konten" onclick="switchPage('konten')"><span class="mi">🛠️</span> <span class="mt">Pengaturan Konten</span></button>
     <button type="button" class="menu-ekstra" id="mxTV" onclick="mulaiTV()">📺 Mode TV</button>
     <button type="button" class="menu-ekstra menu-merah" id="mxKeluar" onclick="keluar()" hidden>🚪 Keluar</button>
   </div>
@@ -1158,6 +1159,7 @@ setTimeout(tutupSplash, 15000);
   </div>
 </div>
 
+<div class="tab-page" id="page-konten"><div class="card"><h3>🛠️ Pengaturan Konten</h3><div id="daftarKonten"></div></div></div>
 <div class="tab-page" id="page-emplasemen">
   <div class="box">
     <h2>🗺️ Gambar Emplasemen</h2>
@@ -6557,6 +6559,51 @@ initPenampil();
 detak(); setInterval(detak, 1000);
 if (ONLINE) mulaiOnline();
 else { loadAll(); switchPage('beranda'); }
+</script>
+<style>
+body.anggota #mxKonten, body.anggota #page-konten { display: none !important; }
+.kt-grup { font-size: 11px; font-weight: 700; text-transform: uppercase; opacity: .6; margin: 18px 0 4px; }
+.kt-baris { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(128,128,128,.2); font-size: 13px; }
+.kt-baris button { flex: none; padding: 7px 16px; border: 0; border-radius: 8px; background: var(--p2); color: #fff; font-weight: 600; cursor: pointer; }
+#emplasemenGrid { grid-template-columns: 1fr; }
+.emp-besar h4 { margin: 0; padding: 10px 12px; }
+.emp-besar img { display: block; width: 100%; height: auto; }
+.emp-besar iframe { display: block; width: 100%; height: 75vh; border: 0; }
+.emp-besar .emplasemen-actions { padding: 8px 12px; justify-content: space-between; align-items: center; }
+.emp-besar .emplasemen-actions button { flex: none; margin-left: auto; padding: 6px 14px; }
+</style>
+<script>
+(function () {
+  const ke = p => () => switchPage(p);
+  const GRUP = [
+    ['Halaman awal', [['Tampilan atas (judul dan foto)', () => openBerandaEditor('hero')], ['Sambutan', () => openBerandaEditor('sambutan')], ['Teks berjalan', () => openBerandaEditor('runningText')], ['Akses cepat', () => openBerandaEditor('aksesCepat')], ['Info', () => bukaDaftar('info')]]],
+    ['Perjalanan KA', [['Tambah jadwal KA (ubah atau hapus di tabel halaman awal)', () => bukaEditKA()], ['Impor jadwal dari Excel', () => bukaImpor()], ['Data jalur', ke('jalur')], ['Info stasiun', () => bukaEditStasiun()]]],
+    ['Kepegawaian', [['Struktur organisasi', ke('struktur')], ['Atur dinas', () => bukaAturDinas()], ['Unggah roster', () => bukaRoster()], ['Libur nasional', () => bukaLibur()]]],
+    ['Dokumen dan gambar', [['Emplasemen', ke('emplasemen')], ['SOP', ke('sop')]]],
+    ['Informasi', [['Nomor penting', () => bukaKontak()], ['Sekitar stasiun', ke('sekitar')], ['Menu dinamis', ke('dinamis')]]],
+    ['Sistem', [['Tema dan tampilan', () => bukaTampilan()], ['Kelola akses pengguna', () => bukaAkses()]]]
+  ];
+  const wadah = document.getElementById('daftarKonten');
+  GRUP.forEach(([judul, isi]) => {
+    wadah.appendChild(buat('div', 'kt-grup', judul));
+    isi.forEach(([nama, aksi]) => {
+      const baris = buat('div', 'kt-baris'), b = buat('button', '', 'Buka');
+      b.type = 'button'; b.onclick = () => { if (isAdmin()) aksi(); };
+      baris.append(buat('span', '', nama), b); wadah.appendChild(baris);
+    });
+  });
+  const lama = renderEmplasemen;
+  renderEmplasemen = function () {
+    if (!EMPLASEMEN.length) return lama();
+    document.getElementById('emplasemenGrid').innerHTML = EMPLASEMEN.map(it => {
+      const pdf = it.tipe.includes('pdf');
+      return `<div class="emplasemen-card emp-besar"><h4>${escapeHtml(it.judul)}</h4>
+        ${pdf ? `<iframe src="${it.data}" title="${escapeHtml(it.judul)}"></iframe>` : `<img src="${it.data}" alt="${escapeHtml(it.judul)}">`}
+        <div class="emplasemen-actions">${pdf ? `<a href="${it.data}" download="${escapeHtml(it.judul)}.pdf">Unduh PDF</a>` : ''}<button class="btn-del" onclick="deleteEmplasemen('${it.id}')">🗑 Hapus</button></div></div>`;
+    }).join('');
+  };
+  renderEmplasemen();
+})();
 </script>
 </body>
 </html>
