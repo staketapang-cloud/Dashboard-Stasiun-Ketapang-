@@ -938,6 +938,9 @@ header#heroBox.ov-gelap::before, .pv-hero.ov-gelap::before { background: linear-
 @keyframes spJalan { 0% { transform: translateX(-110%); } 100% { transform: translateX(280%); } }
 @media (prefers-reduced-motion: reduce) { #splash { transition: none; } #splash .sp-bar i { animation: none; width: 100%; } }
 html.gelap #splash { filter: invert(1) hue-rotate(180deg); }
+.ring-grup { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 4px; padding: 6px 10px; background: var(--aksen-muda, #eef2f7); border-radius: 8px; font-size: 12px; color: var(--teks); }
+.ring-grup span { font-weight: 800; }
+.ring-grup:first-child { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -1599,7 +1602,7 @@ setTimeout(tutupSplash, 15000);
   </div>
 </div>
 
-<footer class="tanda-air">© 2026 · Dirancang &amp; dikembangkan oleh <b>BURCU56549</b> · Stasiun Ketapang · <span id="versiAplikasi">Versi 52 (1 Jan 2027)</span></footer>
+<footer class="tanda-air">© 2026 · Dirancang &amp; dikembangkan oleh <b>BURCU56549</b> · Stasiun Ketapang · <span id="versiAplikasi">Versi 53 (1 Jan 2027)</span></footer>
 
 <div class="login-box" id="loginBox">
   <div class="panel">
@@ -3254,11 +3257,14 @@ function ringkasan() {
         .map(p => ({ p, info: 's/d ' + tampilTanggal(p.kecakapanTgl), cls: p.kecakapanTgl <= setahun ? 'warn' : 'ok' }))
     },
     smartcard: {
-      judul: 'Smartcard Expired', ket: 'Sertifikasi Ditjen sudah berakhir, atau berakhir dalam 12 bulan',
-      daftar: DATA.filter(p => p.sertifikasiTgl && p.sertifikasiTgl <= setahun).sort(urut('sertifikasiTgl'))
+      judul: 'Smartcard Expired', ket: 'Sudah expired, akan berakhir dalam 12 bulan, dan masih aktif lebih dari 12 bulan',
+      hitung: DATA.filter(p => p.sertifikasiTgl && p.sertifikasiTgl <= setahun).length,
+      daftar: DATA.filter(p => p.sertifikasiTgl).sort(urut('sertifikasiTgl'))
         .map(p => p.sertifikasiTgl < hariIni
-          ? { p, info: 'Expired ' + tampilTanggal(p.sertifikasiTgl), cls: 'danger' }
-          : { p, info: 'Berakhir ' + tampilTanggal(p.sertifikasiTgl), cls: 'warn' })
+          ? { p, info: 'Expired ' + tampilTanggal(p.sertifikasiTgl), cls: 'danger', grup: 'Sudah expired' }
+          : p.sertifikasiTgl <= setahun
+            ? { p, info: 'Berakhir ' + tampilTanggal(p.sertifikasiTgl), cls: 'warn', grup: 'Akan berakhir dalam 12 bulan' }
+            : { p, info: 'Aktif s/d ' + tampilTanggal(p.sertifikasiTgl), cls: 'ok', grup: 'Masih aktif lebih dari 12 bulan' })
     },
     pensiun: {
       judul: 'Pensiun Terdekat', ket: 'Diurutkan dari tanggal pensiun paling dekat',
@@ -3276,15 +3282,16 @@ function renderKPI() {
   document.getElementById('kpiBeranda').innerHTML =
     kartu('total', '', r.total.daftar.length) +
     kartu('valid', 'ok', r.valid.daftar.length) +
-    kartu('smartcard', 'danger', r.smartcard.daftar.length) +
+    kartu('smartcard', 'danger', r.smartcard.hitung) +
     kartu('pensiun', 'warn', dekat ? new Date(dekat + 'T00:00:00').toLocaleDateString('id-ID', { month:'short', year:'numeric' }) : '-');
 }
 function bukaRingkasan(jenis) {
   const r = ringkasan()[jenis];
-  document.getElementById('ringkasanJudul').textContent = `${r.judul} (${r.daftar.length})`;
+  document.getElementById('ringkasanJudul').textContent = `${r.judul} (${r.hitung ?? r.daftar.length})`;
   document.getElementById('ringkasanKet').textContent = r.ket;
   const isi = document.getElementById('ringkasanIsi');
-  isi.innerHTML = r.daftar.map(({ p, info, cls }, i) => `
+  let grupSkrg = null, jmlGrup = {}; r.daftar.forEach(x => { if (x.grup) jmlGrup[x.grup] = (jmlGrup[x.grup] || 0) + 1; });
+  isi.innerHTML = r.daftar.map(({ p, info, cls, grup }, i) => (grup && grup !== grupSkrg ? (grupSkrg = grup, `<div class="ring-grup"><b>${escapeHtml(grup)}</b> <span>${jmlGrup[grup]}</span></div>`) : '') + `
     <button type="button" class="orang" data-id="${escapeHtml(p.id)}">
       <span class="no">${i + 1}</span>
       <span class="siapa"><b>${escapeHtml(p.nama)}</b><small>${escapeHtml(p.jabatan)} · NIPP ${escapeHtml(p.nipp)}</small></span>
